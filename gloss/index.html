@@ -225,6 +225,7 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
   font:italic 700 20px/1 var(--titoli);color:#fff;letter-spacing:.04em;text-shadow:0 0 6px rgba(243,198,210,.8);background:var(--seta)}
 .chi-sono-intro{display:flex;gap:14px;align-items:center;margin:0 0 14px}
 .chi-sono-intro .monogramma{width:84px;height:84px;font-size:26px}
+.firma-progetto{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--bordo)}
 .chi-sono-intro p{margin:0;font:italic 18px/1.4 var(--titoli);color:var(--rosa-scuro)}
 .finestra h3{margin:18px 0 6px;font:400 20px/1.3 var(--titoli);color:var(--rosa-scuro);border-bottom:1px dotted var(--bordo);padding-bottom:4px}
 .finestra .passi{margin:0 0 10px;padding:0;list-style:none}
@@ -269,32 +270,26 @@ footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;fon
     <p>Ogni mattina un'intelligenza artificiale legge i titoli delle riviste di moda e scrive questo blog: può sbagliare,
       quindi prima di comprare o di raccontarlo in giro apri sempre la fonte. Le foto appartengono alle testate e portano ai loro articoli.</p>
     <p>Niente cookie, niente account: i nomi che segui restano solo su questo dispositivo. · © GLOSS by LBS</p>
-    <p class="chi"><button type="button" data-chi-sono>Il progetto e chi sono</button></p>
+    <p class="chi"><button type="button" data-chi-sono>Il progetto</button></p>
   </footer>
 </div>
 
 
-<!-- La sezione "Il progetto e chi sono": si cambia qui, è testo normale. -->
+<!-- La sezione "Il progetto": si cambia qui, è testo normale. -->
 <template id="testo-chi-sono">
-  <div class="chi-sono-intro"><span class="monogramma" aria-hidden="true">LBS</span>
-    <p>GLOSS è il mio angolo di moda. Lo curo per passione.</p></div>
   <h3>Il progetto</h3>
   <p>GLOSS è un piccolo blog di moda che si scrive da solo ogni mattina. Un'intelligenza artificiale legge le riviste di moda,
     beauty e streetwear, sceglie le novità e le racconta con la voce di una narratrice un po' pettegola: i lanci delle celebrità,
     le sfilate da cui rubare un'idea, i trend di cui si parla online. Per lei e per lui.</p>
-  <p>L'ho pensato per chi ama la moda ma non ha tempo di sfogliare dieci riviste prima del caffè. E perché dal lusso si può
+  <p>È pensato per chi ama la moda ma non ha tempo di sfogliare dieci riviste prima del caffè. E perché dal lusso si può
     sempre prendere spunto, anche per l'armadio di tutti i giorni.</p>
   <ul class="passi">
     <li>Ogni mattina un nuovo mazzo: a destra salvi, a sinistra passi, toccando leggi tutto.</li>
     <li>Ogni notizia porta all'articolo originale e, quando c'è, al sito ufficiale del marchio.</li>
     <li>Segui i nomi che ti interessano: quando se ne parla, la carta arriva per prima.</li>
   </ul>
-  <h3>Chi sono</h3>
-  <p><b>Sono LBS</b> e la moda è la mia passione. Sfoglio riviste, seguo le sfilate, mi salvo le idee che mi piacciono
-    e le porto nel mio armadio di tutti i giorni. Una volta ho visto in passerella una camicia portata sopra il lupetto
-    e da allora l'ho fatta mia: GLOSS nasce da lì, dalla voglia di condividere questi spunti ogni mattina.</p>
-  <p>È un progetto personale, fatto per il piacere di farlo: niente pubblicità, niente cookie, niente account.
-    Quello che salvi resta solo sul tuo telefono.</p>
+  <div class="chi-sono-intro firma-progetto"><span class="monogramma" aria-hidden="true">LBS</span>
+    <p>Dietro GLOSS c'è <b>LBS</b>, appassionata di moda e di tecnologia, che ha voluto unire le due cose in qualcosa di utile e divertente.</p></div>
 </template>
 
 <dialog class="finestra" id="finestra" aria-labelledby="finestra-titolo">
@@ -469,7 +464,7 @@ footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;fon
   function apriChiSono() {
     aperta = null;
     $('finestra-corpo').innerHTML = $('testo-chi-sono').innerHTML;
-    $('finestra-titolo').textContent = '♥ chi_sono.html';
+    $('finestra-titolo').textContent = '♥ il_progetto.html';
     $('finestra-azioni').hidden = true;
     const d = $('finestra');
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
@@ -500,8 +495,8 @@ footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;fon
       `<form class="segui" id="segui"><input id="nuovo-nome" type="text" placeholder="Selena Gomez, Valentino…" aria-label="Nome da seguire" autocomplete="off" maxlength="40"><button type="submit">Segui</button></form>` +
       nomi + (proposte ? `<div class="suggeriti">Idee: ${proposte}</div>` : '') + '</div></section>' +
       `<section class="widget"><h4>Dietro GLOSS</h4><div class="dentro chi-sono"><span class="monogramma" aria-hidden="true">LBS</span>` +
-      `<p style="margin:0">GLOSS è il progetto personale di <b>LBS</b>, appassionata di moda. ` +
-      `<button class="bottoncino" type="button" data-chi-sono style="margin-top:6px">Il progetto e chi sono ›</button></p></div></section>` +
+      `<p style="margin:0">GLOSS nasce da <b>LBS</b>, appassionata di moda e di tecnologia. ` +
+      `<button class="bottoncino" type="button" data-chi-sono style="margin-top:6px">Il progetto ›</button></p></div></section>` +
       `<section class="widget"><h4>La narratrice</h4><div class="dentro chi-sono"><span class="avatar" aria-hidden="true">💋</span>` +
       `<p style="margin:0">Sono <b>GLOSS</b>. Ogni mattina leggo tutte le riviste di moda così tu non devi farlo. Chi sono? Un segreto che non svelerò mai. ♥</p></div></section>` +
       (archivio ? `<section class="widget" id="archivio"><h4>Archivio blog</h4><div class="dentro archivio">${archivio}</div></section>` : '') +
@@ -571,11 +566,11 @@ footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;fon
       $('post').innerHTML = `<div class="vuoto"><h2 style="font:italic 26px var(--titoli);color:var(--rosa-scuro)">Il primo mazzo sta arrivando…</h2>` +
         `<p>Ogni mattina presto qui trovi lanci, sfilate e trend, per lei e per lui. Io non ho detto niente. ♥</p></div>`;
       mostra();
-      if (location.hash === '#chi-sono') apriChiSono();
+      if (/^#(progetto|chi-sono)$/.test(location.hash)) apriChiSono();
       return;
     }
     mostra();
-    if (location.hash === '#chi-sono') apriChiSono();
+    if (/^#(progetto|chi-sono)$/.test(location.hash)) apriChiSono();
     else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   })();
 })();

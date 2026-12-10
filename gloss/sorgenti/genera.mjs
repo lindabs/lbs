@@ -20,7 +20,8 @@ const qui = p => new URL(p, import.meta.url);
 const args = process.argv.slice(2);
 const opz = n => args.includes(n);
 
-const MODELLI = [process.env.GEMINI_MODEL || 'gemini-flash-lite-latest', process.env.GEMINI_RISERVA || 'gemini-flash-latest'];
+// Flash scrive meglio in italiano; se è occupato o ha finito la quota del giorno si passa a Flash-Lite.
+const MODELLI = [process.env.GEMINI_MODEL || 'gemini-flash-latest', process.env.GEMINI_RISERVA || 'gemini-flash-lite-latest'];
 const CHIAVE = process.env.GEMINI_API_KEY;
 const PAUSA_GEMINI = 12_000;   // per restare sotto il limite al minuto del piano gratuito
 const ORE = 36;                // quanto indietro guardare nei feed
@@ -273,6 +274,9 @@ const VOCE = `La voce di GLOSS:
   «questa cosa è qualcosa che mi piace», «è sicuramente qualcosa da tenere d'occhio», «non vediamo l'ora»,
   «un must-have assoluto», «iconico» e «di tendenza» usati come riempitivo, «che dire?», «insomma»,
   «continua a scrivere la sua storia», «fa battere il cuore», «non smette di stupire», «un tuffo nel passato»,
+  «non è mai stato così…», «non passa inosservato», «vietato passare inosservate», «continua la sua marcia»,
+  «senza rinunciare allo stile», «prima di subito», «i paparazzi esultano», «c'è da scommettere che»,
+  «quando X incontra Y», chiudere con una morale generica che andrebbe bene per qualsiasi notizia,
   ripetere la stessa parola nella stessa frase, cominciare due notizie nello stesso modo.
 - Niente parole inglesi quando esiste quella italiana (no «fare il prowl»): restano i nomi dei capi e dei marchi
   che in Italia si dicono così (sneaker, drop, red carpet).
@@ -293,6 +297,9 @@ Regole sui fatti, da rispettare sempre:
 - Usa SOLO i fatti contenuti nei titoli e nei sommari. Non inventare prodotti, prezzi, date, collaborazioni, nomi o citazioni.
 - La voce può essere maliziosa, i fatti no: se una cosa è una voce di corridoio o un'indiscrezione, dillo ("pare che", "si mormora").
 - Mai commenti sul corpo, sul peso o sull'età delle persone. Mai insinuazioni sulla vita privata che non siano nelle fonti.
+- Niente notizie su bambini e ragazzi minorenni, nemmeno se sono figli di famiglie reali o di celebrità.
+- Traduci con cura dall'inglese: se non sei sicura di cosa voglia dire un'espressione (per esempio «chinstrap beard»
+  è un tipo di barba, non un cinturino), scrivila in modo semplice o scegli un'altra notizia.
 - Ignora offerte e sconti, liste di acquisti sponsorizzate, oroscopi, ricette e notizie che non riguardano moda, beauty o stile:
   giocattoli, gadget, auto, sport, arredamento e aste di oggetti entrano solo se parlano di un capo, un accessorio o un prodotto beauty.
 - Le "Ricerche in crescita su Google" e le discussioni di Reddit servono a capire di cosa si parla: usale solo se riguardano moda o beauty.
@@ -314,27 +321,35 @@ Cosa scrivere:
              "trend" (tendenze, street style, look delle celebrità fuori dal red carpet, cosa si cerca online);
   "per": "lei", "lui" o "tutti";
   "tema": una tra abbigliamento, scarpe, borse, gioielli, beauty, profumi, sneaker, accessori;
-  "titolo": inizia sempre con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", con i due punti, accordato con il soggetto, al massimo 14 parole
-            (es. "Avvistata: Selena Gomez con un nuovo rossetto Rare Beauty");
+  "titolo": inizia sempre con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", con i due punti, accordato con il soggetto, al massimo 14 parole.
+            Il soggetto è chi o cosa è stato visto: una persona, un capo, un prodotto, una collezione
+            (es. "Avvistata: Selena Gomez con un nuovo rossetto Rare Beauty", "Avvistate: le sneaker Celine x Reebok in bordeaux");
   "testo": 1 o 2 frasi con la voce della narratrice;
-  "spunto": per le sfilate e i trend, una frase su come rubare l'idea con capi comuni
-            (es. "la camicia bianca sopra il lupetto nero: la versione da tutti i giorni"); per i lanci lascia "";
+  "spunto": per le sfilate e i trend, una frase concreta su come rifare il look con capi che si trovano in qualsiasi armadio
+            o negozio: quali capi, come abbinarli, con cosa (es. "camicia bianca sopra un lupetto nero, jeans dritti e mocassini").
+            Ogni spunto deve essere diverso dagli altri, senza formule ripetute. Se non c'è un look da rifare
+            (un profumo, un'acconciatura, un oggetto, una nomina) o per i lanci, lascia "";
+  "marchi": solo marchi di moda, beauty, gioielli e orologi (non squadre, musei o aziende di altri settori), scritti come nelle fonti;
   "persone": i nomi delle persone famose citate (anche vuoto);
-  "marchi": i marchi citati, scritti come li scrivono le fonti (anche vuoto);
   "fonti": i numeri dei titoli su cui si basa.
 - Varia: lusso e passerelle, ma anche high street, sneaker e beauty; cerca un equilibrio tra lei e lui.
 - Non ripetere le notizie già raccontate nei giorni scorsi, elencate in fondo, a meno che non ci sia un fatto nuovo.`;
 
 const REVISIONE = `Sei la caporedattrice di GLOSS by LBS, una rassegna di moda in italiano.
-Ricevi in JSON i testi scritti dalla redazione. Rileggili e riscrivi solo quello che si può dire meglio.
+Ricevi in JSON i testi scritti dalla redazione, ognuno con i titoli degli articoli da cui è nato ("fonti").
+Rileggili con occhio severo: il lettore deve sorridere, non sbadigliare.
 
 ${VOCE}
 
 Regole:
-- Non aggiungere né togliere fatti: niente nomi, marchi, prodotti, numeri, date o luoghi che non siano già nel testo di partenza.
+- Non aggiungere fatti: niente nomi, marchi, prodotti, numeri, date o luoghi che non siano nel testo o nelle sue fonti.
+- Controlla che il testo dica quello che dicono le fonti: se c'è un errore di traduzione o un fatto che le fonti non dicono, correggilo.
 - I titoli devono restare all'inizio con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", al massimo 14 parole.
 - "testo": 1 o 2 frasi. "spunto": una frase pratica, o vuoto se era vuoto. "apertura": al massimo 20 parole.
-- Se un testo va già bene, restituiscilo uguale. Correggi grammatica, ripetizioni, frasi goffe o vuote, tono volgare.
+- Riscrivi ogni frase fatta o vietata (vedi sopra), ogni battuta generica che andrebbe bene per qualsiasi notizia,
+  ogni frase goffa, ripetuta o volgare. Se un testo è già brillante e preciso, restituiscilo uguale.
+- "spunto" deve dire quali capi comuni usare e come abbinarli; se è vago o non ha senso (per esempio per un profumo
+  o un oggetto), lascialo vuoto.
 - Fai in modo che due notizie non comincino allo stesso modo e che le battute non si somiglino tutte.
 - Restituisci tutte le notizie, con lo stesso "id".`;
 
@@ -527,15 +542,16 @@ async function rileggi(numero) {
   const testi = {
     apertura: numero.apertura,
     trend_perche: numero.trend?.perche || '',
-    notizie: numero.notizie.map((n, id) => ({ id, titolo: n.titolo, testo: n.testo, spunto: n.spunto })),
+    notizie: numero.notizie.map((n, id) => ({ id, titolo: n.titolo, testo: n.testo, spunto: n.spunto, fonti: n.fonti.map(f => f.t) })),
   };
   log(`Gemini: rileggo ${testi.notizie.length} notizie`);
   const r = await gemini(REVISIONE, JSON.stringify(testi), SCHEMA_REVISIONE);
   if (!r) { log('  rilettura non riuscita: tengo i testi della redazione'); return 0; }
-  let cambiate = 0;
+  let cambiate = 0, scartate = 0;
   const scegli = (nuovo, vecchio, max, extra) => {
     const t = testo(nuovo, max);
-    if (!t || t === vecchio || !fedele(t, vecchio, extra)) return vecchio;
+    if (!t || t === vecchio) return vecchio;
+    if (!fedele(t, vecchio, extra)) { scartate++; return vecchio; }
     cambiate++;
     return t;
   };
@@ -544,13 +560,14 @@ async function rileggi(numero) {
   for (const x of r.notizie || []) {
     const n = numero.notizie[x.id];
     if (!n) continue;
-    const contesto = [n.titolo, n.testo, n.spunto].join(' ');
+    const contesto = [n.titolo, n.testo, n.spunto, ...n.fonti.map(f => f.t)].join(' ');
     const titoloNuovo = avvistato(testo(x.titolo, 160));
     if (/^Avvistat[aoie]:/i.test(titoloNuovo)) n.titolo = scegli(titoloNuovo, n.titolo, 160, contesto);
     n.testo = scegli(x.testo, n.testo, 600, contesto);
-    if (n.spunto) n.spunto = scegli(x.spunto, n.spunto, 300, contesto);
+    if (n.spunto && x.spunto === '') { n.spunto = ''; cambiate++; }
+    else if (n.spunto) n.spunto = scegli(x.spunto, n.spunto, 300, contesto);
   }
-  log(`  ${cambiate} testi ritoccati`);
+  log(`  ${cambiate} testi ritoccati` + (scartate ? `, ${scartate} proposte scartate perché aggiungevano nomi o numeri` : ''));
   return cambiate;
 }
 

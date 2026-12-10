@@ -117,8 +117,9 @@ con una guida di 5 anni, si toccano le stelline per leggere allestimento, materi
 ## GLOSS by LBS
 
 La moda del mattino, con la voce di una narratrice pettegola: ogni titolo si apre con «Avvistata:».
+La grafica è quella di un blog di moda di metà anni 2000: rosa a pois, post con data, etichette, archivio e widget nella colonna laterale.
 In alto il trend del giorno con la sua palette e tre idee per indossarlo (di giorno, in ufficio, la sera, per lei e per lui);
-poi tre sezioni: **Nuovi lanci** (prodotti, collaborazioni, linee beauty delle celebrità), **Dalle sfilate**
+poi i post, di tre tipi: **Nuovi lanci** (prodotti, collaborazioni, linee beauty delle celebrità), **Dalle sfilate**
 (con «Ruba l'idea»: come portare il look della passerella con quello che si ha già) e **Trend online**.
 
 - Ogni mattina alle 5:07 UTC (6:07 in inverno, 7:07 in estate) parte `.github/workflows/gloss.yml`. Legge i feed RSS

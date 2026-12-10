@@ -13,154 +13,177 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#140f12">
+<meta name="theme-color" content="#f7a8c4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23140f12%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Didot%2CBodoni%2072%2CGeorgia%2Cserif%22%20font-size%3D%2240%22%20fill%3D%22%23ff5c8a%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>
+/* GLOSS by LBS: il modello è un blog di moda di metà anni 2000. Rosa confetto, pois, glitter e widget nella colonna. */
 :root{
-  --notte:#140f12; --carta:#fbf6f3; --carta2:#f3ebe6; --inchiostro:#1b1418; --tenue:#7d6f74; --filo:rgba(27,20,24,.12);
-  --gloss:#e8336f; --gloss-chiaro:#ffd6e2; --oro:#c9a35b;
-  --didone:Didot,"Bodoni 72","Bodoni MT","Bodoni Moda","Playfair Display",Georgia,"Times New Roman",serif;
-  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --rosa:#e8337a; --rosa-scuro:#b3125a; --confetto:#ffd1e3; --pallido:#fff0f6; --nero:#1a1016; --grigio:#6b5a62; --bordo:#f2a7c6;
+  --oro:#c99a2e;
+  --titoli:Georgia,"Times New Roman",serif; --testo:"Trebuchet MS","Lucida Grande",Verdana,Tahoma,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--carta);color:var(--inchiostro);font:16px/1.55 var(--sans)}
-a{color:inherit}
+body{margin:0;color:var(--nero);font:14px/1.6 var(--testo);
+  background-color:#f7a8c4;
+  background-image:radial-gradient(#fff 18%,transparent 20%),radial-gradient(#fff 18%,transparent 20%);
+  background-size:36px 36px;background-position:0 0,18px 18px}
+a{color:var(--rosa);text-decoration:none}
+a:hover{color:var(--nero);text-decoration:underline}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gloss);outline-offset:2px}
+:focus-visible{outline:2px dotted var(--rosa-scuro);outline-offset:2px}
 
-/* testata */
-.testata{background:var(--notte);color:#fff;text-align:center;padding:max(26px,env(safe-area-inset-top)) 20px 0;position:relative;overflow:hidden}
-.testata::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(closest-side,rgba(232,51,111,.35),transparent);pointer-events:none}
-.sopratitolo{position:relative;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gloss-chiaro);opacity:.8}
-.logo{position:relative;margin:6px 0 0;font:400 clamp(64px,17vw,148px)/.9 var(--didone);letter-spacing:.06em;
-  background:linear-gradient(180deg,#fff 0%,#ffe3ec 45%,#ff8fb1 70%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo small{display:block;font:italic 400 clamp(15px,3.6vw,20px)/1 var(--serif);letter-spacing:.08em;color:var(--gloss-chiaro);-webkit-text-fill-color:var(--gloss-chiaro);margin-top:10px}
-.data{position:relative;margin:14px 0 0;font-size:13px;color:#d9c9cf;letter-spacing:.04em}
-.apertura{position:relative;max-width:640px;margin:18px auto 0;font:italic 400 clamp(18px,4.4vw,22px)/1.4 var(--serif);color:#fff}
-.apertura::before{content:"«"}.apertura::after{content:"»"}
-.barra{position:sticky;top:0;z-index:5;background:rgba(20,15,18,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px 12px;margin-top:22px;border-top:1px solid rgba(255,255,255,.08)}
-.scelta{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
-.scelta button{border:0;background:transparent;color:#e8dbe0;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;letter-spacing:.02em}
-.scelta button[aria-pressed=true]{background:var(--gloss);color:#fff;font-weight:600}
-.salti{display:flex;gap:6px}
-.salti a{color:#e8dbe0;text-decoration:none;font-size:13px;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
-.salti a:hover{border-color:var(--gloss)}
+.pagina{max-width:980px;margin:22px auto;background:#fff;border:1px solid var(--bordo);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 10px 30px rgba(120,20,70,.25)}
 
-main{max-width:1120px;margin:0 auto;padding:28px 18px 40px}
-.etichetta-sezione{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gloss);font-weight:700;margin:0 0 6px}
-h2{font:400 clamp(30px,6vw,44px)/1.05 var(--didone);margin:0 0 6px;letter-spacing:.01em}
-.sotto{color:var(--tenue);margin:0 0 20px;font-size:15px}
+/* intestazione */
+.intestazione{position:relative;text-align:center;padding:34px 20px 26px;overflow:hidden;color:#fff;
+  background:#140b11 repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px)}
+.intestazione h1{margin:0;font:italic 700 clamp(54px,12vw,96px)/1 var(--titoli);letter-spacing:.04em;color:#fff;
+  text-shadow:0 0 6px #ff6aa6,0 0 18px #ff2f86,0 0 36px rgba(255,47,134,.6)}
+.intestazione h1 a{color:inherit;text-decoration:none}
+.intestazione .by{font:italic 400 20px/1 var(--titoli);color:var(--confetto);margin:6px 0 0}
+.intestazione .descrizione{margin:12px 0 0;font-size:13px;letter-spacing:.18em;text-transform:lowercase;color:#f8c9dc}
+.brillio{position:absolute;color:#ffd6e7;font-size:18px;animation:brilla 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes brilla{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 
-/* trend del giorno */
-.trend{background:var(--notte);color:#fff;border-radius:26px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden;margin-bottom:40px}
-.trend::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,51,111,.45),transparent);pointer-events:none;z-index:0}
-.trend>*{position:relative;z-index:1}
-.trend h2{font-size:clamp(34px,7vw,58px);position:relative}
-.trend .perche{max-width:680px;color:#eadde2;font-size:17px;position:relative}
-.palette{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px;position:relative}
-.colore{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 14px 6px 6px;font-size:13px}
-.colore i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.idee{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;position:relative}
-.idea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px}
-.idea h3{margin:0 0 8px;font:italic 400 20px/1.2 var(--serif);color:var(--gloss-chiaro)}
-.idea p{margin:0 0 8px;font-size:15px;color:#f3e9ed}
-.idea p:last-child{margin:0}
-.idea b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-right:6px}
-.trend .fonti-trend{position:relative;margin-top:18px;font-size:13px;color:#cdbcc3}
-.trend .fonti-trend a{color:#fff}
+/* menu a schede lucide, come i bottoni web 2.0 */
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;background:linear-gradient(#ffd9e8,#f7a8c4);border-top:2px solid var(--rosa);border-bottom:1px solid var(--bordo)}
+.menu button,.menu a{border:1px solid #d9789f;border-radius:6px 6px 0 0;padding:6px 14px;cursor:pointer;font:bold 12px/1.2 var(--testo);text-transform:uppercase;letter-spacing:.06em;color:var(--rosa-scuro);text-decoration:none;
+  background:linear-gradient(#fff 0%,#ffe6f0 49%,#ffd0e2 50%,#ffe3ee 100%);box-shadow:inset 0 1px 0 #fff}
+.menu button:hover,.menu a:hover{color:#fff;background:linear-gradient(#ff8fbd 0%,#f0508f 49%,#e8337a 50%,#f45c99 100%);text-decoration:none}
+.menu [aria-pressed=true]{color:#fff;background:linear-gradient(#5a3a4a 0%,#2a1620 49%,#1a1016 50%,#3a2430 100%);border-color:#1a1016}
 
-/* seguiti */
-.seguiti{background:var(--carta2);border-radius:22px;padding:20px 22px;margin-bottom:40px}
-.seguiti h3{margin:0 0 4px;font:400 24px/1.2 var(--didone)}
-.seguiti p{margin:0 0 12px;color:var(--tenue);font-size:14px}
-.segui{display:flex;gap:8px;flex-wrap:wrap}
-.segui input{flex:1;min-width:200px;padding:11px 16px;border-radius:999px;border:1px solid var(--filo);background:#fff;outline:none}
-.segui input:focus{border-color:var(--gloss)}
-.bottone{border:0;background:var(--inchiostro);color:#fff;padding:11px 18px;border-radius:999px;cursor:pointer;font-weight:600}
-.bottone:hover{background:var(--gloss)}
-.nomi{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.nome{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--filo);border-radius:999px;padding:5px 6px 5px 12px;font-size:14px}
-.nome button{border:0;background:var(--carta2);width:24px;height:24px;border-radius:50%;cursor:pointer;line-height:1}
-.nome button:hover{background:var(--gloss);color:#fff}
-.suggeriti{margin-top:10px;font-size:13px;color:var(--tenue)}
-.suggeriti button{border:1px dashed var(--filo);background:transparent;border-radius:999px;padding:3px 10px;margin:4px 4px 0 0;cursor:pointer;font-size:13px}
-.suggeriti button:hover{border-color:var(--gloss);color:var(--gloss)}
+/* le ultime soffiate che scorrono */
+.soffiate{display:flex;align-items:center;gap:10px;background:var(--nero);color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
+.soffiate b{flex:none;background:var(--rosa);padding:5px 10px;text-transform:uppercase;letter-spacing:.1em}
+.soffiate .nastro{overflow:hidden;flex:1}
+.soffiate .scorre{display:inline-block;padding-left:100%;animation:scorre 60s linear infinite}
+.soffiate .scorre span{margin-right:36px}
+.soffiate .scorre span::before{content:"♥ ";color:var(--rosa)}
+@keyframes scorre{to{transform:translateX(-100%)}}
+.soffiate:hover .scorre{animation-play-state:paused}
 
-/* notizie */
-.sezione{margin-bottom:46px;scroll-margin-top:70px}
-.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.scheda{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--filo);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
-.scheda:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(27,20,24,.35)}
-.scheda.preferita{border-color:var(--gloss);box-shadow:0 0 0 2px var(--gloss-chiaro)}
-.foto{display:block;position:relative;aspect-ratio:4/3;background:var(--carta2) linear-gradient(135deg,var(--carta2),#f8dfe7);overflow:hidden}
-.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.foto span{position:absolute;right:8px;bottom:8px;background:rgba(20,15,18,.7);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
-.dentro{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.etichette{display:flex;gap:6px;flex-wrap:wrap}
-.etichetta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--carta2);color:var(--tenue);font-weight:600}
-.etichetta.per{background:var(--gloss-chiaro);color:#a3184a}
-.etichetta.tua{background:var(--gloss);color:#fff}
-.scheda h3{margin:0;font:400 21px/1.25 var(--serif)}
-.scheda h3 em{font-style:italic;color:var(--gloss)}
-.scheda p{margin:0;font-size:15px;color:#3b3036}
-.spunto{background:var(--carta);border-left:3px solid var(--gloss);border-radius:0 12px 12px 0;padding:10px 12px;font-size:14px}
-.spunto b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gloss);margin-bottom:2px}
-.marchi{display:flex;gap:6px;flex-wrap:wrap}
-.marchio{font-size:13px;text-decoration:none;border:1px solid var(--inchiostro);border-radius:999px;padding:4px 11px;font-weight:600}
-.marchio:hover{background:var(--inchiostro);color:#fff}
-.marchio.cerca{border-style:dashed;border-color:var(--tenue);color:var(--tenue);font-weight:400}
-.fonti{margin-top:auto;padding-top:8px;border-top:1px solid var(--filo);font-size:13px;color:var(--tenue);display:flex;gap:4px 12px;flex-wrap:wrap}
-.fonti a{text-decoration:none;color:var(--inchiostro)}
-.fonti a:hover{color:var(--gloss);text-decoration:underline}
-.nessuna{color:var(--tenue);font-style:italic}
+/* due colonne */
+.colonne{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;padding:24px 24px 10px}
 
-.vuoto{text-align:center;padding:60px 20px;color:var(--tenue)}
-.vuoto h2{color:var(--inchiostro)}
-footer{background:var(--notte);color:#cdbcc3;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom));font-size:13px}
-footer .firma{font:italic 400 20px/1.3 var(--serif);color:#fff;margin:0 auto 12px}
-footer .firma b{font:400 22px/1 var(--didone);letter-spacing:.08em;color:var(--gloss-chiaro);font-style:normal}
-footer p{max-width:640px;margin:0 auto 8px}
-footer a{color:#fff}
+/* post */
+.data-post{margin:0 0 10px;font:bold 11px/1.4 var(--testo);text-transform:uppercase;letter-spacing:.14em;color:var(--grigio);border-bottom:1px dotted var(--bordo);padding-bottom:4px}
+.post{margin:0 0 30px;padding-bottom:22px;border-bottom:1px dashed var(--bordo);position:relative}
+.post:last-child{border-bottom:0}
+.post h2,.post h3{margin:0 0 8px;font:400 22px/1.3 var(--titoli);color:var(--rosa-scuro)}
+.post h2 em,.post h3 em{color:var(--rosa);font-weight:700}
+.post p{margin:0 0 10px}
+.post.preferito{background:var(--pallido);border:1px dashed var(--rosa);padding:14px 16px;border-radius:4px}
+.adesivo{position:absolute;top:-12px;right:-6px;transform:rotate(6deg);background:#fff35c;color:var(--nero);font:bold 11px/1 var(--testo);padding:6px 10px;box-shadow:1px 2px 0 rgba(0,0,0,.15);letter-spacing:.04em}
+.foto{display:block;text-align:center;margin:6px 0 12px}
+.foto img{max-width:min(100%,400px);max-height:340px;border:1px solid #e6c4d3;padding:5px;background:#fff;box-shadow:2px 2px 6px rgba(120,20,70,.15)}
+.foto small{display:block;font-size:11px;color:var(--grigio)}
+.spunto{margin:0 0 10px;padding:8px 12px;background:#fffbe0;border:1px dashed var(--oro);font-size:13px}
+.spunto b{color:var(--rosa-scuro)}
+.piede-post{font-size:12px;color:var(--grigio);background:var(--pallido);border-top:1px solid var(--confetto);padding:6px 10px;line-height:1.8}
+.piede-post .sep{color:var(--bordo);margin:0 6px}
+.marchio{display:inline-block;border:1px solid var(--bordo);background:#fff;border-radius:3px;padding:0 6px;margin:0 3px 3px 0;font-size:12px;font-weight:bold}
+.marchio.cerca{font-weight:normal;border-style:dashed;color:var(--grigio)}
 
-@media (max-width:560px){
-  main{padding:22px 14px 30px}
-  .griglia{grid-template-columns:1fr}
-  .salti{width:100%;justify-content:center}
+/* il trend del giorno: il post in evidenza */
+.evidenza{border:3px double var(--rosa);padding:16px 18px;background:#fff linear-gradient(#fff,var(--pallido));position:relative}
+.evidenza .fiocco{display:inline-block;background:var(--rosa);color:#fff;font:bold 11px/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;margin-bottom:8px}
+.evidenza h2{font-size:28px}
+.palette{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.colore{display:flex;flex-direction:column;align-items:center;width:84px;font-size:11px;text-align:center;line-height:1.3}
+.colore i{width:60px;height:60px;border:4px solid #fff;outline:1px solid var(--bordo);box-shadow:1px 2px 4px rgba(0,0,0,.15);margin-bottom:4px}
+.idee{margin:0 0 10px;padding:0;list-style:none}
+.idee li{padding:6px 0 6px 24px;position:relative;border-bottom:1px dotted var(--confetto)}
+.idee li::before{content:"✿";position:absolute;left:2px;top:5px;color:var(--rosa)}
+.idee b{color:var(--rosa-scuro)}
+
+/* colonna laterale */
+.widget{margin:0 0 22px;border:1px solid var(--bordo);background:#fff}
+.widget h4{margin:0;padding:6px 10px;font:bold 12px/1.3 var(--testo);text-transform:uppercase;letter-spacing:.12em;color:#fff;background:linear-gradient(#f45c99,#d61f68)}
+.widget h4::before{content:"♥ "}
+.widget .dentro{padding:10px 12px;font-size:13px}
+.widget ul{margin:0;padding:0;list-style:none}
+.widget li{padding:3px 0;border-bottom:1px dotted var(--confetto)}
+.widget li:last-child{border-bottom:0}
+.chi-sono{display:flex;gap:10px;align-items:flex-start}
+.avatar{flex:none;width:64px;height:64px;border:3px solid #fff;outline:1px solid var(--bordo);background:radial-gradient(circle at 50% 38%,#ffd1e3 0 30%,transparent 31%),linear-gradient(#e8337a,#7a0f3f);display:grid;place-items:center;font-size:30px}
+.segui{display:flex;gap:4px;margin:6px 0 8px}
+.segui input{flex:1;min-width:0;border:1px solid var(--bordo);padding:4px 6px;font-size:12px;background:var(--pallido)}
+.segui button,.bottoncino{border:1px solid #d9789f;background:linear-gradient(#fff,#ffd0e2);color:var(--rosa-scuro);font:bold 11px/1 var(--testo);padding:5px 8px;cursor:pointer;border-radius:3px}
+.segui button:hover,.bottoncino:hover{background:linear-gradient(#ff8fbd,#e8337a);color:#fff}
+.nome{display:inline-flex;align-items:center;gap:4px;background:var(--pallido);border:1px solid var(--bordo);border-radius:10px;padding:1px 2px 1px 8px;margin:0 3px 4px 0;font-size:12px}
+.nome button{border:0;background:none;cursor:pointer;color:var(--rosa);font-weight:bold;padding:0 4px}
+.suggeriti{font-size:11px;color:var(--grigio);margin-top:4px}
+.suggeriti button{border:0;background:none;color:var(--rosa);cursor:pointer;padding:0;margin-right:6px;font-size:11px;text-decoration:underline dotted}
+.nuvola{line-height:1.9}
+.nuvola button{border:0;background:none;color:var(--rosa);cursor:pointer;padding:0 3px;font-family:var(--testo)}
+.nuvola button:hover{color:var(--nero);text-decoration:underline}
+.nuvola button[aria-pressed=true]{background:var(--rosa);color:#fff;border-radius:2px}
+.archivio summary{cursor:pointer;color:var(--rosa-scuro);font-weight:bold}
+.archivio ul{margin:4px 0 0 14px}
+.archivio .oggi{font-weight:bold;color:var(--nero)}
+.bottoni{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bottone88{width:88px;height:31px;display:grid;place-items:center;text-align:center;font:bold 9px/1.1 Verdana,Tahoma,sans-serif;letter-spacing:.02em;border:1px solid #000;text-transform:uppercase}
+.b1{background:linear-gradient(#ff9cc6,#e8337a);color:#fff}
+.b2{background:#000;color:#ff6aa6}
+.b3{background:linear-gradient(#fff9c4,#ffd84a);color:#7a3d00}
+.b4{background:linear-gradient(#e0f2ff,#9fd3ff);color:#0b3a66}
+
+.avviso-filtro{background:#fffbe0;border:1px dashed var(--oro);padding:6px 10px;font-size:12px;margin:0 0 16px}
+.avviso-filtro button{border:0;background:none;color:var(--rosa);cursor:pointer;text-decoration:underline;padding:0;font-size:12px}
+.vuoto{text-align:center;padding:40px 10px;color:var(--grigio)}
+
+footer{text-align:center;font-size:11px;color:var(--grigio);padding:14px 20px 18px;border-top:1px dashed var(--bordo);background:var(--pallido)}
+footer p{margin:0 0 6px}
+footer .firma{font:italic 15px/1.4 var(--titoli);color:var(--rosa-scuro)}
+
+@media (max-width:760px){
+  .pagina{margin:0;border:0;box-shadow:none}
+  .colonne{grid-template-columns:1fr;padding:16px 14px 6px}
+  .menu{position:sticky;top:0;z-index:5}
+  .menu{gap:3px;padding:8px 4px}
+  .menu button,.menu a{padding:6px 7px;font-size:11px;letter-spacing:.03em}
+  .widget{scroll-margin-top:56px}
+  .post h2,.post h3{font-size:20px}
 }
-@media (prefers-reduced-motion:reduce){.scheda{transition:none}.scheda:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .brillio{animation:none;opacity:.7}
+  .soffiate .scorre{animation:none;padding-left:10px}
+}
 </style>
 </head>
 <body>
-<header class="testata">
-  <div class="sopratitolo">la moda che si sussurra stamattina</div>
-  <h1 class="logo">GLOSS<small>by LBS</small></h1>
-  <p class="data" id="data">&nbsp;</p>
-  <p class="apertura" id="apertura" hidden></p>
-  <nav class="barra" aria-label="Filtri e sezioni">
-    <div class="scelta" role="group" aria-label="Per chi">
-      <button type="button" data-per="tutti" aria-pressed="true">Tutti</button>
-      <button type="button" data-per="lei" aria-pressed="false">Lei</button>
-      <button type="button" data-per="lui" aria-pressed="false">Lui</button>
-    </div>
-    <div class="salti" id="salti">
-      <a href="#lanci">Lanci</a><a href="#sfilate">Sfilate</a><a href="#trend-online">Trend</a><a href="#numeri" id="vai-numeri">Numeri passati</a>
-    </div>
+<div class="pagina">
+  <header class="intestazione">
+    <span class="brillio" style="left:8%;top:22%">✦</span><span class="brillio" style="left:18%;top:64%;animation-delay:.8s">✧</span>
+    <span class="brillio" style="right:12%;top:18%;animation-delay:.4s">✦</span><span class="brillio" style="right:22%;top:70%;animation-delay:1.4s">✧</span>
+    <span class="brillio" style="left:46%;top:8%;animation-delay:1.9s;font-size:12px">✦</span>
+    <h1><a href="./">GLOSS</a></h1>
+    <p class="by">by LBS</p>
+    <p class="descrizione">✿ la moda che si sussurra stamattina ✿</p>
+  </header>
+  <nav class="menu" aria-label="Per chi">
+    <button type="button" data-per="tutti" aria-pressed="true">Home</button>
+    <button type="button" data-per="lei" aria-pressed="false">♀ Lei</button>
+    <button type="button" data-per="lui" aria-pressed="false">♂ Lui</button>
+    <a href="#avvistamenti">★ Segui</a>
+    <a href="#archivio">Archivio</a>
   </nav>
-</header>
+  <div class="soffiate" id="soffiate" hidden><b>Ultime soffiate</b><div class="nastro"><div class="scorre" id="scorre"></div></div></div>
 
-<main id="contenuto" aria-live="polite">
-  <p class="vuoto">Sto sfogliando le riviste…</p>
-</main>
+  <div class="colonne">
+    <main id="post" aria-live="polite"><p class="vuoto">Sto sfogliando le riviste… ♥</p></main>
+    <aside id="laterale" aria-label="Colonna laterale"></aside>
+  </div>
 
-<footer>
-  <p class="firma">Con affetto, e un filo di veleno.<br><b>GLOSS</b></p>
-  <p>Ogni mattina un'intelligenza artificiale legge i titoli delle riviste di moda e scrive questo numero: può sbagliare,
-    quindi prima di comprare o di raccontarlo in giro apri sempre la fonte. Le immagini appartengono alle testate e portano ai loro articoli.</p>
-  <p>Niente cookie, niente account: i nomi che segui restano solo su questo dispositivo.</p>
-</footer>
+  <footer>
+    <p class="firma">Con affetto, e un filo di veleno. ♥ GLOSS</p>
+    <p>Ogni mattina un'intelligenza artificiale legge i titoli delle riviste di moda e scrive questo blog: può sbagliare,
+      quindi prima di comprare o di raccontarlo in giro apri sempre la fonte. Le foto appartengono alle testate e portano ai loro articoli.</p>
+    <p>Niente cookie, niente account: i nomi che segui restano solo su questo dispositivo. · © GLOSS by LBS</p>
+  </footer>
+</div>
 
 <script>
 (() => {
@@ -174,119 +197,122 @@ footer a{color:#fff}
     scrivi(k, v) { try { localStorage.setItem('gloss:' + k, JSON.stringify(v)); } catch {} },
   };
 
-  const SEZIONI = [
-    { id: 'lanci', ancora: 'lanci', etichetta: 'Appena uscito', titolo: 'Nuovi lanci', sotto: 'Prodotti, collaborazioni e capsule appena annunciati. Il marchio ha il suo link, per andare a vedere subito.' },
-    { id: 'sfilate', ancora: 'sfilate', etichetta: 'Dalla passerella', titolo: 'Dalle sfilate', sotto: 'Il lusso detta, noi rubiamo: per ogni idea, come portarla con quello che hai già.' },
-    { id: 'trend', ancora: 'trend-online', etichetta: 'Si dice in giro', titolo: 'Trend online', sotto: 'Di cosa parlano le riviste, cosa si cerca e cosa si discute sui social.' },
-  ];
-  const PER = { lei: 'Lei', lui: 'Lui', tutti: 'Lei & lui' };
+  const SEZIONI = { lanci: 'Nuovi lanci', sfilate: 'Dalle sfilate', trend: 'Trend online' };
+  const PER = { lei: 'lei', lui: 'lui', tutti: 'lei & lui' };
   const SUGGERITI = ['Selena Gomez', 'Zendaya', 'Hailey Bieber', 'Valentino', 'Miu Miu', 'Nike', 'Timothée Chalamet', 'Rihanna'];
 
-  let numero = null, indice = [], per = memoria.leggi('per', 'tutti'), seguiti = memoria.leggi('seguiti', []);
+  let numero = null, indice = [], etichetta = null;
+  let per = memoria.leggi('per', 'tutti'), seguiti = memoria.leggi('seguiti', []);
 
   const parole = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const testoDi = n => parole([n.titolo, n.testo, ...(n.persone || []), ...(n.marchi || []).map(m => m.nome), ...(n.fonti || []).map(f => f.t)].join(' '));
   const seguitiIn = n => { const t = testoDi(n); return seguiti.filter(s => t.includes(parole(s))); };
   // le notizie su chi segui si vedono sempre, anche con il filtro Lei o Lui
   const perMe = n => per === 'tutti' || n.per === per || n.per === 'tutti' || seguitiIn(n).length > 0;
-
-  // "Avvistata:" in corsivo rosa, il resto del titolo normale
   const titolo = t => { const m = String(t).match(/^(Avvistat[aoie]:)\s*(.*)$/i); return m ? `<em>${esc(m[1])}</em> ${esc(m[2])}` : esc(t); };
+  const giornoLungo = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const ora = () => numero?.generato ? new Date(numero.generato).toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }) : '';
 
-  function scheda(n) {
+  function post(n) {
     const tuoi = seguitiIn(n);
     const img = n.immagine?.src ? `<a class="foto" href="${esc(link(n.immagine.link))}" ${fuori} aria-label="Vedi le foto su ${esc(n.immagine.da)}">` +
-      `<img src="${esc(n.immagine.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>© ${esc(n.immagine.da)}</span></a>` : '';
-    const etichette = [
-      tuoi.length ? `<span class="etichetta tua">★ ${esc(tuoi[0])}</span>` : '',
-      `<span class="etichetta per">${PER[n.per] || PER.tutti}</span>`,
-      n.tema ? `<span class="etichetta">${esc(n.tema)}</span>` : '',
-    ].join('');
-    const marchi = (n.marchi || []).length ? `<div class="marchi">` + n.marchi.map(m => m.ufficiale
+      `<img src="${esc(n.immagine.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>foto: ${esc(n.immagine.da)}</small></a>` : '';
+    const marchi = (n.marchi || []).map(m => m.ufficiale
       ? `<a class="marchio" href="${esc(link(m.url))}" ${fuori} title="Sito ufficiale di ${esc(m.nome)}">${esc(m.nome)} ↗</a>`
-      : `<a class="marchio cerca" href="${esc(link(m.url))}" ${fuori} title="Cerca il sito di ${esc(m.nome)}">${esc(m.nome)} 🔍</a>`).join('') + '</div>' : '';
-    const fonti = (n.fonti || []).map(f => `<a href="${esc(link(f.u))}" ${fuori} title="${esc(f.t)}">Leggi su ${esc(f.d)}</a>`).join('');
-    return `<article class="scheda${tuoi.length ? ' preferita' : ''}">${img}<div class="dentro">` +
-      `<div class="etichette">${etichette}</div><h3>${titolo(n.titolo)}</h3>` +
+      : `<a class="marchio cerca" href="${esc(link(m.url))}" ${fuori} title="Cerca il sito di ${esc(m.nome)}">${esc(m.nome)} ?</a>`).join('');
+    const fonti = (n.fonti || []).map(f => `<a href="${esc(link(f.u))}" ${fuori} title="${esc(f.t)}">${esc(f.d)}</a>`).join(', ');
+    const etichette = [SEZIONI[n.sezione], n.tema, PER[n.per]].filter(Boolean).map(esc).join(', ');
+    return `<article class="post${tuoi.length ? ' preferito' : ''}">` +
+      (tuoi.length ? `<span class="adesivo">★ ${esc(tuoi[0])}!</span>` : '') +
+      `<h3>${titolo(n.titolo)}</h3>${img}` +
       (n.testo ? `<p>${esc(n.testo)}</p>` : '') +
-      (n.spunto ? `<div class="spunto"><b>Ruba l'idea</b>${esc(n.spunto)}</div>` : '') +
-      marchi + `<div class="fonti">${fonti}</div></div></article>`;
+      (n.spunto ? `<p class="spunto"><b>✂ Ruba l'idea:</b> ${esc(n.spunto)}</p>` : '') +
+      `<div class="piede-post">Pubblicato da <b>GLOSS</b>${ora() ? ' alle ' + ora() : ''}<span class="sep">|</span>Etichette: ${etichette}` +
+      (fonti ? `<span class="sep">|</span>Leggi su ${fonti}` : '') +
+      (marchi ? `<br>Link: ${marchi}` : '') + '</div></article>';
   }
 
   function trend(t) {
-    if (!t) return '';
-    const idee = (t.idee || []).map(x => `<div class="idea"><h3>${esc(x.occasione)}</h3>` +
-      (per !== 'lui' && x.lei ? `<p><b>Lei</b>${esc(x.lei)}</p>` : '') +
-      (per !== 'lei' && x.lui ? `<p><b>Lui</b>${esc(x.lui)}</p>` : '') + '</div>').join('');
+    if (!t || etichetta) return '';
+    const idee = (t.idee || []).map(x => `<li><b>${esc(x.occasione)}:</b> ` +
+      [per !== 'lui' && x.lei ? `<i>lei</i>, ${esc(x.lei)}` : '', per !== 'lei' && x.lui ? `<i>lui</i>, ${esc(x.lui)}` : ''].filter(Boolean).join(' · ') + '</li>').join('');
     const palette = (t.palette || []).map(c => `<span class="colore"><i style="background:${/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : '#888'}"></i>${esc(c.nome)}</span>`).join('');
     const fonti = (t.fonti || []).map(f => `<a href="${esc(link(f.u))}" ${fuori}>${esc(f.d)}</a>`).join(', ');
-    return `<section class="trend" aria-labelledby="trend-titolo"><p class="etichetta-sezione">Il trend del giorno</p>` +
-      `<h2 id="trend-titolo">${esc(t.nome)}</h2><p class="perche">${esc(t.perche)}</p>` +
+    return `<article class="post evidenza"><span class="fiocco">★ Il trend del giorno</span><h2>${esc(t.nome)}</h2><p>${esc(t.perche)}</p>` +
       (palette ? `<div class="palette" aria-label="Palette del trend">${palette}</div>` : '') +
-      (idee ? `<div class="idee">${idee}</div>` : '') +
-      (fonti ? `<p class="fonti-trend">Ne parlano: ${fonti}</p>` : '') + '</section>';
+      (idee ? `<p><b>Come metterlo</b></p><ul class="idee">${idee}</ul>` : '') +
+      (fonti ? `<div class="piede-post">Ne parlano: ${fonti}</div>` : '') + '</article>';
   }
 
-  function seguitiHtml() {
+  function laterale() {
+    const visibili = numero ? numero.notizie.filter(perMe) : [];
+    const trovate = visibili.filter(n => seguitiIn(n).length).length;
     const nomi = seguiti.map((s, i) => `<span class="nome">${esc(s)}<button type="button" data-togli="${i}" aria-label="Smetti di seguire ${esc(s)}">×</button></span>`).join('');
-    const proposte = SUGGERITI.filter(s => !seguiti.some(x => parole(x) === parole(s))).slice(0, 6)
-      .map(s => `<button type="button" data-aggiungi="${esc(s)}">+ ${esc(s)}</button>`).join('');
-    const trovate = numero ? numero.notizie.filter(n => seguitiIn(n).length) : [];
-    return `<section class="seguiti" aria-labelledby="seguiti-titolo"><h3 id="seguiti-titolo">I tuoi avvistamenti</h3>` +
-      `<p>${seguiti.length ? (trovate.length ? `Stamattina ${trovate.length === 1 ? 'c\'è una notizia' : `ci sono ${trovate.length} notizie`} su chi segui: le trovi segnate con la stellina ★.` : 'Stamattina nessuna notizia su chi segui. Pazienza: domani è un altro numero.') : 'Segui una celebrità o un marchio: quando se ne parla, la notizia ti salta all\'occhio.'}</p>` +
-      `<form class="segui" id="segui"><input id="nuovo-nome" type="text" placeholder="Es. Selena Gomez, Valentino, Nike…" aria-label="Nome da seguire" autocomplete="off" maxlength="40"><button class="bottone" type="submit">Segui</button></form>` +
-      (nomi ? `<div class="nomi">${nomi}</div>` : '') + (proposte ? `<div class="suggeriti">Idee: ${proposte}</div>` : '') + '</section>';
-  }
+    const proposte = SUGGERITI.filter(s => !seguiti.some(x => parole(x) === parole(s))).slice(0, 5)
+      .map(s => `<button type="button" data-aggiungi="${esc(s)}">${esc(s)}</button>`).join('');
+    const conta = {};
+    for (const n of visibili) { conta[n.sezione] = (conta[n.sezione] || 0) + 1; if (n.tema) conta[n.tema] = (conta[n.tema] || 0) + 1; }
+    const nuvola = [...Object.keys(SEZIONI), ...Object.keys(conta).filter(k => !SEZIONI[k]).sort()].filter(k => conta[k])
+      .map(k => `<button type="button" data-etichetta="${esc(k)}" aria-pressed="${etichetta === k}" style="font-size:${Math.min(18, 11 + conta[k])}px">${esc(SEZIONI[k] || k)} (${conta[k]})</button>`).join(' ');
+    const riviste = numero ? [...new Map(numero.notizie.flatMap(n => n.fonti || []).map(f => [f.d, f])).values()].slice(0, 12) : [];
+    const mesi = {};
+    for (const d of indice) (mesi[d.slice(0, 7)] ||= []).push(d);
+    const archivio = Object.entries(mesi).map(([m, giorni], i) =>
+      `<details${i === 0 ? ' open' : ''}><summary>${new Date(m + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })} (${giorni.length})</summary><ul>` +
+      giorni.map(d => d === numero?.data ? `<li class="oggi">${giornoLungo(d)}</li>` : `<li><a href="?numero=${d}">${giornoLungo(d)}</a></li>`).join('') + '</ul></details>').join('');
 
-  function numeriPassati() {
-    if (indice.length < 2) return '';
-    const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<section class="sezione" id="numeri"><p class="etichetta-sezione">L'archivio</p><h2>Numeri passati</h2>` +
-      `<p class="sotto">Gli ultimi ${indice.length} giorni. ${numero?.data !== indice[0] ? '<a href="./">Torna al numero di oggi</a>' : ''}</p><div class="nomi">` +
-      indice.map(d => d === numero?.data ? `<span class="nome" style="background:var(--inchiostro);color:#fff;padding-right:12px">${fmt(d)}</span>`
-        : `<a class="nome" style="text-decoration:none;padding-right:12px" href="?numero=${d}">${fmt(d)}</a>`).join('') + '</div></section>';
+    $('laterale').innerHTML =
+      `<section class="widget"><h4>Chi sono</h4><div class="dentro chi-sono"><span class="avatar" aria-hidden="true">💋</span>` +
+      `<p style="margin:0">Sono <b>GLOSS</b>. Ogni mattina leggo tutte le riviste di moda così tu non devi farlo. Chi sono? Un segreto che non svelerò mai. ♥</p></div></section>` +
+      `<section class="widget" id="avvistamenti"><h4>I miei avvistamenti</h4><div class="dentro">` +
+      `<p style="margin:0">${seguiti.length ? (trovate ? `Oggi ${trovate === 1 ? "c'è una notizia" : `ci sono ${trovate} notizie`} su chi segui: cerca l'adesivo giallo ★` : 'Oggi niente su chi segui. Domani è un altro post.') : 'Segui una celebrità o un marchio: quando se ne parla, il post finisce in cima.'}</p>` +
+      `<form class="segui" id="segui"><input id="nuovo-nome" type="text" placeholder="Selena Gomez, Valentino…" aria-label="Nome da seguire" autocomplete="off" maxlength="40"><button type="submit">Segui</button></form>` +
+      nomi + (proposte ? `<div class="suggeriti">Idee: ${proposte}</div>` : '') + '</div></section>' +
+      (nuvola ? `<section class="widget"><h4>Etichette</h4><div class="dentro nuvola">${nuvola}</div></section>` : '') +
+      (archivio ? `<section class="widget" id="archivio"><h4>Archivio blog</h4><div class="dentro archivio">${archivio}</div></section>` : '') +
+      (riviste.length ? `<section class="widget"><h4>Le riviste che leggo</h4><div class="dentro"><ul>${riviste.map(f => `<li><a href="https://${esc(f.d)}" ${fuori}>${esc(f.d)}</a></li>`).join('')}</ul></div></section>` : '') +
+      `<section class="widget"><h4>Bottoni</h4><div class="dentro bottoni" aria-hidden="true">` +
+      `<span class="bottone88 b1">♥ fashion<br>addicted ♥</span><span class="bottone88 b2">100%<br>gossip</span><span class="bottone88 b3">no cookie<br>☺</span><span class="bottone88 b4">best viewed<br>con un caffè</span></div></section>`;
   }
 
   function mostra() {
-    document.querySelectorAll('.scelta button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === per)));
-    $('vai-numeri').hidden = indice.length < 2;
+    document.querySelectorAll('.menu [data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === per)));
+    laterale();
     if (!numero) return;
-    const d = new Date(numero.data + 'T12:00:00');
-    $('data').textContent = d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
-      (numero.data === indice[0] || !indice.length ? ' · il numero di stamattina' : ' · un numero passato');
-    $('apertura').hidden = !numero.apertura;
-    $('apertura').textContent = numero.apertura || '';
-
-    const visibili = numero.notizie.filter(perMe);
-    // prima le notizie su chi segui
-    const ordina = l => [...l].sort((a, b) => seguitiIn(b).length - seguitiIn(a).length);
-    let html = trend(numero.trend) + seguitiHtml();
-    for (const s of SEZIONI) {
-      const elenco = ordina(visibili.filter(n => n.sezione === s.id));
-      html += `<section class="sezione" id="${s.ancora}" aria-labelledby="t-${s.id}"><p class="etichetta-sezione">${s.etichetta}</p>` +
-        `<h2 id="t-${s.id}">${s.titolo}</h2><p class="sotto">${s.sotto}</p>` +
-        (elenco.length ? `<div class="griglia">${elenco.map(scheda).join('')}</div>` : `<p class="nessuna">Oggi qui tutto tace${per !== 'tutti' ? ' per ' + PER[per].toLowerCase() : ''}. Sospetto.</p>`) + '</section>';
-    }
-    if (numero.soloTitoli) html = `<p class="sotto">Oggi la redazione non ha risposto: ecco i titoli originali delle riviste.</p>` + html;
-    $('contenuto').innerHTML = html + numeriPassati();
+    const visibili = numero.notizie.filter(perMe).filter(n => !etichetta || n.sezione === etichetta || n.tema === etichetta);
+    // in cima le notizie su chi segui, poi lanci, sfilate e trend
+    const ordine = Object.keys(SEZIONI);
+    const elenco = [...visibili].sort((a, b) => (seguitiIn(b).length > 0) - (seguitiIn(a).length > 0) || ordine.indexOf(a.sezione) - ordine.indexOf(b.sezione));
+    const oggi = numero.data === indice[0] || !indice.length;
+    let html = `<h2 class="data-post">${giornoLungo(numero.data)}${oggi ? '' : ' · un numero passato, <a href="./">torna a oggi</a>'}</h2>`;
+    if (numero.apertura && !etichetta) html += `<article class="post"><p style="font:italic 17px/1.5 var(--titoli)">«${esc(numero.apertura)}»</p></article>`;
+    if (etichetta) html += `<p class="avviso-filtro">Stai guardando solo i post con l'etichetta <b>${esc(SEZIONI[etichetta] || etichetta)}</b>. <button type="button" data-etichetta="">Mostra tutti</button></p>`;
+    if (numero.soloTitoli) html += `<p class="avviso-filtro">Oggi la redazione non ha risposto: ecco i titoli originali delle riviste.</p>`;
+    html += trend(numero.trend);
+    html += elenco.length ? elenco.map(post).join('') : `<p class="vuoto">Oggi qui tutto tace${per !== 'tutti' ? ' per ' + per : ''}. Sospetto. ♥</p>`;
+    $('post').innerHTML = html;
+    const titoli = numero.notizie.filter(perMe).slice(0, 10).map(n => `<span>${esc(n.titolo)}</span>`).join('');
+    $('soffiate').hidden = !titoli;
+    $('scorre').innerHTML = titoli;
   }
 
-  document.querySelector('.scelta').addEventListener('click', e => {
+  document.querySelector('.menu').addEventListener('click', e => {
     const b = e.target.closest('button[data-per]');
     if (!b) return;
-    per = b.dataset.per; memoria.scrivi('per', per); mostra();
+    per = b.dataset.per; etichetta = null; memoria.scrivi('per', per); mostra();
   });
-  $('contenuto').addEventListener('submit', e => {
+  document.addEventListener('submit', e => {
     if (e.target.id !== 'segui') return;
     e.preventDefault();
     const v = $('nuovo-nome').value.trim().replace(/\s+/g, ' ');
     if (v.length >= 2 && !seguiti.some(x => parole(x) === parole(v))) { seguiti.push(v); memoria.scrivi('seguiti', seguiti); }
     mostra(); $('nuovo-nome')?.focus();
   });
-  $('contenuto').addEventListener('click', e => {
-    const togli = e.target.closest('[data-togli]'), aggiungi = e.target.closest('[data-aggiungi]');
+  document.addEventListener('click', e => {
+    const togli = e.target.closest('[data-togli]'), aggiungi = e.target.closest('[data-aggiungi]'), et = e.target.closest('[data-etichetta]');
     if (togli) { seguiti.splice(+togli.dataset.togli, 1); memoria.scrivi('seguiti', seguiti); mostra(); }
     if (aggiungi) { seguiti.push(aggiungi.dataset.aggiungi); memoria.scrivi('seguiti', seguiti); mostra(); }
+    if (et) { etichetta = et.dataset.etichetta && et.dataset.etichetta !== etichetta ? et.dataset.etichetta : null; mostra(); $('post').scrollIntoView({ block: 'start' }); }
   });
 
   (async () => {
@@ -295,9 +321,9 @@ footer a{color:#fff}
     if (!Array.isArray(indice)) indice = [];
     numero = await prendi(chiesto && /^\d{4}-\d{2}-\d{2}$/.test(chiesto) && indice.includes(chiesto) ? `dati/archivio/${chiesto}.json` : 'dati/oggi.json').catch(() => null);
     if (!numero || !Array.isArray(numero.notizie)) {
-      $('data').textContent = 'In attesa del primo numero';
-      $('contenuto').innerHTML = `<div class="vuoto"><p class="etichetta-sezione">Pazienza, cari</p><h2>Il primo numero sta arrivando</h2>` +
-        `<p>Ogni mattina presto qui trovate lanci, sfilate e trend, per lei e per lui. Io non ho detto niente.</p></div>`;
+      numero = null;
+      $('post').innerHTML = `<div class="vuoto"><h2 style="font:italic 26px var(--titoli);color:var(--rosa-scuro)">Il primo post sta arrivando…</h2>` +
+        `<p>Ogni mattina presto qui trovi lanci, sfilate e trend, per lei e per lui. Io non ho detto niente. ♥</p></div>`;
       mostra();
       return;
     }

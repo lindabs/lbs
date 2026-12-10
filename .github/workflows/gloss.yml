@@ -1,0 +1,66 @@
+# GLOSS by LBS: ogni mattina legge le riviste di moda e scrive il numero del giorno.
+# Usa lo stesso secret del notiziario, GEMINI_API_KEY (Settings → Secrets and variables → Actions).
+name: GLOSS by LBS
+
+on:
+  schedule:
+    - cron: '7 5 * * *'   # 05:07 UTC, cioè 6:07 in inverno e 7:07 in estate in Italia
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Solo una prova: mostra il numero nel riepilogo senza pubblicarlo'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: gloss
+  cancel-in-progress: false
+
+jobs:
+  numero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Legge le riviste e scrive il numero
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PROVA: ${{ inputs.prova }}
+        run: |
+          if [ "$PROVA" = "true" ]; then
+            node gloss/sorgenti/genera.mjs --prova | tee prova.txt
+            echo '### GLOSS, numero di prova' >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            head -c 60000 prova.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            node gloss/sorgenti/genera.mjs
+          fi
+      - name: Pubblica il numero
+        if: ${{ inputs.prova != true }}
+        run: |
+          git config user.name "gloss-by-lbs[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gloss/dati/oggi.json gloss/dati/archivio
+          git diff --cached --quiet && exit 0
+          git commit -m "GLOSS: il numero del $(TZ=Europe/Rome date +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
+      - name: Aggiorna il sito
+        # I salvataggi fatti da questo automatismo non fanno ripartire GitHub Pages da soli: lo chiediamo noi.
+        if: ${{ inputs.prova != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" && exit 0
+            sleep 30
+          done
+          echo "::warning::Non sono riuscito a chiedere l'aggiornamento del sito: si aggiornerà al prossimo salvataggio."

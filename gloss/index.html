@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GLOSS by LBS</title>
+<meta name="description" content="Visto, salvato, indossato: ogni mattina nuovi lanci, sfilate e trend online da sfogliare come carte, per lei e per lui, con i link alle fonti e ai siti dei marchi.">
+<meta property="og:title" content="GLOSS by LBS">
+<meta property="og:description" content="Visto, salvato, indossato. Ogni mattina lanci, sfilate e trend da sfogliare, per lei e per lui.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lindabs.github.io/lbs/gloss/">
+<meta property="og:image" content="https://lindabs.github.io/lbs/gloss/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b1430">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236b1430%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Didot%2CBodoni%2072%2CGeorgia%2Cserif%22%20font-size%3D%2240%22%20fill%3D%22%23efd6b8%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+/* GLOSS by LBS: il modello è un blog di moda di metà anni 2000. Rosa confetto, pois, glitter e widget nella colonna. */
+:root{
+  --rosa:#8f2647; --rosa-scuro:#6b1430; --confetto:#f3d3dc; --pallido:#fbf1f2; --nero:#2a0a14; --grigio:#7a5e66; --bordo:#e9b4c0;
+  --oro:#b98f6a; --vino-scuro:#3a0818;
+  --seta:radial-gradient(55% 75% at 28% 18%,rgba(255,220,232,.28),transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),linear-gradient(112deg,#3b0918 0%,#6c1530 24%,#94294a 38%,#5d1026 55%,#7d1b38 72%,#3a0816 100%);
+  --titoli:Georgia,"Times New Roman",serif; --testo:"Trebuchet MS","Lucida Grande",Verdana,Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--nero);font:14px/1.6 var(--testo);
+  background-color:#e9b4c0;
+  background-image:radial-gradient(#fbf1f2 18%,transparent 20%),radial-gradient(#fbf1f2 18%,transparent 20%);
+  background-size:36px 36px;background-position:0 0,18px 18px}
+a{color:var(--rosa);text-decoration:none}
+a:hover{color:var(--nero);text-decoration:underline}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px dotted var(--rosa-scuro);outline-offset:2px}
+
+.pagina{max-width:980px;margin:22px auto;background:#fff;border:1px solid var(--bordo);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 10px 30px rgba(107,20,48,.25)}
+
+/* intestazione */
+.intestazione{position:relative;text-align:center;padding:34px 20px 26px;overflow:hidden;color:#fff;
+  background:var(--seta)}
+.intestazione h1{margin:0;font:italic 700 clamp(54px,12vw,96px)/1 var(--titoli);letter-spacing:.04em;color:#fff;
+  text-shadow:0 0 6px #f3c6d2,0 0 18px #e9b4c0,0 0 36px rgba(239,214,184,.55)}
+.intestazione h1 a{color:inherit;text-decoration:none}
+.intestazione .by{font:italic 400 20px/1 var(--titoli);color:var(--confetto);margin:6px 0 0}
+.intestazione .descrizione{margin:12px 0 0;font-size:13px;letter-spacing:.18em;text-transform:lowercase;color:#e9b4c0}
+.brillio{position:absolute;font-size:18px;line-height:0;animation:brilla 2.4s ease-in-out infinite;pointer-events:none}
+.strass{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:middle;margin:0 .55em;
+  background:conic-gradient(from 20deg,#fff,#d9cdd2,#fff,#a8979e,#fff,#e9dde2,#fbf1f2,#b8a9af,#fff);
+  box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 6px rgba(255,255,255,.9),0 0 14px rgba(239,214,184,.75)}
+@keyframes brilla{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
+/* menu a schede lucide, come i bottoni web 2.0 */
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;background:linear-gradient(#fbf1f2,#e9b4c0);border-top:2px solid var(--rosa);border-bottom:1px solid var(--bordo)}
+.menu button,.menu a{border:1px solid #c98a9c;border-radius:6px 6px 0 0;padding:6px 14px;cursor:pointer;font:bold 12px/1.2 var(--testo);text-transform:uppercase;letter-spacing:.06em;color:var(--rosa-scuro);text-decoration:none;
+  background:linear-gradient(#fff 0%,#fbeef1 49%,#f3d3dc 50%,#f6e0e6 100%);box-shadow:inset 0 1px 0 #fff}
+.menu button:hover,.menu a:hover{color:#fff;background:linear-gradient(#b8466a 0%,#a3345a 49%,#8f2647 50%,#a3345a 100%);text-decoration:none}
+.menu [aria-pressed=true]{color:#fff;background:linear-gradient(#a3345a 0%,#7d1b38 49%,#6b1430 50%,#8f2647 100%);border-color:#5d1026}
+
+/* le ultime soffiate che scorrono */
+.soffiate{display:flex;align-items:center;gap:10px;background:var(--vino-scuro);color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
+.soffiate b{flex:none;background:var(--rosa);padding:5px 10px;text-transform:uppercase;letter-spacing:.1em}
+.soffiate .nastro{overflow:hidden;flex:1}
+.soffiate .scorre{display:inline-block;padding-left:100%;animation:scorre 60s linear infinite}
+.soffiate .scorre span{margin-right:36px}
+.soffiate .scorre span::before{content:"♥ ";color:var(--rosa)}
+@keyframes scorre{to{transform:translateX(-100%)}}
+.soffiate:hover .scorre{animation-play-state:paused}
+
+/* due colonne */
+.colonne{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;padding:24px 24px 10px}
+
+/* post */
+.data-post{margin:0 0 10px;font:bold 11px/1.4 var(--testo);text-transform:uppercase;letter-spacing:.14em;color:var(--grigio);border-bottom:1px dotted var(--bordo);padding-bottom:4px}
+.post{margin:0 0 30px;padding-bottom:22px;border-bottom:1px dashed var(--bordo);position:relative}
+.post:last-child{border-bottom:0}
+.post h2,.post h3{margin:0 0 8px;font:400 22px/1.3 var(--titoli);color:var(--rosa-scuro)}
+.post h2 em,.post h3 em{color:var(--rosa);font-weight:700}
+.post p{margin:0 0 10px}
+.post.preferito{background:var(--pallido);border:1px dashed var(--rosa);padding:14px 16px;border-radius:4px}
+.adesivo{position:absolute;top:-12px;right:-6px;transform:rotate(6deg);background:#efd6b8;color:var(--nero);font:bold 11px/1 var(--testo);padding:6px 10px;box-shadow:1px 2px 0 rgba(0,0,0,.15);letter-spacing:.04em}
+.foto{display:block;text-align:center;margin:6px 0 12px}
+.foto img{max-width:min(100%,400px);max-height:340px;border:1px solid #e9c9d1;padding:5px;background:#fff;box-shadow:2px 2px 6px rgba(107,20,48,.15)}
+.foto small{display:block;font-size:11px;color:var(--grigio)}
+.spunto{margin:0 0 10px;padding:8px 12px;background:#fbf3e8;border:1px dashed var(--oro);font-size:13px}
+.spunto b{color:var(--rosa-scuro)}
+.piede-post{font-size:12px;color:var(--grigio);background:var(--pallido);border-top:1px solid var(--confetto);padding:6px 10px;line-height:1.8}
+.piede-post .sep{color:var(--bordo);margin:0 6px}
+.marchio{display:inline-block;border:1px solid var(--bordo);background:#fff;border-radius:3px;padding:0 6px;margin:0 3px 3px 0;font-size:12px;font-weight:bold}
+.marchio.cerca{font-weight:normal;border-style:dashed;color:var(--grigio)}
+
+/* il trend del giorno: il post in evidenza */
+.evidenza{border:3px double var(--rosa);padding:16px 18px;background:#fff linear-gradient(#fff,var(--pallido));position:relative}
+.evidenza .fiocco{display:inline-block;background:var(--rosa);color:#fff;font:bold 11px/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;margin-bottom:8px}
+.evidenza h2{font-size:28px}
+.palette{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.colore{display:flex;flex-direction:column;align-items:center;width:84px;font-size:11px;text-align:center;line-height:1.3}
+.colore i{width:60px;height:60px;border:4px solid #fff;outline:1px solid var(--bordo);box-shadow:1px 2px 4px rgba(0,0,0,.15);margin-bottom:4px}
+.idee{margin:0 0 10px;padding:0;list-style:none}
+.idee li{padding:6px 0 6px 24px;position:relative;border-bottom:1px dotted var(--confetto)}
+.idee li::before{content:"♥";position:absolute;left:2px;top:5px;color:var(--rosa)}
+.idee b{color:var(--rosa-scuro)}
+
+/* colonna laterale */
+.widget{margin:0 0 22px;border:1px solid var(--bordo);background:#fff}
+.widget h4{margin:0;padding:6px 10px;font:bold 12px/1.3 var(--testo);text-transform:uppercase;letter-spacing:.12em;color:#fff;background:linear-gradient(#a3345a,#6b1430)}
+.widget h4::before{content:"♥ "}
+.widget .dentro{padding:10px 12px;font-size:13px}
+.widget ul{margin:0;padding:0;list-style:none}
+.widget li{padding:3px 0;border-bottom:1px dotted var(--confetto)}
+.widget li:last-child{border-bottom:0}
+.chi-sono{display:flex;gap:10px;align-items:flex-start}
+.avatar{flex:none;width:64px;height:64px;border:3px solid #fff;outline:1px solid var(--bordo);background:radial-gradient(circle at 50% 38%,#f3d3dc 0 30%,transparent 31%),linear-gradient(#8f2647,#7a0f3f);display:grid;place-items:center;font-size:30px}
+.segui{display:flex;gap:4px;margin:6px 0 8px}
+.segui input{flex:1;min-width:0;border:1px solid var(--bordo);padding:4px 6px;font-size:12px;background:var(--pallido)}
+.segui button,.bottoncino{border:1px solid #c98a9c;background:linear-gradient(#fff,#f3d3dc);color:var(--rosa-scuro);font:bold 11px/1 var(--testo);padding:5px 8px;cursor:pointer;border-radius:3px}
+.segui button:hover,.bottoncino:hover{background:linear-gradient(#b8466a,#8f2647);color:#fff}
+.nome{display:inline-flex;align-items:center;gap:4px;background:var(--pallido);border:1px solid var(--bordo);border-radius:10px;padding:1px 2px 1px 8px;margin:0 3px 4px 0;font-size:12px}
+.nome button{border:0;background:none;cursor:pointer;color:var(--rosa);font-weight:bold;padding:0 4px}
+.suggeriti{font-size:11px;color:var(--grigio);margin-top:4px}
+.suggeriti button{border:0;background:none;color:var(--rosa);cursor:pointer;padding:0;margin-right:6px;font-size:11px;text-decoration:underline dotted}
+.nuvola{line-height:1.9}
+.nuvola button{border:0;background:none;color:var(--rosa);cursor:pointer;padding:0 3px;font-family:var(--testo)}
+.nuvola button:hover{color:var(--nero);text-decoration:underline}
+.nuvola button[aria-pressed=true]{background:var(--rosa);color:#fff;border-radius:2px}
+.archivio summary{cursor:pointer;color:var(--rosa-scuro);font-weight:bold}
+.archivio ul{margin:4px 0 0 14px}
+.archivio .oggi{font-weight:bold;color:var(--nero)}
+.bottoni{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bottone88{width:88px;height:31px;display:grid;place-items:center;text-align:center;font:bold 9px/1.1 Verdana,Tahoma,sans-serif;letter-spacing:.02em;border:1px solid #000;text-transform:uppercase}
+.b1{background:linear-gradient(#b8466a,#6b1430);color:#fff}
+.b2{background:#22050e;color:#e9b4c0}
+.b3{background:linear-gradient(#fff4e4,#d7b38d);color:#5d1026}
+.b4{background:linear-gradient(#e0f2ff,#9fd3ff);color:#0b3a66}
+
+.avviso-filtro{background:#fbf3e8;border:1px dashed var(--oro);padding:6px 10px;font-size:12px;margin:0 0 16px}
+.avviso-filtro button{border:0;background:none;color:var(--rosa);cursor:pointer;text-decoration:underline;padding:0;font-size:12px}
+.vuoto{text-align:center;padding:40px 10px;color:var(--grigio)}
+
+footer{text-align:center;font-size:11px;color:var(--grigio);padding:14px 20px 18px;border-top:1px dashed var(--bordo);background:var(--pallido)}
+footer p{margin:0 0 6px}
+footer .firma{font:italic 15px/1.4 var(--titoli);color:var(--rosa-scuro)}
+
+@media (max-width:760px){
+  .pagina{margin:0;border:0;box-shadow:none}
+  .colonne{grid-template-columns:1fr;padding:16px 14px 6px}
+  .menu{position:sticky;top:0;z-index:5}
+  .menu{gap:3px;padding:8px 4px}
+  .menu button,.menu a{padding:6px 7px;font-size:11px;letter-spacing:.03em}
+  .widget{scroll-margin-top:56px}
+  .post h2,.post h3{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .brillio{animation:none;opacity:.7}
+  .soffiate .scorre{animation:none;padding-left:10px}
+}
+
+/* il mazzo di carte: si sfoglia come un'app di incontri, a destra si salva, a sinistra si passa */
+.filtri{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:0 0 14px}
+.filtri button{border:1px solid var(--bordo);background:#fff;color:var(--rosa-scuro);border-radius:999px;padding:4px 12px;font:bold 12px/1.4 var(--testo);cursor:pointer}
+.filtri button[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.contatore{text-align:center;font-size:12px;color:var(--grigio);margin:0 0 10px;letter-spacing:.06em}
+.contatore b{color:var(--rosa-scuro)}
+.mazzo{position:relative;width:min(100%,400px);height:min(560px,68vh);min-height:430px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.carta{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#3a0818;color:#fff;box-shadow:0 12px 28px rgba(58,8,24,.28);
+  border:5px solid #fff;outline:1px solid var(--bordo);cursor:grab;transition:transform .3s ease,opacity .3s ease;will-change:transform}
+.carta.dietro1{transform:translateY(12px) scale(.96) rotate(-2deg);pointer-events:none}
+.carta.dietro2{transform:translateY(24px) scale(.92) rotate(2.5deg);pointer-events:none}
+.carta.trascina{transition:none;cursor:grabbing}
+.carta .sfondo{position:absolute;inset:0;background:linear-gradient(160deg,#b8466a,#6b1430 60%,#3a0818);display:grid;place-items:center;font-size:110px}
+.carta .sfondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carta .velo{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(20,6,14,.55) 60%,rgba(20,6,14,.92) 100%)}
+.carta .info{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 16px}
+.carta .chip{display:inline-block;font:bold 10px/1 var(--testo);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.2);margin:0 4px 8px 0;backdrop-filter:blur(4px)}
+.carta .chip.rosa{background:var(--rosa)}
+.carta h3{margin:0 0 6px;font:400 24px/1.2 var(--titoli);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.carta h3 em{color:#f3c6d2;font-weight:700}
+.carta p{margin:0 0 10px;font-size:14px;line-height:1.45;color:#f6e6ee;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.carta .leggi{font:bold 12px/1 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:#f3d3dc}
+.carta .credito{position:absolute;top:10px;right:10px;font-size:10px;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:999px}
+.carta .adesivo{top:14px;left:-4px;right:auto;transform:rotate(-6deg)}
+.timbro{position:absolute;top:34px;font:900 30px/1 var(--testo);letter-spacing:.08em;padding:6px 12px;border:4px solid;border-radius:8px;opacity:0;pointer-events:none;text-shadow:none}
+.timbro.salva{left:20px;color:#8f2647;border-color:#8f2647;transform:rotate(-14deg);background:rgba(255,255,255,.85)}
+.timbro.passa{right:20px;color:#7a6b73;border-color:#7a6b73;transform:rotate(14deg);background:rgba(255,255,255,.85)}
+/* la carta del trend del giorno */
+.carta.trend-carta{background:var(--vino-scuro)}
+.carta.trend-carta .sfondo{background:var(--seta);font-size:0}
+.trend-carta .campioni{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center;gap:10px;flex-wrap:nowrap;padding:0 16px}
+.trend-carta .nomi-colori{position:absolute;top:172px;left:16px;right:16px;text-align:center;font:italic 15px/1.4 var(--titoli);color:#f3d3dc}
+.trend-carta .campioni i{width:64px;height:64px;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.trend-carta .campioni i:nth-child(odd){transform:rotate(-5deg)}.trend-carta .campioni i:nth-child(even){transform:rotate(4deg)}
+.trend-carta .fiocco{position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--rosa);color:#fff;font:bold 11px/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}
+.trend-carta h3{font-size:32px;text-shadow:0 0 6px rgba(243,198,210,.8),0 0 18px rgba(239,214,184,.5)}
+/* pulsanti sotto il mazzo */
+.pulsanti{display:flex;justify-content:center;align-items:center;gap:14px;margin:30px 0 6px}
+.tondo{width:56px;height:56px;border-radius:50%;border:1px solid var(--bordo);background:#fff;cursor:pointer;font-size:22px;line-height:1;box-shadow:0 4px 10px rgba(107,20,48,.18);display:grid;place-items:center;transition:transform .15s}
+.tondo:hover{transform:scale(1.08)}
+.tondo:disabled{opacity:.35;cursor:default;transform:none}
+.tondo.piccolo{width:42px;height:42px;font-size:16px;color:var(--grigio)}
+.tondo.passa{color:#7a6b73}
+.tondo.salva{color:#fff;background:linear-gradient(#b8466a,#8f2647);border-color:#6b1430}
+.tondo.leggi{width:auto;padding:0 18px;border-radius:999px;font:bold 13px/1 var(--testo);letter-spacing:.06em;text-transform:uppercase;color:var(--rosa-scuro);height:46px}
+.aiuto{text-align:center;font-size:11px;color:var(--grigio);margin:6px 0 0}
+.fine{position:absolute;inset:0;border:2px dashed var(--bordo);border-radius:16px;display:grid;place-items:center;text-align:center;padding:24px;background:var(--pallido)}
+.fine h3{font:italic 26px/1.2 var(--titoli);color:var(--rosa-scuro);margin:0 0 8px}
+.fine p{margin:0 0 14px;color:var(--grigio)}
+/* la finestrella che si apre: un popup da vecchio sito */
+dialog.finestra{width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 30px);padding:0;border:1px solid #c98a9c;border-radius:8px;box-shadow:0 20px 50px rgba(34,5,14,.45);background:#fff;color:var(--nero)}
+dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
+.barra-titolo{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:linear-gradient(#b8466a,#8f2647 50%,#6b1430 51%,#a3345a);color:#fff;font:bold 12px/1 var(--testo);letter-spacing:.04em}
+.barra-titolo span{flex:1}
+.barra-titolo button{width:24px;height:22px;border:1px solid #fff;border-radius:4px;background:rgba(255,255,255,.2);color:#fff;font:bold 14px/1 var(--testo);cursor:pointer}
+.finestra .contenuto{padding:16px 18px 18px}
+.finestra .contenuto h2{margin:0 0 10px;font:400 24px/1.25 var(--titoli);color:var(--rosa-scuro)}
+.finestra .contenuto h2 em{color:var(--rosa);font-weight:700}
+.finestra .post{margin:0;padding:0;border:0}
+.finestra .azioni{display:flex;gap:8px;justify-content:space-between;padding:10px 18px 16px;border-top:1px dashed var(--bordo)}
+.preferiti li{display:flex;gap:6px;align-items:flex-start}
+.preferiti li button.apri{flex:1;text-align:left;border:0;background:none;color:var(--rosa);cursor:pointer;padding:0;font-size:12px}
+.preferiti li button.apri:hover{text-decoration:underline}
+.preferiti li button.via{border:0;background:none;color:var(--grigio);cursor:pointer;padding:0 2px}
+/* la sezione su LBS e sul progetto */
+.monogramma{flex:none;width:64px;height:64px;border:3px solid #fff;outline:1px solid var(--bordo);display:grid;place-items:center;
+  font:italic 700 20px/1 var(--titoli);color:#fff;letter-spacing:.04em;text-shadow:0 0 6px rgba(243,198,210,.8);background:var(--seta)}
+.chi-sono-intro{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+.chi-sono-intro .monogramma{width:84px;height:84px;font-size:26px}
+.chi-sono-intro p{margin:0;font:italic 18px/1.4 var(--titoli);color:var(--rosa-scuro)}
+.finestra h3{margin:18px 0 6px;font:400 20px/1.3 var(--titoli);color:var(--rosa-scuro);border-bottom:1px dotted var(--bordo);padding-bottom:4px}
+.finestra .passi{margin:0 0 10px;padding:0;list-style:none}
+.finestra .passi li{padding:5px 0 5px 24px;position:relative}
+.finestra .passi li::before{content:"♥";position:absolute;left:4px;color:var(--rosa)}
+.link-piede{display:inline-block;margin:4px 6px 0 0}
+footer .chi{margin-top:4px}
+footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+@media (max-width:760px){
+  .mazzo{height:min(520px,62vh);min-height:400px}
+  .carta h3{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.carta{transition:none}}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="intestazione">
+    <span class="brillio" style="left:8%;top:24%"><i class="strass"></i></span><span class="brillio" style="left:18%;top:66%;animation-delay:.8s;font-size:12px"><i class="strass"></i></span>
+    <span class="brillio" style="right:12%;top:20%;animation-delay:.4s"><i class="strass"></i></span><span class="brillio" style="right:22%;top:72%;animation-delay:1.4s;font-size:12px"><i class="strass"></i></span>
+    <span class="brillio" style="left:46%;top:10%;animation-delay:1.9s;font-size:10px"><i class="strass"></i></span>
+    <h1><a href="./">GLOSS</a></h1>
+    <p class="by">by LBS</p>
+    <p class="descrizione"><i class="strass" aria-hidden="true"></i>visto, salvato, indossato<i class="strass" aria-hidden="true"></i></p>
+  </header>
+  <nav class="menu" aria-label="Per chi">
+    <button type="button" data-per="tutti" aria-pressed="true">Home</button>
+    <button type="button" data-per="lei" aria-pressed="false">♀ Lei</button>
+    <button type="button" data-per="lui" aria-pressed="false">♂ Lui</button>
+    <a href="#preferiti">♥ Preferiti</a>
+    <a href="#avvistamenti">★ Segui</a>
+  </nav>
+  <div class="soffiate" id="soffiate" hidden><b>Ultime soffiate</b><div class="nastro"><div class="scorre" id="scorre"></div></div></div>
+
+  <div class="colonne">
+    <main id="post" aria-live="polite"><p class="vuoto">Sto mischiando le carte… ♥</p></main>
+    <aside id="laterale" aria-label="Colonna laterale"></aside>
+  </div>
+
+  <footer>
+    <p class="firma">Con affetto, e un filo di veleno. ♥ GLOSS</p>
+    <p>Ogni mattina un'intelligenza artificiale legge i titoli delle riviste di moda e scrive questo blog: può sbagliare,
+      quindi prima di comprare o di raccontarlo in giro apri sempre la fonte. Le foto appartengono alle testate e portano ai loro articoli.</p>
+    <p>Niente cookie, niente account: i nomi che segui restano solo su questo dispositivo. · © GLOSS by LBS</p>
+    <p class="chi"><button type="button" data-chi-sono>Il progetto e chi sono</button></p>
+  </footer>
+</div>
+
+
+<!-- La sezione "Il progetto e chi sono": si cambia qui, è testo normale. -->
+<template id="testo-chi-sono">
+  <div class="chi-sono-intro"><span class="monogramma" aria-hidden="true">LBS</span>
+    <p>Dietro ogni biglietto c'è un mondo. Dietro GLOSS ci sono io.</p></div>
+  <h3>Il progetto</h3>
+  <p>GLOSS è un piccolo blog di moda che si scrive da solo ogni mattina. Un'intelligenza artificiale legge le riviste di moda,
+    beauty e streetwear, sceglie le novità e le racconta con la voce di una narratrice un po' pettegola: i lanci delle celebrità,
+    le sfilate da cui rubare un'idea, i trend di cui si parla online. Per lei e per lui.</p>
+  <p>L'ho pensato per chi ama la moda ma non ha tempo di sfogliare dieci riviste prima del caffè. E perché dal lusso si può
+    sempre prendere spunto: una camicia vista in passerella può diventare il tuo look di tutti i giorni.</p>
+  <ul class="passi">
+    <li>Ogni mattina un nuovo mazzo: a destra salvi, a sinistra passi, toccando leggi tutto.</li>
+    <li>Ogni notizia porta all'articolo originale e, quando c'è, al sito ufficiale del marchio.</li>
+    <li>Segui i nomi che ti interessano: quando se ne parla, la carta arriva per prima.</li>
+  </ul>
+  <h3>Chi sono</h3>
+  <p><b>Sono LBS.</b> Idee, progetti ed eventi che prendono forma e diventano esperienze, con l'aiuto dell'intelligenza artificiale.
+    Ogni progetto comincia da un'idea, che disegno, metto alla prova e rifinisco con cura, finché non diventa un'esperienza capace di lasciare il segno.</p>
+  <p>Sono dottoressa in Giurisprudenza, esperta di privacy e intelligenza artificiale. Per questo anche GLOSS rispetta chi lo legge:
+    niente cookie, niente account, e quello che salvi resta solo sul tuo telefono.</p>
+  <p>Hai un'idea o un progetto? Raccontamelo: trovi i miei contatti sul biglietto da visita.</p>
+  <p><a class="marchio link-piede" href="https://lindabs.github.io/lbs/" target="_blank" rel="noopener">Il mio biglietto da visita ↗</a></p>
+</template>
+
+<dialog class="finestra" id="finestra" aria-labelledby="finestra-titolo">
+  <div class="barra-titolo"><span id="finestra-titolo">♥ avvistamento.html</span><button type="button" id="finestra-chiudi" aria-label="Chiudi">×</button></div>
+  <div class="contenuto" id="finestra-corpo"></div>
+  <div class="azioni" id="finestra-azioni"><button class="bottoncino" type="button" id="finestra-passa">✕ Passa</button><button class="bottoncino" type="button" id="finestra-salva">♥ Salva</button></div>
+</dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const link = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  const fuori = 'target="_blank" rel="noopener noreferrer"';
+  const prendi = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const memoria = {
+    leggi(k, d) { try { return JSON.parse(localStorage.getItem('gloss:' + k)) ?? d; } catch { return d; } },
+    scrivi(k, v) { try { localStorage.setItem('gloss:' + k, JSON.stringify(v)); } catch {} },
+  };
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const SEZIONI = { lanci: 'Nuovi lanci', sfilate: 'Dalle sfilate', trend: 'Trend online' };
+  const PER = { lei: 'lei', lui: 'lui', tutti: 'lei & lui' };
+  const EMOJI = { abbigliamento: '👗', scarpe: '👠', borse: '👜', gioielli: '💍', beauty: '💄', profumi: '🌸', sneaker: '👟', accessori: '🧣' };
+  const SUGGERITI = ['Selena Gomez', 'Zendaya', 'Hailey Bieber', 'Valentino', 'Miu Miu', 'Nike', 'Timothée Chalamet', 'Rihanna'];
+
+  let numero = null, indice = [], etichetta = null, mazzo = [], pos = 0, storia = [];
+  let per = memoria.leggi('per', 'tutti'), seguiti = memoria.leggi('seguiti', []), preferiti = memoria.leggi('preferiti', []);
+
+  const parole = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const testoDi = n => parole([n.titolo, n.testo, ...(n.persone || []), ...(n.marchi || []).map(m => m.nome), ...(n.fonti || []).map(f => f.t)].join(' '));
+  const seguitiIn = n => { const t = testoDi(n); return seguiti.filter(s => t.includes(parole(s))); };
+  // le notizie su chi segui si vedono sempre, anche con il filtro Lei o Lui
+  const perMe = n => per === 'tutti' || n.per === per || n.per === 'tutti' || seguitiIn(n).length > 0;
+  const titolo = t => { const m = String(t).match(/^(Avvistat[aoie]:)\s*(.*)$/i); return m ? `<em>${esc(m[1])}</em> ${esc(m[2])}` : esc(t); };
+  const giornoLungo = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const chiave = n => n.tipo === 'trend' ? 'trend:' + numero?.data : (n.fonti?.[0]?.u || n.titolo);
+  const salvata = n => preferiti.some(p => p.k === chiave(n));
+
+  // ---------- il mazzo ----------
+
+  function preparaMazzo() {
+    const ordine = Object.keys(SEZIONI);
+    const notizie = (numero?.notizie || []).filter(perMe).filter(n => !etichetta || n.sezione === etichetta || n.tema === etichetta);
+    notizie.sort((a, b) => (seguitiIn(b).length > 0) - (seguitiIn(a).length > 0) || ordine.indexOf(a.sezione) - ordine.indexOf(b.sezione));
+    mazzo = (numero?.trend && !etichetta ? [{ tipo: 'trend', ...numero.trend }] : []).concat(notizie);
+    pos = 0; storia = [];
+  }
+
+  function carta(n, classe) {
+    if (n.tipo === 'trend') {
+      const campioni = (n.palette || []).slice(0, 4).map(c => `<i style="background:${/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : '#888'}"></i>`).join('');
+      return `<article class="carta trend-carta ${classe}"><div class="sfondo"></div><span class="fiocco">★ Il trend del giorno</span>` +
+        `<div class="campioni">${campioni}</div><p class="nomi-colori">${(n.palette || []).slice(0, 4).map(c => esc(c.nome)).join(' · ')}</p><div class="velo"></div><div class="info"><h3>${esc(n.nome)}</h3><p>${esc(n.perche)}</p>` +
+        `<span class="leggi">Tocca per le idee lei & lui ›</span></div>${timbri()}</article>`;
+    }
+    const tuoi = seguitiIn(n);
+    const img = n.immagine?.src ? `<img src="${esc(n.immagine.src)}" alt="" decoding="async" referrerpolicy="no-referrer" draggable="false" onerror="this.remove()">` : '';
+    return `<article class="carta ${classe}"><div class="sfondo">${EMOJI[n.tema] || '💋'}${img}</div><div class="velo"></div>` +
+      (n.immagine?.src ? `<span class="credito">foto: ${esc(n.immagine.da)}</span>` : '') +
+      (tuoi.length ? `<span class="adesivo">★ ${esc(tuoi[0])}!</span>` : '') +
+      `<div class="info"><span class="chip rosa">${esc(SEZIONI[n.sezione] || '')}</span><span class="chip">${esc(PER[n.per] || PER.tutti)}</span>` +
+      (n.tema ? `<span class="chip">${esc(n.tema)}</span>` : '') +
+      `<h3>${titolo(n.titolo)}</h3>${n.testo ? `<p>${esc(n.testo)}</p>` : ''}<span class="leggi">Tocca per leggere tutto ›</span></div>${timbri()}</article>`;
+  }
+  const timbri = () => '<span class="timbro salva">♥ SALVA</span><span class="timbro passa">PASSA ✕</span>';
+
+  function mostraMazzo() {
+    const filtri = [['', 'Tutto'], ...Object.entries(SEZIONI)].map(([k, v]) =>
+      `<button type="button" data-etichetta="${k}" aria-pressed="${(etichetta || '') === k}">${v}</button>`).join('');
+    const oggi = numero.data === indice[0] || !indice.length;
+    let html = `<h2 class="data-post">${giornoLungo(numero.data)}${oggi ? '' : ' · un numero passato, <a href="./">torna a oggi</a>'}</h2>`;
+    if (numero.apertura) html += `<p style="font:italic 16px/1.45 var(--titoli);text-align:center;margin:0 0 14px">«${esc(numero.apertura)}»</p>`;
+    if (numero.soloTitoli) html += `<p class="avviso-filtro">Oggi la redazione non ha risposto: ecco i titoli originali delle riviste.</p>`;
+    html += `<div class="filtri" role="group" aria-label="Sezioni">${filtri}</div>`;
+    const resta = mazzo.length - pos;
+    html += `<p class="contatore" aria-live="polite">${resta > 0 ? `Avvistamento <b>${pos + 1}</b> di ${mazzo.length}` : `Hai visto tutti i ${mazzo.length} avvistamenti`}</p>`;
+    html += '<div class="mazzo" id="mazzo">';
+    if (resta > 0) {
+      // si disegnano dal fondo, così la carta in cima è l'ultima e sta sopra
+      for (let i = Math.min(pos + 2, mazzo.length - 1); i >= pos; i--) html += carta(mazzo[i], i === pos ? 'cima' : 'dietro' + (i - pos));
+    } else {
+      const mie = mazzo.filter(salvata).length;
+      html += `<div class="fine"><div><h3>È tutto, per oggi.</h3><p>${mie ? `Ne hai salvati ${mie}: li trovi nei <a href="#preferiti">tuoi preferiti ♥</a>.` : 'Domattina nuove soffiate. Io non ho detto niente.'}</p>` +
+        `<button class="bottoncino" type="button" id="ricomincia">↺ Ricomincia il mazzo</button></div></div>`;
+    }
+    html += '</div>';
+    html += `<div class="pulsanti"><button class="tondo piccolo" type="button" id="indietro" aria-label="Torna alla carta di prima" ${storia.length ? '' : 'disabled'}>↺</button>` +
+      `<button class="tondo passa" type="button" id="passa" aria-label="Passa" ${resta ? '' : 'disabled'}>✕</button>` +
+      `<button class="tondo leggi" type="button" id="leggi" ${resta ? '' : 'disabled'}>Leggi</button>` +
+      `<button class="tondo salva" type="button" id="salva" aria-label="Salva nei preferiti" ${resta ? '' : 'disabled'}>♥</button></div>` +
+      `<p class="aiuto">Scorri a destra per salvare, a sinistra per passare. Tocca la carta per leggerla.</p>`;
+    $('post').innerHTML = html;
+    agganciaTrascina();
+  }
+
+  function avanti(verso) {
+    if (pos >= mazzo.length) return;
+    const n = mazzo[pos];
+    if (verso === 'salva' && !salvata(n)) { preferiti.unshift({ k: chiave(n), data: numero.data, n }); preferiti = preferiti.slice(0, 60); memoria.scrivi('preferiti', preferiti); }
+    const el = document.querySelector('.carta.cima');
+    storia.push(pos); pos++;
+    const fatto = () => { mostraMazzo(); laterale(); };
+    if (!el || calma) return fatto();
+    el.classList.remove('trascina');
+    el.style.transform = `translateX(${verso === 'salva' ? 140 : -140}%) rotate(${verso === 'salva' ? 24 : -24}deg)`;
+    el.style.opacity = '0';
+    setTimeout(fatto, 260);
+  }
+
+  function agganciaTrascina() {
+    const el = document.querySelector('.carta.cima');
+    if (!el) return;
+    let x0 = null, y0 = 0, dx = 0, mosso = false;
+    const timbro = (cls, v) => { el.querySelector('.timbro.' + cls).style.opacity = v; };
+    el.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; mosso = false; el.setPointerCapture(e.pointerId); el.classList.add('trascina'); });
+    el.addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (Math.abs(dx) > 6) mosso = true;
+      el.style.transform = `translateX(${dx}px) translateY(${(e.clientY - y0) * 0.15}px) rotate(${dx / 18}deg)`;
+      timbro('salva', Math.max(0, Math.min(1, dx / 90))); timbro('passa', Math.max(0, Math.min(1, -dx / 90)));
+    });
+    const lascia = () => {
+      if (x0 === null) return;
+      x0 = null;
+      if (dx > 100) return avanti('salva');
+      if (dx < -100) return avanti('passa');
+      el.classList.remove('trascina'); el.style.transform = ''; timbro('salva', 0); timbro('passa', 0);
+      if (!mosso) apri(mazzo[pos]);
+    };
+    el.addEventListener('pointerup', lascia);
+    el.addEventListener('pointercancel', () => { x0 = null; el.classList.remove('trascina'); el.style.transform = ''; });
+  }
+
+  // ---------- la finestrella con l'articolo completo ----------
+
+  function dettaglio(n) {
+    if (n.tipo === 'trend') {
+      const idee = (n.idee || []).map(x => `<li><b>${esc(x.occasione)}:</b> ` +
+        [per !== 'lui' && x.lei ? `<i>lei</i>, ${esc(x.lei)}` : '', per !== 'lei' && x.lui ? `<i>lui</i>, ${esc(x.lui)}` : ''].filter(Boolean).join(' · ') + '</li>').join('');
+      const palette = (n.palette || []).map(c => `<span class="colore"><i style="background:${/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : '#888'}"></i>${esc(c.nome)}</span>`).join('');
+      const fonti = (n.fonti || []).map(f => `<a href="${esc(link(f.u))}" ${fuori}>${esc(f.d)}</a>`).join(', ');
+      return `<h2>★ ${esc(n.nome)}</h2><p>${esc(n.perche)}</p>` + (palette ? `<div class="palette">${palette}</div>` : '') +
+        (idee ? `<p><b>Come metterlo</b></p><ul class="idee">${idee}</ul>` : '') + (fonti ? `<div class="piede-post">Ne parlano: ${fonti}</div>` : '');
+    }
+    const img = n.immagine?.src ? `<a class="foto" href="${esc(link(n.immagine.link))}" ${fuori}><img src="${esc(n.immagine.src)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>foto: ${esc(n.immagine.da)}</small></a>` : '';
+    const marchi = (n.marchi || []).map(m => m.ufficiale
+      ? `<a class="marchio" href="${esc(link(m.url))}" ${fuori} title="Sito ufficiale di ${esc(m.nome)}">${esc(m.nome)} ↗</a>`
+      : `<a class="marchio cerca" href="${esc(link(m.url))}" ${fuori} title="Cerca il sito di ${esc(m.nome)}">${esc(m.nome)} ?</a>`).join('');
+    const fonti = (n.fonti || []).map(f => `<a href="${esc(link(f.u))}" ${fuori} title="${esc(f.t)}">${esc(f.d)}</a>`).join(', ');
+    const etichette = [SEZIONI[n.sezione], n.tema, PER[n.per]].filter(Boolean).map(esc).join(', ');
+    return `<h2>${titolo(n.titolo)}</h2>${img}` + (n.testo ? `<p>${esc(n.testo)}</p>` : '') +
+      (n.spunto ? `<p class="spunto"><b>✂ Ruba l'idea:</b> ${esc(n.spunto)}</p>` : '') +
+      (marchi ? `<p><b>Vai al sito:</b><br>${marchi}</p>` : '') +
+      `<div class="piede-post">Etichette: ${etichette}${fonti ? `<span class="sep">|</span>Leggi l'articolo su ${fonti}` : ''}</div>`;
+  }
+
+  let aperta = null;
+  function apri(n, dalMazzo = true) {
+    if (!n) return;
+    aperta = { n, dalMazzo };
+    $('finestra-corpo').innerHTML = dettaglio(n);
+    $('finestra-titolo').textContent = n.tipo === 'trend' ? '★ trend_del_giorno.html' : '♥ avvistamento.html';
+    $('finestra-salva').textContent = salvata(n) ? '♥ Già nei preferiti' : '♥ Salva';
+    $('finestra-salva').disabled = salvata(n) && !dalMazzo;
+    $('finestra-passa').hidden = !dalMazzo;
+    $('finestra-azioni').hidden = false;
+    const d = $('finestra');
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function apriChiSono() {
+    aperta = null;
+    $('finestra-corpo').innerHTML = $('testo-chi-sono').innerHTML;
+    $('finestra-titolo').textContent = '♥ chi_sono.html';
+    $('finestra-azioni').hidden = true;
+    const d = $('finestra');
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  const chiudi = () => { const d = $('finestra'); if (d.close) d.close(); else d.removeAttribute('open'); };
+
+  // ---------- la colonna ----------
+
+  function laterale() {
+    const visibili = numero ? numero.notizie.filter(perMe) : [];
+    const trovate = visibili.filter(n => seguitiIn(n).length).length;
+    const nomi = seguiti.map((s, i) => `<span class="nome">${esc(s)}<button type="button" data-togli="${i}" aria-label="Smetti di seguire ${esc(s)}">×</button></span>`).join('');
+    const proposte = SUGGERITI.filter(s => !seguiti.some(x => parole(x) === parole(s))).slice(0, 5)
+      .map(s => `<button type="button" data-aggiungi="${esc(s)}">${esc(s)}</button>`).join('');
+    const mesi = {};
+    for (const d of indice) (mesi[d.slice(0, 7)] ||= []).push(d);
+    const archivio = Object.entries(mesi).map(([m, giorni], i) =>
+      `<details${i === 0 ? ' open' : ''}><summary>${new Date(m + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })} (${giorni.length})</summary><ul>` +
+      giorni.map(d => d === numero?.data ? `<li class="oggi">${giornoLungo(d)}</li>` : `<li><a href="?numero=${d}">${giornoLungo(d)}</a></li>`).join('') + '</ul></details>').join('');
+    const mieiPreferiti = preferiti.map((p, i) => `<li><button class="apri" type="button" data-preferito="${i}">${esc(p.n.tipo === 'trend' ? '★ ' + p.n.nome : p.n.titolo)}</button>` +
+      `<button class="via" type="button" data-via="${i}" aria-label="Togli dai preferiti">×</button></li>`).join('');
+
+    $('laterale').innerHTML =
+      `<section class="widget" id="preferiti"><h4>I miei preferiti (${preferiti.length})</h4><div class="dentro">` +
+      (preferiti.length ? `<ul class="preferiti">${mieiPreferiti}</ul>` : `<p style="margin:0">Ancora niente. Scorri una carta a destra o tocca ♥ e la ritrovi qui, anche nei prossimi giorni.</p>`) + '</div></section>' +
+      `<section class="widget" id="avvistamenti"><h4>Chi seguo</h4><div class="dentro">` +
+      `<p style="margin:0">${seguiti.length ? (trovate ? `Oggi ${trovate === 1 ? "c'è una carta" : `ci sono ${trovate} carte`} su chi segui: sono le prime del mazzo, con l'adesivo giallo ★` : 'Oggi niente su chi segui. Domani è un altro mazzo.') : 'Segui una celebrità o un marchio: quando se ne parla, la carta finisce in cima al mazzo.'}</p>` +
+      `<form class="segui" id="segui"><input id="nuovo-nome" type="text" placeholder="Selena Gomez, Valentino…" aria-label="Nome da seguire" autocomplete="off" maxlength="40"><button type="submit">Segui</button></form>` +
+      nomi + (proposte ? `<div class="suggeriti">Idee: ${proposte}</div>` : '') + '</div></section>' +
+      `<section class="widget"><h4>Dietro GLOSS</h4><div class="dentro chi-sono"><span class="monogramma" aria-hidden="true">LBS</span>` +
+      `<p style="margin:0">GLOSS è un progetto di <b>LBS</b>: idee, progetti ed eventi che diventano esperienze. ` +
+      `<button class="bottoncino" type="button" data-chi-sono style="margin-top:6px">Il progetto e chi sono ›</button></p></div></section>` +
+      `<section class="widget"><h4>La narratrice</h4><div class="dentro chi-sono"><span class="avatar" aria-hidden="true">💋</span>` +
+      `<p style="margin:0">Sono <b>GLOSS</b>. Ogni mattina leggo tutte le riviste di moda così tu non devi farlo. Chi sono? Un segreto che non svelerò mai. ♥</p></div></section>` +
+      (archivio ? `<section class="widget" id="archivio"><h4>Archivio blog</h4><div class="dentro archivio">${archivio}</div></section>` : '') +
+      `<section class="widget"><h4>Bottoni</h4><div class="dentro bottoni" aria-hidden="true">` +
+      `<span class="bottone88 b1">♥ fashion<br>addicted ♥</span><span class="bottone88 b2">100%<br>gossip</span><span class="bottone88 b3">no cookie<br>☺</span><span class="bottone88 b4">best viewed<br>con un caffè</span></div></section>`;
+  }
+
+  function mostra(nuovoMazzo = true) {
+    document.querySelectorAll('.menu [data-per]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.per === per)));
+    laterale();
+    if (!numero) return;
+    if (nuovoMazzo) preparaMazzo();
+    mostraMazzo();
+    const titoli = numero.notizie.filter(perMe).slice(0, 10).map(n => `<span>${esc(n.titolo)}</span>`).join('');
+    $('soffiate').hidden = !titoli;
+    $('scorre').innerHTML = titoli;
+  }
+
+  // ---------- comandi ----------
+
+  document.querySelector('.menu').addEventListener('click', e => {
+    const b = e.target.closest('button[data-per]');
+    if (!b) return;
+    per = b.dataset.per; memoria.scrivi('per', per); mostra();
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'segui') return;
+    e.preventDefault();
+    const v = $('nuovo-nome').value.trim().replace(/\s+/g, ' ');
+    if (v.length >= 2 && !seguiti.some(x => parole(x) === parole(v))) { seguiti.push(v); memoria.scrivi('seguiti', seguiti); }
+    mostra(); $('nuovo-nome')?.focus();
+  });
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const togli = t.closest('[data-togli]'), aggiungi = t.closest('[data-aggiungi]'), et = t.closest('[data-etichetta]');
+    const pref = t.closest('[data-preferito]'), via = t.closest('[data-via]');
+    if (togli) { seguiti.splice(+togli.dataset.togli, 1); memoria.scrivi('seguiti', seguiti); mostra(); }
+    if (aggiungi) { seguiti.push(aggiungi.dataset.aggiungi); memoria.scrivi('seguiti', seguiti); mostra(); }
+    if (et) { etichetta = et.dataset.etichetta || null; mostra(); }
+    if (pref) apri(preferiti[+pref.dataset.preferito].n, false);
+    if (via) { preferiti.splice(+via.dataset.via, 1); memoria.scrivi('preferiti', preferiti); laterale(); }
+    if (t.closest('[data-chi-sono]')) apriChiSono();
+    if (t.id === 'passa') avanti('passa');
+    if (t.id === 'salva') avanti('salva');
+    if (t.id === 'leggi') apri(mazzo[pos]);
+    if (t.id === 'indietro' && storia.length) { pos = storia.pop(); mostraMazzo(); }
+    if (t.id === 'ricomincia') { pos = 0; storia = []; mostraMazzo(); }
+  });
+  $('finestra-chiudi').addEventListener('click', chiudi);
+  $('finestra').addEventListener('click', e => { if (e.target === $('finestra')) chiudi(); });
+  $('finestra-salva').addEventListener('click', () => { chiudi(); if (aperta?.dalMazzo) avanti('salva'); });
+  $('finestra-passa').addEventListener('click', () => { chiudi(); if (aperta?.dalMazzo) avanti('passa'); });
+  document.addEventListener('keydown', e => {
+    if ($('finestra').open || /input|textarea/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') avanti('salva');
+    if (e.key === 'ArrowLeft') avanti('passa');
+    if (e.key === 'Enter' && e.target === document.body) apri(mazzo[pos]);
+  });
+
+  (async () => {
+    const chiesto = new URLSearchParams(location.search).get('numero');
+    indice = await prendi('dati/archivio/indice.json').catch(() => []);
+    if (!Array.isArray(indice)) indice = [];
+    numero = await prendi(chiesto && /^\d{4}-\d{2}-\d{2}$/.test(chiesto) && indice.includes(chiesto) ? `dati/archivio/${chiesto}.json` : 'dati/oggi.json').catch(() => null);
+    if (!numero || !Array.isArray(numero.notizie)) {
+      numero = null;
+      $('post').innerHTML = `<div class="vuoto"><h2 style="font:italic 26px var(--titoli);color:var(--rosa-scuro)">Il primo mazzo sta arrivando…</h2>` +
+        `<p>Ogni mattina presto qui trovi lanci, sfilate e trend, per lei e per lui. Io non ho detto niente. ♥</p></div>`;
+      mostra();
+      if (location.hash === '#chi-sono') apriChiSono();
+      return;
+    }
+    mostra();
+    if (location.hash === '#chi-sono') apriChiSono();
+    else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  })();
+})();
+</script>
+</body>
+</html>

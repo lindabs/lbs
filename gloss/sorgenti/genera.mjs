@@ -49,28 +49,20 @@ const FEED_PREDEFINITI = [
   ['https://www.harpersbazaar.com/rss/all.xml/', 'sfilate', 'lei'],
   ['https://www.harpersbazaar.com/it/rss/all.xml/', 'sfilate', 'lei'],
   ['https://www.cosmopolitan.com/it/rss/all.xml/', 'trend', 'lei'],
-  ['https://www.marieclaire.com/rss/all.xml/', 'lanci', 'lei'],
   ['https://www.glamour.com/feed/rss', 'trend', 'lei'],
   ['https://www.allure.com/feed/rss', 'lanci', 'lei'],
   ['https://www.whowhatwear.com/rss', 'trend', 'lei'],
   ['https://fashionista.com/.rss/full/', 'lanci', 'tutti'],
-  ['https://www.thecut.com/rss/index.xml', 'trend', 'lei'],
-  ['https://people.com/style/feed/', 'lanci', 'tutti'],
   ['https://wwd.com/feed/', 'sfilate', 'tutti'],
   ['https://wwd.com/beauty-industry-news/feed/', 'lanci', 'tutti'],
   ['https://footwearnews.com/feed/', 'lanci', 'tutti'],
-  ['https://www.businessoffashion.com/arc/outboundfeeds/rss/', 'sfilate', 'tutti'],
   ['https://www.theguardian.com/fashion/rss', 'trend', 'tutti'],
   ['https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml', 'trend', 'tutti'],
-  ['https://www.pambianconews.com/feed/', 'sfilate', 'tutti'],
   ['https://www.vogue.co.uk/feed/rss', 'sfilate', 'tutti'],
   ['https://www.teenvogue.com/feed/rss', 'trend', 'lei'],
   ['https://www.vanityfair.it/feed/rss', 'lanci', 'tutti'],
   ['https://www.vanityfair.com/feed/rss', 'lanci', 'tutti'],
-  ['https://www.refinery29.com/rss.xml', 'trend', 'lei'],
   ['https://www.iodonna.it/feed/', 'trend', 'lei'],
-  ['https://www.donnamoderna.com/feed', 'trend', 'lei'],
-  ['https://it.fashionnetwork.com/rss/feed/fashionnetwork_rss.php', 'sfilate', 'tutti'],
   // uomo e streetwear
   ['https://www.gq.com/feed/rss', 'lanci', 'lui'],
   ['https://www.gqitalia.it/feed/rss', 'lanci', 'lui'],
@@ -80,29 +72,26 @@ const FEED_PREDEFINITI = [
   ['https://www.highsnobiety.com/feed/', 'lanci', 'tutti'],
   ['https://www.dazeddigital.com/rss', 'trend', 'tutti'],
   ['https://sneakernews.com/feed/', 'lanci', 'tutti'],
-  // trend online: di cosa si parla e cosa si cerca
-  ['https://www.reddit.com/r/femalefashionadvice/top/.rss?t=day', 'trend', 'lei'],
-  ['https://www.reddit.com/r/malefashionadvice/top/.rss?t=day', 'trend', 'lui'],
-  ['https://www.reddit.com/r/BeautyGuruChatter/top/.rss?t=day', 'trend', 'lei'],
-  ['https://www.reddit.com/r/streetwear/top/.rss?t=day', 'trend', 'lui'],
-  ['https://www.reddit.com/r/Sneakers/top/.rss?t=day', 'trend', 'tutti'],
+  // trend online: cosa si cerca in Italia (Reddit dai server di GitHub non risponde, quindi non c'è)
   ['https://trends.google.com/trending/rss?geo=IT', 'trend', 'tutti'],
 ];
 
 // Le ricerche: Google News restituisce gli articoli delle ultime 24 ore di qualsiasi testata, anche di quelle
-// che non hanno un feed. [parole, sezione, per, lingua]. Si aggiungono e si tolgono liberamente.
+// che non hanno un feed o che non lo danno ai server di GitHub (per quelle si cerca con site:).
+// [parole, sezione, per, lingua]. Si aggiungono e si tolgono liberamente.
 const RICERCHE = [
   // in italiano
   ['nuova collezione moda', 'lanci', 'tutti', 'it'],
   ['capsule collection collaborazione', 'lanci', 'tutti', 'it'],
-  ['lancia linea beauty', 'lanci', 'lei', 'it'],
-  ['nuovo profumo lancio', 'lanci', 'tutti', 'it'],
+  ['nuova linea make-up', 'lanci', 'lei', 'it'],
+  ['nuova fragranza', 'lanci', 'tutti', 'it'],
   ['nuovo rossetto OR nuovo mascara OR nuova skincare', 'lanci', 'lei', 'it'],
   ['sneaker in uscita', 'lanci', 'tutti', 'it'],
   ['sfilata collezione', 'sfilate', 'tutti', 'it'],
   ['direttore creativo maison', 'sfilate', 'tutti', 'it'],
   ['red carpet look', 'sfilate', 'tutti', 'it'],
   ['moda uomo tendenze', 'trend', 'lui', 'it'],
+  ['look uomo celebrità', 'trend', 'lui', 'it'],
   ['tendenze moda TikTok', 'trend', 'tutti', 'it'],
   ['street style', 'trend', 'tutti', 'it'],
   // in inglese
@@ -119,6 +108,17 @@ const RICERCHE = [
   ['viral fashion trend', 'trend', 'tutti', 'en'],
   ['TikTok beauty trend', 'trend', 'lei', 'en'],
   ['men style trend', 'trend', 'lui', 'en'],
+  ['best dressed men', 'trend', 'lui', 'en'],
+  ["men's fashion week", 'sfilate', 'lui', 'en'],
+  // testate che non danno il feed ai server di GitHub
+  ['site:businessoffashion.com', 'sfilate', 'tutti', 'en'],
+  ['site:pambianconews.com', 'sfilate', 'tutti', 'it'],
+  ['site:fashionnetwork.com moda', 'sfilate', 'tutti', 'it'],
+  ['site:donnamoderna.com moda', 'trend', 'lei', 'it'],
+  ['site:people.com style', 'lanci', 'tutti', 'en'],
+  ['site:thecut.com fashion', 'trend', 'lei', 'en'],
+  ['site:marieclaire.com fashion', 'lanci', 'lei', 'en'],
+  ['site:refinery29.com fashion', 'trend', 'lei', 'en'],
 ];
 const LINGUE = { it: 'hl=it&gl=IT&ceid=IT:it', en: 'hl=en-US&gl=US&ceid=US:en' };
 const ricerca = ([parole, sezione, per, lingua]) =>
@@ -272,7 +272,10 @@ const VOCE = `La voce di GLOSS:
 - Vietate le frasi vuote o goffe, per esempio:
   «questa cosa è qualcosa che mi piace», «è sicuramente qualcosa da tenere d'occhio», «non vediamo l'ora»,
   «un must-have assoluto», «iconico» e «di tendenza» usati come riempitivo, «che dire?», «insomma»,
+  «continua a scrivere la sua storia», «fa battere il cuore», «non smette di stupire», «un tuffo nel passato»,
   ripetere la stessa parola nella stessa frase, cominciare due notizie nello stesso modo.
+- Niente parole inglesi quando esiste quella italiana (no «fare il prowl»): restano i nomi dei capi e dei marchi
+  che in Italia si dicono così (sneaker, drop, red carpet).
 - Esempi del tono giusto (lo stile, non i fatti):
   «Il rossetto è nude, il nome no: Selena sa sempre come farsi notare.»
   «Cappotto lungo, spalle importanti e zero gioielli: a Milano il minimalismo si è messo i tacchi.»
@@ -290,7 +293,8 @@ Regole sui fatti, da rispettare sempre:
 - Usa SOLO i fatti contenuti nei titoli e nei sommari. Non inventare prodotti, prezzi, date, collaborazioni, nomi o citazioni.
 - La voce può essere maliziosa, i fatti no: se una cosa è una voce di corridoio o un'indiscrezione, dillo ("pare che", "si mormora").
 - Mai commenti sul corpo, sul peso o sull'età delle persone. Mai insinuazioni sulla vita privata che non siano nelle fonti.
-- Ignora offerte e sconti, liste di acquisti sponsorizzate, oroscopi, ricette e notizie che non riguardano moda, beauty o stile.
+- Ignora offerte e sconti, liste di acquisti sponsorizzate, oroscopi, ricette e notizie che non riguardano moda, beauty o stile:
+  giocattoli, gadget, auto, sport, arredamento e aste di oggetti entrano solo se parlano di un capo, un accessorio o un prodotto beauty.
 - Le "Ricerche in crescita su Google" e le discussioni di Reddit servono a capire di cosa si parla: usale solo se riguardano moda o beauty.
 
 Cosa scrivere:
@@ -300,16 +304,17 @@ Cosa scrivere:
   "palette": 4 colori ispirati al trend, ognuno con un nome evocativo in italiano e il codice esadecimale (#rrggbb);
   "idee": tre idee per indossarlo, con "occasione" = "Di giorno", "In ufficio", "La sera",
   e per ognuna "lei" e "lui": una frase pratica con capi comuni, che chiunque può avere nell'armadio.
-- "notizie": da 20 a 36 notizie, unendo i titoli che parlano dello stesso fatto.
-  Mettile in ordine: prima le più succose e sorprendenti, poi le altre. Nelle prime venti alterna sezioni, lei e lui,
-  lusso e high street: le ultime potrebbero uscire domani.
+- "notizie": da 26 a 36 notizie, unendo i titoli che parlano dello stesso fatto.
+  Mettile in ordine: prima le più succose e sorprendenti, poi le altre: le ultime potrebbero uscire domani.
+  Nelle prime venti alterna le sezioni, lusso e high street, e metti almeno 5 notizie per lui
+  (moda uomo, celebrità maschili, sneaker, orologi, grooming) e almeno 5 per lei.
   Per ognuna:
   "sezione": "lanci" (nuovi prodotti, collezioni in negozio, collaborazioni, drop, linee beauty delle celebrità),
              "sfilate" (passerelle, collezioni presentate, direttori creativi, fashion week, red carpet),
-             "trend" (tendenze, street style, cosa si indossa e si cerca online, discussioni social);
+             "trend" (tendenze, street style, look delle celebrità fuori dal red carpet, cosa si cerca online);
   "per": "lei", "lui" o "tutti";
   "tema": una tra abbigliamento, scarpe, borse, gioielli, beauty, profumi, sneaker, accessori;
-  "titolo": inizia con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", accordato con il soggetto, al massimo 14 parole
+  "titolo": inizia sempre con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", con i due punti, accordato con il soggetto, al massimo 14 parole
             (es. "Avvistata: Selena Gomez con un nuovo rossetto Rare Beauty");
   "testo": 1 o 2 frasi con la voce della narratrice;
   "spunto": per le sfilate e i trend, una frase su come rubare l'idea con capi comuni
@@ -460,10 +465,13 @@ function fontiDi(indici, voci) {
   return [...new Set((indici || []).filter(i => Number.isInteger(i) && voci[i]))].slice(0, 4).map(i => voci[i]);
 }
 
+// «Avvistata la borsa…» diventa «Avvistata: la borsa…», come vuole la pagina
+const avvistato = t => t.replace(/^(avvistat[aoie])\b\s*[:,.–-]?\s*/i, (_, a) => a[0].toUpperCase() + a.slice(1).toLowerCase() + ': ');
+
 function notizia(n, voci) {
   const usate = fontiDi(n.fonti, voci);
   if (!usate.length) return null; // una notizia senza fonte non si pubblica
-  const titolo = testo(n.titolo, 160);
+  const titolo = avvistato(testo(n.titolo, 160));
   if (!titolo) return null;
   const conImmagine = usate.find(v => v.img);
   const testoPerMarchi = [titolo, n.testo, ...usate.map(v => v.t)].join(' — ');
@@ -537,7 +545,7 @@ async function rileggi(numero) {
     const n = numero.notizie[x.id];
     if (!n) continue;
     const contesto = [n.titolo, n.testo, n.spunto].join(' ');
-    const titoloNuovo = testo(x.titolo, 160);
+    const titoloNuovo = avvistato(testo(x.titolo, 160));
     if (/^Avvistat[aoie]:/i.test(titoloNuovo)) n.titolo = scegli(titoloNuovo, n.titolo, 160, contesto);
     n.testo = scegli(x.testo, n.testo, 600, contesto);
     if (n.spunto) n.spunto = scegli(x.spunto, n.spunto, 300, contesto);

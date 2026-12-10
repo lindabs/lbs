@@ -117,7 +117,9 @@ con una guida di 5 anni, si toccano le stelline per leggere allestimento, materi
 ## GLOSS by LBS
 
 La moda del mattino, con la voce di una narratrice pettegola: ogni titolo si apre con «Avvistata:».
-La grafica è quella di un blog di moda di metà anni 2000: rosa a pois, post con data, etichette, archivio e widget nella colonna laterale.
+La grafica è quella di un blog di moda di metà anni 2000, nei colori bordeaux seta del biglietto: rosa antico a pois, widget nella colonna laterale.
+Le notizie sono un mazzo di carte da sfogliare: a destra si salvano nei preferiti, a sinistra si passa, toccando si apre l'articolo completo.
+La prima carta è il trend del giorno.
 In alto il trend del giorno con la sua palette e tre idee per indossarlo (di giorno, in ufficio, la sera, per lei e per lui);
 poi i post, di tre tipi: **Nuovi lanci** (prodotti, collaborazioni, linee beauty delle celebrità), **Dalle sfilate**
 (con «Ruba l'idea»: come portare il look della passerella con quello che si ha già) e **Trend online**.
@@ -129,8 +131,9 @@ poi i post, di tre tipi: **Nuovi lanci** (prodotti, collaborazioni, linee beauty
 - Ogni notizia ha il link all'articolo originale. I marchi elencati in `gloss/sorgenti/marchi.json` portano al sito
   ufficiale; gli altri aprono una ricerca. Per aggiungere un marchio basta una riga in quel file.
 - Le immagini sono quelle che i feed stessi propongono: la pagina le mostra collegate all'articolo, non le copia.
-- «I tuoi avvistamenti»: si segue una celebrità o un marchio e le notizie che ne parlano compaiono per prime,
-  con la stellina, anche con il filtro Lei o Lui attivo. I nomi restano sul dispositivo (localStorage).
+- «Chi seguo»: si segue una celebrità o un marchio e le carte che ne parlano finiscono in cima al mazzo,
+  con l'adesivo, anche con il filtro Lei o Lui attivo. «I miei preferiti» tiene le carte salvate anche nei giorni dopo.
+  Nomi e preferiti restano sul dispositivo (localStorage).
 - Per una prova: Actions → «GLOSS by LBS» → Run workflow con «Solo una prova» spuntato. Il numero compare
   nel riepilogo dell'esecuzione, insieme all'elenco delle fonti che hanno risposto, e il sito non viene toccato.
   Togliendo la spunta si genera e si pubblica il numero vero.

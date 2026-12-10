@@ -319,7 +319,8 @@ Cosa scrivere:
   "sezione": "lanci" (nuovi prodotti, collezioni in negozio, collaborazioni, drop, linee beauty delle celebrità),
              "sfilate" (passerelle, collezioni presentate, direttori creativi, fashion week, red carpet),
              "trend" (tendenze, street style, look delle celebrità fuori dal red carpet, cosa si cerca online);
-  "per": "lei", "lui" o "tutti";
+  "per": "lei", "lui" o "tutti": conta chi lo indossa o a chi è rivolto (un uomo famoso con una borsa è "lui");
+  "minori": true se la notizia riguarda bambini o ragazzi minorenni (queste notizie non vengono pubblicate), altrimenti false;
   "tema": una tra abbigliamento, scarpe, borse, gioielli, beauty, profumi, sneaker, accessori;
   "titolo": inizia sempre con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", con i due punti, accordato con il soggetto, al massimo 14 parole.
             Il soggetto è chi o cosa è stato visto: una persona, un capo, un prodotto, una collezione
@@ -346,6 +347,8 @@ Regole:
 - Controlla che il testo dica quello che dicono le fonti: se c'è un errore di traduzione o un fatto che le fonti non dicono, correggilo.
 - I titoli devono restare all'inizio con "Avvistata:", "Avvistato:", "Avvistate:" o "Avvistati:", al massimo 14 parole.
 - "testo": 1 o 2 frasi. "spunto": una frase pratica, o vuoto se era vuoto. "apertura": al massimo 20 parole.
+- Ogni "testo" deve avere la sua battuta: una frecciatina ironica legata a quella notizia. Non toglierla mai:
+  se è generica o vietata, sostituiscila con una migliore; se manca, aggiungila. Un testo solo informativo è un testo sbagliato.
 - Riscrivi ogni frase fatta o vietata (vedi sopra), ogni battuta generica che andrebbe bene per qualsiasi notizia,
   ogni frase goffa, ripetuta o volgare. Se un testo è già brillante e preciso, restituiscilo uguale.
 - "spunto" deve dire quali capi comuni usare e come abbinarli; se è vago o non ha senso (per esempio per un profumo
@@ -383,8 +386,9 @@ const SCHEMA = {
           persone: { type: 'ARRAY', items: { type: 'STRING' } },
           marchi: { type: 'ARRAY', items: { type: 'STRING' } },
           fonti: { type: 'ARRAY', items: { type: 'INTEGER' } },
+          minori: { type: 'BOOLEAN' },
         },
-        required: ['sezione', 'per', 'tema', 'titolo', 'testo', 'fonti'],
+        required: ['sezione', 'per', 'tema', 'titolo', 'testo', 'fonti', 'minori'],
       },
     },
   },
@@ -431,7 +435,7 @@ async function gemini(istruzioni, testo, schema) {
               contents: [{ role: 'user', parts: [{ text: testo }] }],
               generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.7, maxOutputTokens: 32768 },
             }),
-            signal: AbortSignal.timeout(120_000),
+            signal: AbortSignal.timeout(300_000), // Flash ragiona prima di scrivere: con 400 titoli ci mette qualche minuto
           });
           corpo = await r.json();
         } catch (e) {
@@ -622,7 +626,7 @@ if (senzaAi) {
   log(`Gemini: scrivo il numero da ${voci.length} titoli`);
   const r = await gemini(ISTRUZIONI, `### Titoli di oggi\n${elenco}${coda}`, SCHEMA);
   if (!r) { console.error('Gemini non ha risposto: resta online il numero di ieri.'); process.exit(1); }
-  const notizie = (r.notizie || []).map(n => notizia(n, voci)).filter(Boolean);
+  const notizie = (r.notizie || []).filter(n => !n.minori).map(n => notizia(n, voci)).filter(Boolean);
   const t = r.trend || {};
   const trend = t.nome ? {
     nome: testo(t.nome, 80),

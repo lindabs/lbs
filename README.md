@@ -142,6 +142,8 @@ poi i post, di tre tipi: **Nuovi lanci** (prodotti, collaborazioni, linee beauty
 - Se le riviste o Gemini non rispondono, resta online il numero del giorno prima. I numeri passati si aprono
   dal fondo della pagina (`gloss/?numero=AAAA-MM-GG`).
 - L'anteprima del link si rigenera con `node gloss/sorgenti/anteprima.js` (serve Playwright).
+- «Il progetto e chi sono» si apre dalla colonna, dal piè di pagina o con il link `gloss/#chi-sono`.
+  Il testo è in `gloss/index.html`, dentro `<template id="testo-chi-sono">`: si cambia come testo normale.
 
 I progetti formali futuri andranno ciascuno in una propria cartella, per esempio
 `nome-progetto/index.html`, raggiungibile su `https://lindabs.github.io/lbs/nome-progetto/`.

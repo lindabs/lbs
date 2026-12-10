@@ -220,6 +220,19 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
 .preferiti li button.apri{flex:1;text-align:left;border:0;background:none;color:var(--rosa);cursor:pointer;padding:0;font-size:12px}
 .preferiti li button.apri:hover{text-decoration:underline}
 .preferiti li button.via{border:0;background:none;color:var(--grigio);cursor:pointer;padding:0 2px}
+/* la sezione su LBS e sul progetto */
+.monogramma{flex:none;width:64px;height:64px;border:3px solid #fff;outline:1px solid var(--bordo);display:grid;place-items:center;
+  font:italic 700 20px/1 var(--titoli);color:#fff;letter-spacing:.04em;text-shadow:0 0 6px rgba(243,198,210,.8);background:var(--seta)}
+.chi-sono-intro{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+.chi-sono-intro .monogramma{width:84px;height:84px;font-size:26px}
+.chi-sono-intro p{margin:0;font:italic 18px/1.4 var(--titoli);color:var(--rosa-scuro)}
+.finestra h3{margin:18px 0 6px;font:400 20px/1.3 var(--titoli);color:var(--rosa-scuro);border-bottom:1px dotted var(--bordo);padding-bottom:4px}
+.finestra .passi{margin:0 0 10px;padding:0;list-style:none}
+.finestra .passi li{padding:5px 0 5px 24px;position:relative}
+.finestra .passi li::before{content:"♥";position:absolute;left:4px;color:var(--rosa)}
+.link-piede{display:inline-block;margin:4px 6px 0 0}
+footer .chi{margin-top:4px}
+footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
 @media (max-width:760px){
   .mazzo{height:min(520px,62vh);min-height:400px}
   .carta h3{font-size:22px}
@@ -256,14 +269,39 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
     <p>Ogni mattina un'intelligenza artificiale legge i titoli delle riviste di moda e scrive questo blog: può sbagliare,
       quindi prima di comprare o di raccontarlo in giro apri sempre la fonte. Le foto appartengono alle testate e portano ai loro articoli.</p>
     <p>Niente cookie, niente account: i nomi che segui restano solo su questo dispositivo. · © GLOSS by LBS</p>
+    <p class="chi"><button type="button" data-chi-sono>Il progetto e chi sono</button></p>
   </footer>
 </div>
 
 
+<!-- La sezione "Il progetto e chi sono": si cambia qui, è testo normale. -->
+<template id="testo-chi-sono">
+  <div class="chi-sono-intro"><span class="monogramma" aria-hidden="true">LBS</span>
+    <p>Dietro ogni biglietto c'è un mondo. Dietro GLOSS ci sono io.</p></div>
+  <h3>Il progetto</h3>
+  <p>GLOSS è un piccolo blog di moda che si scrive da solo ogni mattina. Un'intelligenza artificiale legge le riviste di moda,
+    beauty e streetwear, sceglie le novità e le racconta con la voce di una narratrice un po' pettegola: i lanci delle celebrità,
+    le sfilate da cui rubare un'idea, i trend di cui si parla online. Per lei e per lui.</p>
+  <p>L'ho pensato per chi ama la moda ma non ha tempo di sfogliare dieci riviste prima del caffè. E perché dal lusso si può
+    sempre prendere spunto: una camicia vista in passerella può diventare il tuo look di tutti i giorni.</p>
+  <ul class="passi">
+    <li>Ogni mattina un nuovo mazzo: a destra salvi, a sinistra passi, toccando leggi tutto.</li>
+    <li>Ogni notizia porta all'articolo originale e, quando c'è, al sito ufficiale del marchio.</li>
+    <li>Segui i nomi che ti interessano: quando se ne parla, la carta arriva per prima.</li>
+  </ul>
+  <h3>Chi sono</h3>
+  <p><b>Sono LBS.</b> Idee, progetti ed eventi che prendono forma e diventano esperienze, con l'aiuto dell'intelligenza artificiale.
+    Ogni progetto comincia da un'idea, che disegno, metto alla prova e rifinisco con cura, finché non diventa un'esperienza capace di lasciare il segno.</p>
+  <p>Sono dottoressa in Giurisprudenza, esperta di privacy e intelligenza artificiale. Per questo anche GLOSS rispetta chi lo legge:
+    niente cookie, niente account, e quello che salvi resta solo sul tuo telefono.</p>
+  <p>Hai un'idea o un progetto? Raccontamelo: trovi i miei contatti sul biglietto da visita.</p>
+  <p><a class="marchio link-piede" href="https://lindabs.github.io/lbs/" target="_blank" rel="noopener">Il mio biglietto da visita ↗</a></p>
+</template>
+
 <dialog class="finestra" id="finestra" aria-labelledby="finestra-titolo">
   <div class="barra-titolo"><span id="finestra-titolo">♥ avvistamento.html</span><button type="button" id="finestra-chiudi" aria-label="Chiudi">×</button></div>
   <div class="contenuto" id="finestra-corpo"></div>
-  <div class="azioni"><button class="bottoncino" type="button" id="finestra-passa">✕ Passa</button><button class="bottoncino" type="button" id="finestra-salva">♥ Salva</button></div>
+  <div class="azioni" id="finestra-azioni"><button class="bottoncino" type="button" id="finestra-passa">✕ Passa</button><button class="bottoncino" type="button" id="finestra-salva">♥ Salva</button></div>
 </dialog>
 
 <script>
@@ -425,6 +463,15 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
     $('finestra-salva').textContent = salvata(n) ? '♥ Già nei preferiti' : '♥ Salva';
     $('finestra-salva').disabled = salvata(n) && !dalMazzo;
     $('finestra-passa').hidden = !dalMazzo;
+    $('finestra-azioni').hidden = false;
+    const d = $('finestra');
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function apriChiSono() {
+    aperta = null;
+    $('finestra-corpo').innerHTML = $('testo-chi-sono').innerHTML;
+    $('finestra-titolo').textContent = '♥ chi_sono.html';
+    $('finestra-azioni').hidden = true;
     const d = $('finestra');
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
@@ -453,7 +500,10 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
       `<p style="margin:0">${seguiti.length ? (trovate ? `Oggi ${trovate === 1 ? "c'è una carta" : `ci sono ${trovate} carte`} su chi segui: sono le prime del mazzo, con l'adesivo giallo ★` : 'Oggi niente su chi segui. Domani è un altro mazzo.') : 'Segui una celebrità o un marchio: quando se ne parla, la carta finisce in cima al mazzo.'}</p>` +
       `<form class="segui" id="segui"><input id="nuovo-nome" type="text" placeholder="Selena Gomez, Valentino…" aria-label="Nome da seguire" autocomplete="off" maxlength="40"><button type="submit">Segui</button></form>` +
       nomi + (proposte ? `<div class="suggeriti">Idee: ${proposte}</div>` : '') + '</div></section>' +
-      `<section class="widget"><h4>Chi sono</h4><div class="dentro chi-sono"><span class="avatar" aria-hidden="true">💋</span>` +
+      `<section class="widget"><h4>Dietro GLOSS</h4><div class="dentro chi-sono"><span class="monogramma" aria-hidden="true">LBS</span>` +
+      `<p style="margin:0">GLOSS è un progetto di <b>LBS</b>: idee, progetti ed eventi che diventano esperienze. ` +
+      `<button class="bottoncino" type="button" data-chi-sono style="margin-top:6px">Il progetto e chi sono ›</button></p></div></section>` +
+      `<section class="widget"><h4>La narratrice</h4><div class="dentro chi-sono"><span class="avatar" aria-hidden="true">💋</span>` +
       `<p style="margin:0">Sono <b>GLOSS</b>. Ogni mattina leggo tutte le riviste di moda così tu non devi farlo. Chi sono? Un segreto che non svelerò mai. ♥</p></div></section>` +
       (archivio ? `<section class="widget" id="archivio"><h4>Archivio blog</h4><div class="dentro archivio">${archivio}</div></section>` : '') +
       `<section class="widget"><h4>Bottoni</h4><div class="dentro bottoni" aria-hidden="true">` +
@@ -494,6 +544,7 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
     if (et) { etichetta = et.dataset.etichetta || null; mostra(); }
     if (pref) apri(preferiti[+pref.dataset.preferito].n, false);
     if (via) { preferiti.splice(+via.dataset.via, 1); memoria.scrivi('preferiti', preferiti); laterale(); }
+    if (t.closest('[data-chi-sono]')) apriChiSono();
     if (t.id === 'passa') avanti('passa');
     if (t.id === 'salva') avanti('salva');
     if (t.id === 'leggi') apri(mazzo[pos]);
@@ -521,10 +572,12 @@ dialog.finestra::backdrop{background:rgba(34,5,14,.55)}
       $('post').innerHTML = `<div class="vuoto"><h2 style="font:italic 26px var(--titoli);color:var(--rosa-scuro)">Il primo mazzo sta arrivando…</h2>` +
         `<p>Ogni mattina presto qui trovi lanci, sfilate e trend, per lei e per lui. Io non ho detto niente. ♥</p></div>`;
       mostra();
+      if (location.hash === '#chi-sono') apriChiSono();
       return;
     }
     mostra();
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    if (location.hash === '#chi-sono') apriChiSono();
+    else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   })();
 })();
 </script>

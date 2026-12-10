@@ -352,7 +352,7 @@ footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;fon
       (n.immagine?.src ? `<span class="credito">foto: ${esc(n.immagine.da)}</span>` : '') +
       (tuoi.length ? `<span class="adesivo">★ ${esc(tuoi[0])}!</span>` : '') +
       `<div class="info"><span class="chip rosa">${esc(SEZIONI[n.sezione] || '')}</span><span class="chip">${esc(PER[n.per] || PER.tutti)}</span>` +
-      (n.tema ? `<span class="chip">${esc(n.tema)}</span>` : '') +
+      (n.tema ? `<span class="chip">${esc(n.tema)}</span>` : '') + (n.daIeri ? '<span class="chip">♥ da ieri</span>' : '') +
       `<h3>${titolo(n.titolo)}</h3>${n.testo ? `<p>${esc(n.testo)}</p>` : ''}<span class="leggi">Tocca per leggere tutto ›</span></div>${timbri()}</article>`;
   }
   const timbri = () => '<span class="timbro salva">♥ SALVA</span><span class="timbro passa">PASSA ✕</span>';
@@ -441,7 +441,7 @@ footer .chi button{border:0;background:none;color:var(--rosa);cursor:pointer;fon
       ? `<a class="marchio" href="${esc(link(m.url))}" ${fuori} title="Sito ufficiale di ${esc(m.nome)}">${esc(m.nome)} ↗</a>`
       : `<a class="marchio cerca" href="${esc(link(m.url))}" ${fuori} title="Cerca il sito di ${esc(m.nome)}">${esc(m.nome)} ?</a>`).join('');
     const fonti = (n.fonti || []).map(f => `<a href="${esc(link(f.u))}" ${fuori} title="${esc(f.t)}">${esc(f.d)}</a>`).join(', ');
-    const etichette = [SEZIONI[n.sezione], n.tema, PER[n.per]].filter(Boolean).map(esc).join(', ');
+    const etichette = [SEZIONI[n.sezione], n.tema, PER[n.per], n.daIeri && 'rimasta in serbo da ieri'].filter(Boolean).map(esc).join(', ');
     return `<h2>${titolo(n.titolo)}</h2>${img}` + (n.testo ? `<p>${esc(n.testo)}</p>` : '') +
       (n.spunto ? `<p class="spunto"><b>✂ Ruba l'idea:</b> ${esc(n.spunto)}</p>` : '') +
       (marchi ? `<p><b>Vai al sito:</b><br>${marchi}</p>` : '') +

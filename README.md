@@ -125,9 +125,16 @@ poi i post, di tre tipi: **Nuovi lanci** (prodotti, collaborazioni, linee beauty
 (con «Ruba l'idea»: come portare il look della passerella con quello che si ha già) e **Trend online**.
 
 - Ogni mattina alle 5:07 UTC (6:07 in inverno, 7:07 in estate) parte `.github/workflows/gloss.yml`. Legge i feed RSS
-  pubblici di riviste di moda, beauty e streetwear (Vogue, Elle, Harper's Bazaar, GQ, Esquire, WWD, Hypebeast…),
-  le discussioni di alcuni gruppi Reddit e le ricerche in crescita su Google in Italia, poi Gemini scrive il numero
-  in `gloss/dati/oggi.json`. Usa lo stesso secret `GEMINI_API_KEY` del notiziario.
+  pubblici di una quarantina di riviste di moda, beauty e streetwear (Vogue, Elle, Harper's Bazaar, GQ, Esquire, WWD,
+  Hypebeast, Vanity Fair, Sneaker News…), le discussioni di alcuni gruppi Reddit, le ricerche in crescita su Google
+  in Italia e una ventina di ricerche su Google News, in italiano e in inglese (lanci, collaborazioni, sfilate,
+  direttori creativi, red carpet, beauty, sneaker, trend su TikTok). Le ricerche sono nell'elenco `RICERCHE`.
+  Poi Gemini scrive il numero in `gloss/dati/oggi.json` e lo rilegge come una caporedattrice: toglie le frasi goffe
+  o vuote, senza aggiungere fatti (una frase riscritta con un nome o un numero nuovo viene scartata).
+  Le regole sul tono sono in `VOCE`, in cima a `genera.mjs`. Usa lo stesso secret `GEMINI_API_KEY` del notiziario.
+- Il mazzo ha al massimo 20 carte. Se le notizie sono di più, le migliori escono subito e le altre (fino a 16)
+  restano in riserva, salvate nell'archivio del giorno. Il mattino dopo fino a 4 tornano nel mazzo con l'etichetta
+  «da ieri» (di più se le notizie nuove sono poche), purché nel frattempo non siano già uscite.
 - Ogni notizia ha il link all'articolo originale. I marchi elencati in `gloss/sorgenti/marchi.json` portano al sito
   ufficiale; gli altri aprono una ricerca. Per aggiungere un marchio basta una riga in quel file.
 - Le immagini sono quelle che i feed stessi propongono: la pagina le mostra collegate all'articolo, non le copia.

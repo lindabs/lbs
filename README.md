@@ -9,6 +9,7 @@ Biglietto da visita digitale e progetti formali di LBS.
 - **Buon Appetito** (cena di festa a tappe): https://lindabs.github.io/lbs/cena/
 - **Il mondo stamattina** (notiziario del mattino sul globo): https://lindabs.github.io/lbs/mondo/
 - **Il cielo è di tutti** (tour virtuale in 3D dell'Open Day): https://lindabs.github.io/lbs/openday/
+- **GLOSS by LBS** (la moda del mattino: lanci, sfilate e trend, per lei e per lui): https://lindabs.github.io/lbs/gloss/
 
 ## Come è organizzata la repository
 
@@ -35,6 +36,10 @@ mondo/lib/          globe.gl, ospitato in locale
 openday/index.html  Il cielo è di tutti: la pagina del tour (interfaccia e stili)
 openday/app/        il tour: dati.js (tutti i testi), stanze.js, luce.js, ombre.js, racconto.js, main.js
 openday/lib/        three.js, ospitato in locale
+gloss/index.html    GLOSS by LBS: la pagina del numero del mattino
+gloss/dati/         il numero di oggi (oggi.json) e l'archivio di 30 giorni, scritti dall'automatismo
+gloss/sorgenti/     lo script del mattino (genera.mjs), i siti dei marchi (marchi.json) e l'anteprima del link
+.github/workflows/gloss.yml  l'automatismo che ogni mattina scrive il numero
 ```
 
 ### Aggiornare Ciak
@@ -108,6 +113,31 @@ con una guida di 5 anni, si toccano le stelline per leggere allestimento, materi
 - Tutto resta sul dispositivo di chi lo usa (localStorage e IndexedDB). La musica è generata dal browser.
 - Testi, parole dei bambini ed esempi si cambiano in `openday/app/dati.js`. Le parole appese all'ingresso sono esempi.
 - Link diretto a una tappa: `openday/#tappa-4`.
+
+## GLOSS by LBS
+
+La moda del mattino, con la voce di una narratrice pettegola: ogni titolo si apre con «Avvistata:».
+In alto il trend del giorno con la sua palette e tre idee per indossarlo (di giorno, in ufficio, la sera, per lei e per lui);
+poi tre sezioni: **Nuovi lanci** (prodotti, collaborazioni, linee beauty delle celebrità), **Dalle sfilate**
+(con «Ruba l'idea»: come portare il look della passerella con quello che si ha già) e **Trend online**.
+
+- Ogni mattina alle 5:07 UTC (6:07 in inverno, 7:07 in estate) parte `.github/workflows/gloss.yml`. Legge i feed RSS
+  pubblici di riviste di moda, beauty e streetwear (Vogue, Elle, Harper's Bazaar, GQ, Esquire, WWD, Hypebeast…),
+  le discussioni di alcuni gruppi Reddit e le ricerche in crescita su Google in Italia, poi Gemini scrive il numero
+  in `gloss/dati/oggi.json`. Usa lo stesso secret `GEMINI_API_KEY` del notiziario.
+- Ogni notizia ha il link all'articolo originale. I marchi elencati in `gloss/sorgenti/marchi.json` portano al sito
+  ufficiale; gli altri aprono una ricerca. Per aggiungere un marchio basta una riga in quel file.
+- Le immagini sono quelle che i feed stessi propongono: la pagina le mostra collegate all'articolo, non le copia.
+- «I tuoi avvistamenti»: si segue una celebrità o un marchio e le notizie che ne parlano compaiono per prime,
+  con la stellina, anche con il filtro Lei o Lui attivo. I nomi restano sul dispositivo (localStorage).
+- Per una prova: Actions → «GLOSS by LBS» → Run workflow con «Solo una prova» spuntato. Il numero compare
+  nel riepilogo dell'esecuzione, insieme all'elenco delle fonti che hanno risposto, e il sito non viene toccato.
+  Togliendo la spunta si genera e si pubblica il numero vero.
+- In locale: `GEMINI_API_KEY=... node gloss/sorgenti/genera.mjs --prova` (`--senza-ai` salva solo i titoli,
+  `--riusa-raccolta` non rilegge i feed). Le fonti sono in cima a `genera.mjs`, nell'elenco `FEED_PREDEFINITI`.
+- Se le riviste o Gemini non rispondono, resta online il numero del giorno prima. I numeri passati si aprono
+  dal fondo della pagina (`gloss/?numero=AAAA-MM-GG`).
+- L'anteprima del link si rigenera con `node gloss/sorgenti/anteprima.js` (serve Playwright).
 
 I progetti formali futuri andranno ciascuno in una propria cartella, per esempio
 `nome-progetto/index.html`, raggiungibile su `https://lindabs.github.io/lbs/nome-progetto/`.

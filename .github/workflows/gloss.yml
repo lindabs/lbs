@@ -3,8 +3,12 @@
 name: GLOSS by LBS
 
 on:
+  # GitHub a volte salta o ritarda di ore le partenze programmate: ci sono due partenze di riserva,
+  # che non fanno niente se il numero del giorno è già uscito.
   schedule:
-    - cron: '7 5 * * *'   # 05:07 UTC, cioè 6:07 in inverno e 7:07 in estate in Italia
+    - cron: '7 5 * * *'    # 05:07 UTC, cioè 6:07 in inverno e 7:07 in estate in Italia
+    - cron: '37 6 * * *'   # riserva: 7:37 in inverno, 8:37 in estate
+    - cron: '7 8 * * *'    # riserva: 9:07 in inverno, 10:07 in estate
   workflow_dispatch:
     inputs:
       prova:
@@ -26,10 +30,19 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Il numero di oggi c'è già?
+        id: oggi
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(jq -r .data gloss/dati/oggi.json 2>/dev/null)" = "$(TZ=Europe/Rome date +%F)" ]; then
+            echo "Il numero di oggi è già uscito: questa partenza di riserva non serve."
+            echo "fatto=si" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.oggi.outputs.fatto != 'si'
         with:
           node-version: 22
       - name: Legge le riviste e scrive il numero
+        if: steps.oggi.outputs.fatto != 'si'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PROVA: ${{ inputs.prova }}
@@ -44,7 +57,7 @@ jobs:
             node gloss/sorgenti/genera.mjs
           fi
       - name: Pubblica il numero
-        if: ${{ inputs.prova != true }}
+        if: ${{ inputs.prova != true && steps.oggi.outputs.fatto != 'si' }}
         run: |
           git config user.name "gloss-by-lbs[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,7 +68,7 @@ jobs:
           exit 1
       - name: Aggiorna il sito
         # I salvataggi fatti da questo automatismo non fanno ripartire GitHub Pages da soli: lo chiediamo noi.
-        if: ${{ inputs.prova != true }}
+        if: ${{ inputs.prova != true && steps.oggi.outputs.fatto != 'si' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

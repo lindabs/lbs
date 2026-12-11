@@ -124,9 +124,11 @@ In alto il trend del giorno con la sua palette e tre idee per indossarlo (di gio
 poi i post, di tre tipi: **Nuovi lanci** (prodotti, collaborazioni, linee beauty delle celebrità), **Dalle sfilate**
 (con «Ruba l'idea»: come portare il look della passerella con quello che si ha già) e **Trend online**.
 
-- Ogni mattina alle 5:07 UTC (6:07 in inverno, 7:07 in estate) parte `.github/workflows/gloss.yml`. Legge i feed RSS
+- Ogni mattina alle 5:07 UTC (6:07 in inverno, 7:07 in estate) parte `.github/workflows/gloss.yml`.
+  GitHub a volte salta le partenze programmate: per questo ce ne sono due di riserva (6:37 e 8:07 UTC),
+  che si fermano subito se il numero del giorno è già uscito. Legge i feed RSS
   pubblici di una quarantina di riviste di moda, beauty e streetwear (Vogue, Elle, Harper's Bazaar, GQ, Esquire, WWD,
-  Hypebeast, Vanity Fair, Sneaker News…), le discussioni di alcuni gruppi Reddit, le ricerche in crescita su Google
+  Hypebeast, Vanity Fair, Sneaker News…), le ricerche in crescita su Google
   in Italia e una ventina di ricerche su Google News, in italiano e in inglese (lanci, collaborazioni, sfilate,
   direttori creativi, red carpet, beauty, sneaker, trend su TikTok). Le ricerche sono nell'elenco `RICERCHE`.
   Poi Gemini scrive il numero in `gloss/dati/oggi.json` e lo rilegge come una caporedattrice: toglie le frasi goffe

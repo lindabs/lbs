@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amaro Parentado · Per digerire i parenti</title>
+<meta name="description" content="L'amaro nato per digerire i parenti. Arancia amara, finocchietto, liquirizia e tanta pazienza.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amaro Parentado">
+<meta property="og:description" content="Per digerire i parenti. Scegli cosa ti hanno detto quest'anno: alla dose pensiamo noi.">
+<meta property="og:image" content="https://lindabs.github.io/lbs/amaro-parentado/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d95a20">
+<link rel="stylesheet" href="lib/caratteri.css">
+<style>
+:root{--arancio:#d95a20;--china:#2a0f08;--scorza:#f3c26b;--erba:#12382c;--latte:#fff0d4;--titoli:Gloock,Georgia,serif;--testo:Figtree,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--arancio);color:var(--china);font:18px/1.5 var(--testo);overflow-x:hidden}
+h1,h2{font-family:var(--titoli);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#scena{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+main{position:relative;z-index:2}
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:72px clamp(22px,6vw,96px)}
+section>div{width:min(560px,46vw)}
+h2{font-size:clamp(38px,5vw,74px);line-height:1.03;letter-spacing:-.01em}
+section p.testo{margin-top:22px;max-width:36ch;font-size:20px}
+
+#apertura{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#apertura:active{cursor:grabbing}
+#apertura>div{width:auto}
+h1{font-size:clamp(66px,13.2vw,230px);line-height:.86;letter-spacing:-.025em}
+h1 span{display:block}
+#apertura .testo{font-size:clamp(20px,1.9vw,28px);margin-top:34px}
+
+#etichetta{color:var(--latte);justify-content:flex-end}
+#ingredienti{color:var(--china)}
+#lista{list-style:none;margin:30px 0 0;padding:0}
+#lista button{display:grid;grid-template-columns:1fr auto;align-items:baseline;width:100%;padding:13px 0;border:0;border-bottom:1.5px solid #2a0f0855;background:none;text-align:left;font-size:22px;font-weight:600}
+#lista b{font:400 32px/1 var(--titoli)}
+#lista small{grid-column:1/-1;display:grid;grid-template-rows:0fr;font-size:17px;font-weight:400;transition:grid-template-rows .35s}
+#lista small span{overflow:hidden}
+#lista [aria-expanded=true]{border-color:currentColor}
+#lista [aria-expanded=true] small{grid-template-rows:1fr}
+#posologia{color:var(--latte)}
+#domande{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 24px}
+#domande button{border:1.5px solid var(--latte);background:none;border-radius:4px;padding:11px 16px;min-height:46px;font-weight:500}
+#domande button:hover{background:#fff0d420}
+#domande [aria-pressed=true]{background:var(--latte);color:var(--erba)}
+#dose{min-height:5.2em}
+#dose b{display:block;font:400 34px/1.15 var(--titoli);color:var(--scorza)}
+#finale h2{font-size:clamp(44px,6.4vw,100px)}
+#finale .vai{display:inline-block;margin-top:32px;background:var(--china);color:var(--latte);text-decoration:none;font-weight:600;padding:15px 24px;border-radius:4px}
+#finale .vai:hover{background:#4a1c10}
+#finale .note{margin-top:34px;font-size:15px;max-width:48ch}
+#senza3d{position:fixed;z-index:3;left:16px;bottom:16px;background:var(--china);color:var(--latte);padding:10px 14px;font-size:15px}
+@media(max-aspect-ratio:9/10){
+  section{align-items:flex-end;padding:46svh 22px 34px}
+  section>div,#apertura>div{width:100%}
+  h1{font-size:19.4vw}
+  #apertura{padding-top:50svh}#apertura .testo{margin-top:18px}
+  h2{font-size:clamp(34px,9.6vw,58px)}
+  section p.testo{font-size:18px;margin-top:14px}
+  #lista{margin-top:14px}#lista button{font-size:19px;padding:9px 0}#lista b{font-size:26px}
+  #domande{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;justify-items:start;gap:8px;margin:14px -22px 10px;padding:4px 22px;overflow-x:auto;scrollbar-width:none}#domande button{padding:8px 12px;min-height:44px;font-size:16px;white-space:nowrap}#dose{min-height:5.6em}
+  #dose b{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lista small{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scena" aria-hidden="true"></canvas>
+<main>
+  <section id="apertura"><div><h1><span>Amaro</span><span>Parentado</span></h1><p class="testo">Per digerire i parenti.</p></div></section>
+  <section id="etichetta"><div><h2>Amaro, ma mai quanto certi commenti</h2><p class="testo">Una ricetta tramandata per tre generazioni e contestata da tutte. Si serve a fine cena, quando qualcuno dice «senza offesa».</p></div></section>
+  <section id="ingredienti"><div><h2>Quattro ingredienti, uno quasi finito</h2><ul id="lista"></ul></div></section>
+  <section id="posologia"><div><h2>Cosa ti hanno detto quest'anno?</h2><div id="domande"></div><p id="dose" role="status">Tocca una frase: alla dose pensiamo noi.</p></div></section>
+  <section id="finale"><div><h2>La famiglia non si sceglie. L'amaro sì.</h2><a class="vai" href="https://lindabs.github.io/lbs/cenone/">Siediti al cenone</a><p class="note">Amaro Parentado è un marchio inventato, un progetto dimostrativo di <a href="https://lindabs.github.io/lbs/">LBS</a>. Non è in vendita, purtroppo. L'alcol va bevuto con moderazione. Anche certe domande andrebbero fatte con moderazione.</p></div></section>
+</main>
+<p id="senza3d" hidden>Questo dispositivo non riesce a mostrare la bottiglia in 3D.</p>
+
+<script src="lib/three.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+// ---------- testi ----------
+const INGREDIENTI = [
+  ['Arancia amara', 28, 'Raccolta durante una discussione sui confini del terreno.'],
+  ['Finocchietto', 21, 'Cresce ovunque senza che nessuno lo chieda, come i consigli.'],
+  ['Liquirizia', 17, 'Per chi ha l\'amaro in bocca dal matrimonio del 1998.'],
+  ['Pazienza', 34, 'Scorte limitate. Non è previsto il riassortimento.']
+];
+// [frase, sorsi, prescrizione]
+const DOMANDE = [
+  ['«E ora che fai?»', 1, 'Sorridi e chiedi com\'è andata la visita dal cardiologo.'],
+  ['«Tu ormai non scendi più»', 2, 'Uno per te e uno per il senso di colpa.'],
+  ['«Domani non mangio»', 3, 'Domani mangerà. Lo sapete tutti.'],
+  ['«E il fidanzatino?»', 2, 'Rispondi che è in cantina, a invecchiare con l\'amaro.'],
+  ['«E la fidanzatina?»', 2, 'Di\' che arriva col dolce. Poi finisci il dolce.'],
+  ['«Ma quando ti laurei?»', 3, 'Uno per ogni volta che l\'ha già chiesto stasera.'],
+  ['«Mamma mia, come sei magro!»', 1, 'Bevi in fretta: sta arrivando la terza porzione di lasagne.'],
+  ['«Non mangiare troppo, che va tutto sui fianchi»', 4, 'E una seconda fetta di panettone, guardando negli occhi chi l\'ha detto.'],
+  ['«E un figlio, quando?»', 5, 'E lascia pure la bottiglia sul tavolo.']
+];
+let scelto = -1, versa = null;
+$('lista').innerHTML = INGREDIENTI.map(([n,p,t],i) => `<li><button data-i="${i}" aria-expanded="false"><span>${n}</span><b>${p}%</b><small><span>${t}</span></small></button></li>`).join('');
+$('lista').onclick = e => { const b = e.target.closest('button'); if (!b) return; scelto = scelto === +b.dataset.i ? -1 : +b.dataset.i; $('lista').querySelectorAll('button').forEach((x,i) => x.setAttribute('aria-expanded', i === scelto)); };
+$('domande').innerHTML = DOMANDE.map((d,i) => `<button data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('');
+$('domande').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [,n,t] = DOMANDE[b.dataset.i];
+  $('domande').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('dose').innerHTML = `<b>${n} ${n===1?'sorso':'sorsi'}</b>${t}`; if (versa) versa(n/5); };
+
+// ---------- scena ----------
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas:$('scena'), antialias:true, alpha:true}); } catch { $('senza3d').hidden = false; return; }
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+const scena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 50); camera.position.z = 12;
+const V2 = (x,y) => new THREE.Vector2(x,y), mat = (c,o={}) => new THREE.MeshStandardMaterial({color:c, roughness:.6, ...o});
+
+// uno studio fotografico: pannelli luminosi che si riflettono nel vetro
+{ const s = new THREE.Scene(); s.background = new THREE.Color(0x3a2016);
+  const pannello = (x,y,z,w,h,c,i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i), side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m); };
+  pannello(-7,2,4,2.2,11,0xfff2df,9); pannello(7.5,1,2,1,10,0xffd2a0,7); pannello(0,9,1,9,5,0xffffff,3.5); pannello(3,0,-8,9,9,0xff8a3c,1.6); pannello(0,-8,3,10,6,0x8a3516,1);
+  const p = new THREE.PMREMGenerator(renderer); scena.environment = p.fromScene(s, .02).texture; p.dispose(); }
+const sole = new THREE.DirectionalLight(0xfff0dc, 2.2); sole.position.set(-4,5,6); scena.add(sole);
+const dietro = new THREE.DirectionalLight(0xff9b4a, 2.5); dietro.position.set(4,2,-5); scena.add(dietro);
+
+// la bottiglia: il centro del gruppo è a metà altezza
+const bottiglia = new THREE.Group(), interno = new THREE.Group(); bottiglia.add(interno); scena.add(bottiglia); const META = 1.88;
+const sagoma = (k, cima) => { const p = new THREE.Path(); p.moveTo(.001,0); p.lineTo(.78*k,0); p.quadraticCurveTo(.92*k,0,.93*k,.16); p.lineTo(.9*k,1.72); p.bezierCurveTo(.88*k,2.2,.62*k,2.32,.42*k,2.5); p.quadraticCurveTo(.29*k,2.62,.28*k,2.86); p.lineTo(.28*k,cima); return p.getPoints(18); };
+const vetro = new THREE.MeshPhysicalMaterial({color:0x6b2a10, roughness:.05, metalness:0, transparent:true, opacity:.34, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:1.5, side:THREE.FrontSide, depthWrite:false});
+const liquido = new THREE.MeshPhysicalMaterial({color:0x4a1406, roughness:.14, emissive:0x5a1802, emissiveIntensity:.42, clearcoat:.6, envMapIntensity:.8});
+const corpo = new THREE.Mesh(new THREE.LatheGeometry(sagoma(1,3.5), 96), vetro); corpo.renderOrder = 3;
+const dentro = new THREE.Mesh(new THREE.LatheGeometry([...sagoma(.945,3.02), V2(.001,3.02)], 72), liquido); dentro.position.y = .03;
+const collo = new THREE.Mesh(new THREE.TorusGeometry(.3,.045,14,60), vetro.clone()); collo.material.opacity = .7; collo.rotation.x = Math.PI/2; collo.position.y = 3.42;
+interno.add(corpo, dentro, collo);
+// tappo in ceralacca verde, con le colature
+const cera = new THREE.MeshPhysicalMaterial({color:0x14503d, roughness:.34, clearcoat:.5, envMapIntensity:.9}), tappo = new THREE.Group();
+tappo.add(new THREE.Mesh(new THREE.LatheGeometry([V2(.001,3.8),V2(.27,3.8),V2(.325,3.765),V2(.335,3.7),V2(.33,3.45),V2(.345,3.4),V2(.325,3.2),V2(.3,3.17),V2(.28,3.16)].reverse(), 64), cera));
+[[0,.34],[.9,.17],[1.7,.42],[2.7,.22],[3.5,.36],[4.3,.15],[5.2,.3]].forEach(([a,l]) => { const g = new THREE.Mesh(new THREE.CapsuleGeometry(.052,l,6,14), cera); g.position.set(Math.sin(a)*.283, 3.2-l/2, Math.cos(a)*.283); tappo.add(g); });
+interno.add(tappo); interno.position.y = -META;
+
+// l'etichetta, disegnata su un canvas
+const tela = document.createElement('canvas'); tela.width = 1400; tela.height = 1100;
+const carta = new THREE.CanvasTexture(tela); carta.colorSpace = THREE.SRGBColorSpace; carta.anisotropy = 8;
+function disegnaEtichetta() {
+  const g = tela.getContext('2d'), W = 1400, H = 1100, C = W/2; g.fillStyle = '#f8e6c3'; g.fillRect(0,0,W,H);
+  g.strokeStyle = '#b8401a'; g.lineWidth = 12; g.strokeRect(34,34,W-68,H-68); g.lineWidth = 3; g.strokeRect(56,56,W-112,H-112);
+  // la zia, in un medaglione: guarda di lato e ha un sopracciglio alzato
+  g.save(); g.translate(C,265); g.fillStyle = '#12382c'; g.beginPath(); g.ellipse(0,0,150,172,0,0,7); g.fill(); g.lineWidth = 5; g.strokeStyle = '#b8401a'; g.beginPath(); g.ellipse(0,0,164,186,0,0,7); g.stroke(); g.beginPath(); g.ellipse(0,0,150,172,0,0,7); g.clip();
+  const f = (c,d) => { g.fillStyle = c; g.fill(new Path2D(d)); }, l = (c,w,d) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.stroke(new Path2D(d)); };
+  f('#d95a20','M-128 180q6-92 128-92t128 92z'); f('#f3c26b','M-92 34Q-120-122 0-128 120-122 92 34q-14 34-50 24H-42q-36 10-50-24z'); f('#f0bd94','M-22 40h44v62q-22 22-44 0z'); f('#f0bd94','M-66-22Q-66-82 0-82T66-22Q66 72 0 74-66 72-66-22z'); f('#f3c26b','M-74-8Q-70-104 6-104T76-8Q48-22 30-64-10-20-74-8z');
+  l('#2a0f08',6,'M-44-26q14-8 28-2'); l('#2a0f08',6,'M14-40q16-14 32-2'); f('#2a0f08','M-22-6a8 8 0 1 0 .1 0zM40-6a8 8 0 1 0 .1 0z'); l('#c98a63',5,'M4 0q8 18-4 22'); l('#9a2c17',7,'M-20 46q22-8 40 2');
+  g.fillStyle = '#fff6e4'; for (let i=-3;i<=3;i++) { g.beginPath(); g.arc(i*17,112-Math.abs(i)*5,8.5,0,7); g.fill(); } g.restore();
+  g.textAlign = 'center'; g.fillStyle = '#b8401a'; g.font = '400 132px Gloock,Georgia,serif'; g.fillText('Amaro',C,592); g.fillStyle = '#2a0f08'; g.font = '400 206px Gloock,Georgia,serif'; g.fillText('Parentado',C,776,W-190);
+  g.font = '600 50px Figtree,sans-serif'; g.fillText('per digerire i parenti',C,868); g.fillRect(C-300,908,600,4); g.font = '500 38px Figtree,sans-serif'; g.fillText('34% di pazienza   ·   dal 1° al 6° grado',C,982); carta.needsUpdate = true;
+}
+disegnaEtichetta(); document.fonts.load('100px Gloock').then(() => document.fonts.load('600 50px Figtree')).then(disegnaEtichetta).catch(() => {});
+const giroEt = 1.72, etich = new THREE.Mesh(new THREE.CylinderGeometry(.914,.931,1.25,72,1,true,-giroEt/2,giroEt), new THREE.MeshStandardMaterial({map:carta, roughness:.72, envMapIntensity:.55})); etich.position.y = .92; etich.renderOrder = 4; interno.add(etich);
+
+// ingredienti: girano intorno alla bottiglia
+const orbita = new THREE.Group(); scena.add(orbita); const pezzi = [];
+const telaFetta = document.createElement('canvas'); telaFetta.width = telaFetta.height = 512;
+{ const g = telaFetta.getContext('2d'); g.translate(256,256); const cerchio = (r,c) => { g.fillStyle = c; g.beginPath(); g.arc(0,0,r,0,7); g.fill(); }; cerchio(256,'#e2620f'); cerchio(236,'#ffe9c4');
+  for (let i=0;i<10;i++) { g.save(); g.rotate(i*Math.PI/5); g.fillStyle = i%2?'#f58a1f':'#ee7a14'; g.beginPath(); g.moveTo(0,-20); g.lineTo(58,-190); g.quadraticCurveTo(0,-250,-58,-190); g.closePath(); g.fill(); g.strokeStyle = '#ffc06a'; g.lineWidth = 3; for (let k=-2;k<=2;k++) { g.beginPath(); g.moveTo(k*4,-60); g.lineTo(k*17,-190); g.stroke(); } g.restore(); } }
+const texFetta = new THREE.CanvasTexture(telaFetta); texFetta.colorSpace = THREE.SRGBColorSpace;
+const matFetta = new THREE.MeshPhysicalMaterial({map:texFetta, roughness:.35, clearcoat:.5, envMapIntensity:.6}), scorza = mat(0xd9560c,{roughness:.5});
+const fetta = () => new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.1,56), [scorza, matFetta, matFetta]);
+const cil = (r,h,m,a=10) => new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,a), m);
+const verde = mat(0x4d7a2c), giallo = mat(0xe6b422,{roughness:.8}), nero = mat(0x24120c,{roughness:.38}), legno = mat(0x7a3a18), sabbia = mat(0xf0c36a,{roughness:.9});
+const finocchietto = () => { const g = new THREE.Group(), st = cil(.018,1,verde); st.position.y = -.35; g.add(st); for (let i=0;i<11;i++) { const a = i*2.4, r = .1+.3*Math.sqrt(i/11), r1 = new THREE.Group(), s = cil(.009,1,verde,6), alto = .42-r*.35; const fine = new THREE.Vector3(Math.cos(a)*r,.15+alto,Math.sin(a)*r), da = new THREE.Vector3(0,.12,0), dir = fine.clone().sub(da); s.scale.y = dir.length(); s.position.copy(da).addScaledVector(dir,.5); s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.normalize()); g.add(s); for (let k=0;k<5;k++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.033,8,6), giallo); f.position.copy(fine).add(new THREE.Vector3(Math.cos(k*1.26)*.05,.01*(k%2),Math.sin(k*1.26)*.05)); g.add(f); } } return g; };
+const liquirizia = () => { const g = new THREE.Group(); for (let k=0;k<3;k++) { const pts = []; for (let i=0;i<=36;i++) { const a = i*.42+k*2.094; pts.push(new THREE.Vector3(Math.cos(a)*.062,(i/36-.5)*1.15,Math.sin(a)*.062)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.062,9), nero)); } return g; };
+const clessidra = () => { const g = new THREE.Group(), v = new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:.03,clearcoat:1,envMapIntensity:1.6,depthWrite:false}); const p = []; for (let i=0;i<=30;i++) { const y = i/30*2-1; p.push(V2(.035+.235*Math.pow(Math.abs(Math.sin(y*Math.PI/2)),1.4)*(Math.abs(y)>.93?.93:1), y*.42)); } const amp = new THREE.Mesh(new THREE.LatheGeometry(p,40), v); amp.renderOrder = 3; g.add(amp);
+  for (const y of [-.46,.46]) { const d = cil(.34,.075,legno,40); d.position.y = y; g.add(d); } for (let i=0;i<3;i++) { const c = cil(.026,.9,legno); c.position.set(Math.cos(i*2.094)*.29,0,Math.sin(i*2.094)*.29); g.add(c); }
+  const sotto = new THREE.Mesh(new THREE.ConeGeometry(.2,.25,32), sabbia); sotto.position.y = -.29; const sopra = new THREE.Mesh(new THREE.ConeGeometry(.07,.09,24), sabbia); sopra.rotation.x = Math.PI; sopra.position.y = .09; g.add(sotto, sopra); return g; };
+[[fetta,0],[finocchietto,1],[liquirizia,2],[clessidra,3],[fetta,0],[finocchietto,1],[liquirizia,2],[fetta,0],[clessidra,3],[finocchietto,1],[liquirizia,2],[fetta,0]].forEach(([f,tipo],i,t) => { const m = f(); m.userData = {tipo, a:i/t.length*Math.PI*2, r:1.75+(i%3)*.28, y:Math.sin(i*2.3)*1.5, s:1, fase:i*1.7}; m.rotation.set(i*1.1, i*.7, i*.5); if (tipo === 3 || tipo === 1) m.rotation.set(.25, i, .3*(i%2?1:-1)); orbita.add(m); pezzi.push(m); });
+
+// il bicchierino e l'amaro versato: origine alla base
+const calice = new THREE.Group(); scena.add(calice); const A = 1.25, FONDO = .2;
+const vetroB = new THREE.MeshPhysicalMaterial({color:0x8fa39a,transparent:true,opacity:.13,roughness:.03,clearcoat:1,envMapIntensity:1.9,side:THREE.DoubleSide,depthWrite:false});
+const bic = new THREE.Mesh(new THREE.LatheGeometry([V2(.001,0),V2(.4,0),V2(.42,.03),V2(.54,A),V2(.515,A+.012),V2(.49,A),V2(.385,FONDO),V2(.001,FONDO)],72), vetroB); bic.renderOrder = 5; calice.add(bic);
+const matVino = new THREE.MeshPhysicalMaterial({color:0x5a1806,roughness:.12,emissive:0x6a1c02,emissiveIntensity:.45,clearcoat:.5,envMapIntensity:.6});
+const vino = new THREE.Mesh(new THREE.BufferGeometry(), matVino); calice.add(vino); let livFatto = -1;
+const livello = l => { if (Math.abs(l-livFatto) < .002) return; livFatto = l; vino.visible = l > .01; if (!vino.visible) return; const h = l*(A-FONDO-.1); vino.geometry.dispose(); vino.geometry = new THREE.CylinderGeometry(.377+.105*h/(A-FONDO), .377, h, 56); vino.position.y = FONDO+h/2+.004; };
+const getto = new THREE.Mesh(new THREE.CylinderGeometry(.045,.026,1,18), matVino); getto.visible = false; scena.add(getto);
+
+// ---------- regia ----------
+// una posa per sezione: x, y, scala, inclinazione, giro su se stessa
+const LARGO = [[3.2,-.05,1.08,-.13,-.3],[-2.25,1.55,1.95,.05,.12],[2.75,0,.92,0,.2+Math.PI*2],[3.05,1.35,.84,1.15,.15+Math.PI*2],[2.7,-.05,1.08,.1,Math.PI*4-.15]];
+const STRETTO = [[.1,1.28,.78,-.13,-.25],[0,2.5,1.2,.04,.1],[0,1.62,.56,0,.2+Math.PI*2],[.72,2.35,.5,1.15,.15+Math.PI*2],[0,1.5,.7,.08,Math.PI*4-.15]];
+const SFONDI = ['#d95a20','#2a0f08','#f3c26b','#12382c','#d95a20'].map(c => { const n = parseInt(c.slice(1),16); return [n>>16, n>>8&255, n&255]; });
+const sezioni = [...document.querySelectorAll('section')], VERSARE = 1.87;
+let pos = null, stretto = false, trascino = 0, spinta = 0, tempo = 0, liv = .06, livMeta = .06, fase = 'ferma', piega = 0;
+versa = l => { livMeta = l; fase = 'svuota'; };
+const mescola = (a,b,t) => a+(b-a)*t, dolce = t => t*t*(3-2*t), verso = (a,b,v,dt) => a+(b-a)*(calmo ? 1 : 1-Math.exp(-v*dt));
+function misura() { const w = innerWidth, h = $('scena').clientHeight; stretto = w/h < .9; renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize', misura); misura();
+const avanzamento = () => { const c = scrollY+innerHeight/2; let i = 0; const m = sezioni.map(s => s.offsetTop+s.offsetHeight/2); if (c <= m[0]) return 0; while (i < m.length-1 && c > m[i+1]) i++; return i >= m.length-1 ? m.length-1 : i+(c-m[i])/(m[i+1]-m[i]); };
+{ let x0 = null; const a = $('apertura'); a.onpointerdown = e => { x0 = e.clientX; }; addEventListener('pointermove', e => { if (x0 !== null) { spinta = (e.clientX-x0)*.009; trascino += spinta; x0 = e.clientX; } }); for (const n of ['pointerup','pointercancel']) addEventListener(n, () => { x0 = null; }); }
+const bocca = new THREE.Vector3();
+function fotogramma(dt) {
+  tempo += dt; const meta = avanzamento(); pos = pos === null ? meta : verso(pos, meta, 6, dt);
+  const i = Math.min(Math.floor(pos), 3), t = dolce(Math.min(1, pos-i)), P = stretto ? STRETTO : LARGO, p = P[i].map((v,k) => mescola(v, P[i+1][k], t));
+  const c = dolce(Math.max(0, Math.min(1, (pos-i-.32)/.36))), rgb = SFONDI[i].map((v,k) => Math.round(mescola(v, SFONDI[i+1][k], c))); document.body.style.backgroundColor = `rgb(${rgb})`;
+  const fuoco = k => Math.max(0, 1-Math.abs(pos-k)*1.5), onda = calmo ? 0 : 1;
+  // versata: svuota il bicchiere, inclina la bottiglia, riempie, raddrizza
+  if (fase === 'svuota') { liv = Math.max(0, liv-dt*1.6); if (liv <= 0) fase = 'versa'; }
+  piega = verso(piega, fase === 'versa' ? 1 : 0, 5, dt); const esce = fase === 'versa' && piega > .93;
+  if (esce) { liv = calmo ? livMeta : Math.min(livMeta, liv+dt*.36); if (liv >= livMeta) fase = 'ferma'; }
+  livello(liv);
+  trascino += calmo ? 0 : (spinta *= Math.exp(-3*dt)); const f3 = fuoco(3);
+  bottiglia.position.set(p[0], p[1]+Math.sin(tempo*1.1)*.045*onda*(1-f3), 0); bottiglia.scale.setScalar(p[2]);
+  bottiglia.rotation.z = p[3]+(VERSARE-P[3][3])*piega*f3; interno.rotation.y = p[4]+trascino*fuoco(0)+Math.sin(tempo*.5)*.16*onda*(1-f3);
+  tappo.scale.setScalar(Math.max(.001, 1-dolce(Math.min(1, f3*1.6)))); tappo.position.y = f3*1.2;
+  // ingredienti
+  const f2 = dolce(Math.min(1, fuoco(2)*1.5)); orbita.visible = f2 > .01; orbita.position.copy(bottiglia.position); orbita.scale.setScalar(p[2]*(stretto ? .95 : 1.08)); orbita.rotation.z = -.12;
+  for (const m of pezzi) { const u = m.userData, scelta = scelto < 0 ? 1 : u.tipo === scelto ? 1.55 : .5; u.s = verso(u.s, scelta, 6, dt); const a = u.a+tempo*.22*onda+(1-f2)*2, r = (u.r+(1-f2)*4)*(stretto ? .8 : .84); m.position.set(Math.cos(a)*r, u.y+Math.sin(tempo*.8+u.fase)*.1*onda, Math.sin(a)*r); m.scale.setScalar(Math.max(.001, u.s*f2)); m.rotation.y += dt*.35*onda; if (u.tipo === 0 || u.tipo === 2) m.rotation.x += dt*.22*onda; }
+  // bicchiere, sotto la bocca della bottiglia inclinata
+  const Q = P[3], L = (3.5-META)*Q[2], sB = stretto ? .8 : 1.25, bx = Q[0]-L*Math.sin(VERSARE), by = stretto ? .28 : -1.95; const su = dolce(Math.min(1, f3*1.5)); calice.visible = su > .01; calice.position.set(bx-.02, by-(1-su)*4, 0); calice.scale.setScalar(sB);
+  getto.visible = esce && f3 > .8; if (getto.visible) { bottiglia.updateMatrixWorld(); interno.localToWorld(bocca.set(0,3.5,0)); const fondo = by+(FONDO+Math.max(.01, liv*(A-FONDO-.1)))*sB, alto = bocca.y-fondo; getto.scale.set(stretto ? .7 : 1, alto, stretto ? .7 : 1); getto.position.set(bocca.x-.02, fondo+alto/2, 0); }
+  renderer.render(scena, camera);
+}
+let prima = performance.now();
+renderer.setAnimationLoop(ora => { const dt = Math.min(.05, Math.max(0, (ora-prima)/1000)); prima = ora; if (!document.hidden) fotogramma(dt); });
+})();
+</script>
+</body>
+</html>

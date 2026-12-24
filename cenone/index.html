@@ -8,7 +8,6 @@
 <meta property="og:title" content="Il cenone si fa a distanza">
 <meta property="og:description" content="Il tuo posto a tavola è già pronto.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lindabs.github.io/lbs/cenone/">
 <meta property="og:image" content="https://lindabs.github.io/lbs/cenone/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -136,7 +135,7 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 </div>
 
 <section class="velo" id="invito" hidden><div class="foglio"><h1 id="invito-t"></h1><p id="invito-p"></p><button class="bottone" id="siediti">Siediti a tavola</button></div></section>
-<section class="velo" id="regalo" hidden><div class="foglio" tabindex="-1" id="regalo-f"><div class="buono"><h1 id="b-per"></h1><p id="b-domanda"></p><p class="vale" id="b-vale"></p><p id="b-da"></p></div><p id="b-finale"></p><div class="azioni"><button class="bottone" id="salva">Salva il buono</button><button class="bottone linea" id="ancora">Rifacciamo il cenone</button><button class="bottone linea" id="nuovo">Invita qualcuno</button></div></div></section>
+<section class="velo" id="regalo" hidden><div class="foglio" tabindex="-1" id="regalo-f"><div class="buono"><h1 id="b-per"></h1><p id="b-domanda"></p><p class="vale" id="b-vale"></p><p id="b-da"></p></div><p id="b-finale"></p><div class="azioni"><button class="bottone" id="salva">Salva il buono</button><button class="bottone linea" id="ancora">Rifacciamo il cenone</button><button class="bottone linea" id="nuovo">Crea un altro invito</button></div></div></section>
 
 <form id="crea" hidden>
   <h1>Invita un parente al cenone</h1>
@@ -169,10 +168,8 @@ const REGALI = [
   ['Cena', 'Una cena a casa mia: cucino io e tu non porti niente'],
   ['Foto', 'Un pomeriggio per mettere in ordine le foto di famiglia']
 ];
-// La consulenza si può regalare solo aprendo la pagina dal computer o con ?linda nell'indirizzo:
-// chi riusa la pagina per i propri parenti non deve poter regalare il tempo di Linda.
-// Basta aprirla con ?linda una volta: il dispositivo se lo ricorda.
-const PER_LINDA = (() => { const si = location.protocol === 'file:' || new URLSearchParams(location.search).has('linda'); try { if (si) localStorage.setItem('cenone:linda','1'); return si || localStorage.getItem('cenone:linda') === '1'; } catch { return si; } })();
+// Il modulo per creare gli inviti si apre solo dal computer o con ?linda nell'indirizzo. Tutti gli altri vedono il cenone.
+const PER_LINDA = location.protocol === 'file:' || new URLSearchParams(location.search).has('linda');
 if (PER_LINDA) REGALI.unshift(['Consulenza', 'Hai un contratto da esaminare o vuoi realizzare il tuo piccolo progetto creativo? Per te un buono per una consulenza con la Dottoressa Linda Buscema Spanò, specialista privacy e intelligenza artificiale']);
 // ---------- i personaggi: la testa è centrata in 0,0 ----------
 const occhiali = '<g fill="none" stroke="#33201a" stroke-width="2.5"><circle cx="-13" cy="-2" r="9"/><circle cx="13" cy="-2" r="9"/><path d="M-4-2h8"/></g>';
@@ -194,7 +191,7 @@ const ARANCINO = '<path d="M0-66q9 3 25 50 5 14-25 15t-25-15q16-47 25-50z" fill=
 const POSTI = {cugina:88, parente:243, tu:400, zia:552};
 
 function disegna(b) {
-  const nome = b.p || 'Il tuo parente', corpo = Math.min(17, 215/Math.max(nome.length,1));
+  const nome = b.p || (PER_LINDA ? 'Il tuo parente' : 'Il tuo posto'), corpo = Math.min(17, 215/Math.max(nome.length,1));
   const testo = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   $('scena').innerHTML = `
   <defs><clipPath id="vetro"><path d="M58 60h170v150H58z"/></clipPath><clipPath id="cupola"><path d="M-48 0v-54q-10-8-3-18 4-38 51-38t51 38q7 10-3 18V0z"/></clipPath><radialGradient id="caldo" cx="320" cy="330" r="430" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcf86" stop-opacity=".26"/><stop offset="1" stop-color="#ffcf86" stop-opacity="0"/></radialGradient></defs>
@@ -232,7 +229,7 @@ function $(id) { return document.getElementById(id); }
 const aspetta = ms => new Promise(r => setTimeout(r, ms));
 const codifica = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const leggi = () => { try {
-  const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))));
+  const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((location.hash.match(/^#([\w-]+)/) || [])[1].replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))));
   const s = (v, n) => String(v || '').slice(0, n);
   return o.p && o.g ? {p:s(o.p,24), d:s(o.d,24), t:Object.hasOwn(TIPI,o.t)?o.t:'zia', f:FRASI.map((x,i) => s(Array.isArray(o.f) && o.f[i] || x, 100)), g:s(o.g,260), m:s(o.m||FINALE,200)} : null;
 } catch { return null; } };
@@ -286,7 +283,7 @@ const PASSI = [
   }},
   {o:'panettone', t:'Prendi una fetta', f:async vivo => {
     $('fumetto').hidden = true; suoni.posata(); classe('s0','preso'); if (await pausa(800, vivo)) return;
-    togli('calice','amaro','panettone','candela'); classe('pacco','qui'); if (await pausa(850, vivo)) return; dice('tu', `E questo è per te, ${b.p}.`);
+    togli('calice','amaro','panettone','candela'); classe('pacco','qui'); if (await pausa(850, vivo)) return; dice('tu', `E questo è per te${b.p ? ', '+b.p : ''}.`);
   }},
   {o:'pacco', t:'Scarta il regalo', f:async vivo => {
     $('fumetto').hidden = true; suoni.carta(); classe('pacco','scuoti'); if (await pausa(500, vivo)) return;
@@ -310,7 +307,7 @@ function apri(dati) {
   giro++; b = dati; passo = 0; occupato = false; document.body.classList.remove('creando'); $('crea').hidden = $('regalo').hidden = $('fumetto').hidden = true;
   $('scena').classList.remove('gelo','versa','scorre'); disegna(b); $('fai').disabled = true; $('invito').hidden = false; scrollTo(0,0);
   togli(...ENTRANO,'calice','amaro');
-  $('invito-t').textContent = 'Quest\'anno il cenone si fa a distanza'; $('invito-p').textContent = `${b.p}, non essere alla stessa tavola non vuol dire non viverlo insieme. ${b.d} ti ha tenuto il posto.`;
+  $('invito-t').textContent = 'Quest\'anno il cenone si fa a distanza'; $('invito-p').textContent = `${b.p ? b.p+', non' : 'Non'} essere alla stessa tavola non vuol dire non viverlo insieme. ${b.d ? b.d+' ti ha' : 'Ti abbiamo'} tenuto il posto.`;
 }
 $('siediti').onclick = async () => {
   try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch {}
@@ -321,7 +318,7 @@ $('siediti').onclick = async () => {
 // se il testo comincia con una domanda, sul buono la domanda sta sopra, più piccola
 const dividi = g => { const m = g.match(/^([^?]+\?)\s+(\S[\s\S]*)$/); return m ? [m[1], m[2]] : ['', g]; };
 function mostraRegalo() {
-  $('b-per').textContent = `Buono per ${b.p}`; const [domanda, vale] = dividi(b.g); $('b-domanda').textContent = domanda; $('b-domanda').hidden = !domanda; $('b-vale').textContent = vale; $('b-da').textContent = `Da ${b.d}. Vale fino al prossimo cenone.`; $('b-finale').textContent = b.m;
+  $('b-per').textContent = `Buono per ${b.p || 'te'}`; const [domanda, vale] = dividi(b.g); $('b-domanda').textContent = domanda; $('b-domanda').hidden = !domanda; $('b-vale').textContent = vale; $('b-da').textContent = `Da ${b.d || 'tutta la famiglia'}. Vale fino al prossimo cenone.`; $('b-finale').textContent = b.m;
   $('regalo').hidden = false; $('regalo-f').focus({preventScroll:true});
 }
 $('ancora').onclick = () => apri(b);
@@ -329,7 +326,7 @@ $('salva').onclick = async () => {
   const c = document.createElement('canvas'); c.width = 1200; c.height = 750; const g = c.getContext('2d');
   g.fillStyle = '#fff3da'; g.fillRect(0,0,1200,750); g.strokeStyle = '#a92a2a'; g.lineWidth = 8; g.setLineDash([26,16]); g.strokeRect(36,36,1128,678); g.textAlign = 'center';
   const scrivi = (t, y, dim, col, max) => { let righe; do { g.font = `bold ${dim}px Rockwell,Georgia,serif`; righe = ['']; for (const p of t.split(/\s+/)) { const prova = (righe.at(-1)+' '+p).trim(); if (g.measureText(prova).width > 1000 && righe.at(-1)) righe.push(p); else righe[righe.length-1] = prova; } dim -= 4; } while ((righe.length > max || righe.some(r => g.measureText(r).width > 1040)) && dim > 20); g.fillStyle = col; righe.forEach((r,i) => g.fillText(r, 600, y+i*(dim+4)*1.25)); };
-  scrivi(`Buono per ${b.p}`,155,76,'#a92a2a',1); const [domanda, vale] = dividi(b.g); if (domanda) scrivi(domanda,245,34,'#33201a',2); scrivi(vale,domanda?375:310,domanda?48:56,'#33201a',domanda?3:4); scrivi(`Da ${b.d}`,590,42,'#24583f',1); scrivi('Vale fino al prossimo cenone',655,32,'#33201a',1);
+  scrivi(`Buono per ${b.p || 'te'}`,155,76,'#a92a2a',1); const [domanda, vale] = dividi(b.g); if (domanda) scrivi(domanda,245,34,'#33201a',2); scrivi(vale,domanda?375:310,domanda?48:56,'#33201a',domanda?3:4); scrivi(`Da ${b.d || 'tutta la famiglia'}`,590,42,'#24583f',1); scrivi('Vale fino al prossimo cenone',655,32,'#33201a',1);
   const blob = await new Promise(r => c.toBlob(r,'image/png')), file = new File([blob],'buono-di-natale.png',{type:'image/png'});
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]})) { try { await navigator.share({files:[file]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('salva').textContent = 'Buono salvato';
@@ -358,7 +355,10 @@ $('crea').onsubmit = async e => {
   catch (err) { if (err.name !== 'AbortError') $('stato').textContent = testo; }
 };
 $('nuovo').onclick = () => { if (location.hash) history.replaceState(null,'',location.pathname+location.search); crea(); };
-const avvia = () => { const d = leggi(); d ? apri(d) : crea(); };
+// se il link arriva senza la parte personale, si apre comunque un cenone
+const GENERICO = {p:'', d:'', t:'zia', f:FRASI, g:'Una cena insieme, appena siamo di nuovo alla stessa tavola', m:FINALE};
+$('nuovo').hidden = !PER_LINDA;
+const avvia = () => { const d = leggi(); if (d) apri(d); else if (PER_LINDA) crea(); else apri(GENERICO); };
 addEventListener('hashchange', avvia); avvia();
 })();
 </script>

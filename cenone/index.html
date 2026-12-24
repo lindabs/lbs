@@ -150,7 +150,7 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
   <label class="campo">Il finale affettuoso<textarea id="finale" rows="2" maxlength="200"></textarea></label>
   <div class="azioni"><button class="bottone" id="manda">Copia l'invito</button><button class="bottone linea" type="button" id="prova">Guarda il cenone</button></div>
   <p id="stato" role="status"></p>
-  <p class="piccolo">Nomi e testi viaggiano dentro il link e non vengono salvati. Chi ha il link può leggerli.</p>
+  <p class="piccolo">Nomi e testi viaggiano dentro il link: chi lo ha può leggerli, e passano dal server che ospita la pagina.</p>
 </form>
 
 <script>
@@ -170,7 +170,10 @@ const REGALI = [
 ];
 // Il modulo per creare gli inviti si apre solo dal computer o con ?linda nell'indirizzo. Tutti gli altri vedono il cenone.
 const PER_LINDA = location.protocol === 'file:' || new URLSearchParams(location.search).has('linda');
-if (PER_LINDA) REGALI.unshift(['Consulenza', 'Hai un contratto da esaminare o vuoi realizzare il tuo piccolo progetto creativo? Per te un buono per una consulenza con la Dottoressa Linda Buscema Spanò, specialista privacy e intelligenza artificiale']);
+const CONSULENZA = ['Consulenza', 'Hai un contratto da esaminare o vuoi realizzare il tuo piccolo progetto creativo? Per te un buono per una consulenza con la Dottoressa Linda Buscema Spanò, specialista privacy e intelligenza artificiale'];
+// nel link i regali pronti viaggiano con il solo nome, così il link resta corto
+const TESTI_REGALI = Object.fromEntries([CONSULENZA, ...REGALI]);
+if (PER_LINDA) REGALI.unshift(CONSULENZA);
 // ---------- i personaggi: la testa è centrata in 0,0 ----------
 const occhiali = '<g fill="none" stroke="#33201a" stroke-width="2.5"><circle cx="-13" cy="-2" r="9"/><circle cx="13" cy="-2" r="9"/><path d="M-4-2h8"/></g>';
 const baffi = c => `<path d="M-19 14q9-10 19-3 10-7 19 3-10 6-19 0-9 6-19 0z" fill="${c}"/>`;
@@ -228,10 +231,14 @@ function disegna(b) {
 function $(id) { return document.getElementById(id); }
 const aspetta = ms => new Promise(r => setTimeout(r, ms));
 const codifica = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+// i dati dell'invito stanno in ?i=… (i vecchi inviti li avevano dopo il #)
+const linkInvito = d => { const o = {p:d.p, d:d.d, t:d.t, g:Object.keys(TESTI_REGALI).find(k => TESTI_REGALI[k] === d.g) || d.g}; if (d.f.some((x,i) => x !== FRASI[i])) o.f = d.f; if (d.m !== FINALE) o.m = d.m;
+  return (location.protocol.startsWith('http') ? location.origin+location.pathname : SITO)+'?i='+codifica(o); };
 const leggi = () => { try {
-  const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((location.hash.match(/^#([\w-]+)/) || [])[1].replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))));
+  const dati = ((new URLSearchParams(location.search).get('i') || location.hash.slice(1)).match(/^[\w-]+/) || [])[0];
+  const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(dati.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))));
   const s = (v, n) => String(v || '').slice(0, n);
-  return o.p && o.g ? {p:s(o.p,24), d:s(o.d,24), t:Object.hasOwn(TIPI,o.t)?o.t:'zia', f:FRASI.map((x,i) => s(Array.isArray(o.f) && o.f[i] || x, 100)), g:s(o.g,260), m:s(o.m||FINALE,200)} : null;
+  return o.p && o.g ? {p:s(o.p,24), d:s(o.d,24), t:Object.hasOwn(TIPI,o.t)?o.t:'zia', f:FRASI.map((x,i) => s(Array.isArray(o.f) && o.f[i] || x, 100)), g:s(Object.hasOwn(TESTI_REGALI,o.g) ? TESTI_REGALI[o.g] : o.g,260), m:s(o.m||FINALE,200)} : null;
 } catch { return null; } };
 
 // ---------- suoni, generati dal browser ----------
@@ -347,14 +354,15 @@ function raccogli() {
   if (manca) { $('stato').textContent = `Manca ${manca[1]}.`; $(manca[0]).focus(); return null; }
   $('stato').textContent = ''; return {p:v('per'), d:v('da'), t:tipo(), f:[v('f0'),v('f1'),v('f2')], g:v('dono'), m:v('finale') || FINALE};
 }
-$('prova').onclick = () => { const d = raccogli(); if (d) apri(d); };
+// durante l'anteprima l'indirizzo diventa quello dell'invito: si può copiare anche dalla barra
+$('prova').onclick = () => { const d = raccogli(); if (!d) return; try { history.replaceState(null,'',linkInvito(d)); } catch {} apri(d); };
 $('crea').onsubmit = async e => {
   e.preventDefault(); const d = raccogli(); if (!d) return; const web = location.protocol.startsWith('http');
-  const testo = `${d.p}, quest'anno il cenone si fa a distanza. Ti ho tenuto il posto: ${web ? location.origin+location.pathname : SITO}#${codifica(d)}`;
-  try { if (web && navigator.share) { await navigator.share({text:testo}); return; } await navigator.clipboard.writeText(testo); $('stato').textContent = web ? 'Copiato! Incollalo su WhatsApp.' : 'Copiato! Il link si aprirà quando la pagina sarà online.'; }
+  const testo = `${d.p}, quest'anno il cenone si fa a distanza. Ti ho tenuto il posto: ${linkInvito(d)}`;
+  try { if (web && navigator.share) { await navigator.share({text:testo}); return; } await navigator.clipboard.writeText(testo); $('stato').textContent = web ? `Copiato l'invito per ${d.p}! Incollalo su WhatsApp.` : 'Copiato! Il link si aprirà quando la pagina sarà online.'; }
   catch (err) { if (err.name !== 'AbortError') $('stato').textContent = testo; }
 };
-$('nuovo').onclick = () => { if (location.hash) history.replaceState(null,'',location.pathname+location.search); crea(); };
+$('nuovo').onclick = () => { try { history.replaceState(null,'',location.pathname+'?linda'); } catch {} crea(); };
 // se il link arriva senza la parte personale, si apre comunque un cenone
 const GENERICO = {p:'', d:'', t:'zia', f:FRASI, g:'Una cena insieme, appena siamo di nuovo alla stessa tavola', m:FINALE};
 $('nuovo').hidden = !PER_LINDA;

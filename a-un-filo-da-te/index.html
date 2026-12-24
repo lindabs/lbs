@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A un filo da te</title>
+<meta name="description" content="Una città di carta, due finestre lontane e un filo rosso. Un piccolo gioco sull'avvicinarsi.">
+<meta name="theme-color" content="#0d1533">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A un filo da te">
+<meta property="og:description" content="Due finestre lontane, un filo rosso. Il resto dipende da te.">
+<meta property="og:image" content="https://lindabs.github.io/lbs/a-un-filo-da-te/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Bellota;font-weight:400;font-display:swap;src:url(bellota-400.woff2) format('woff2')}
+@font-face{font-family:Bellota;font-weight:700;font-display:swap;src:url(bellota-700.woff2) format('woff2')}
+:root{--notte:#0d1533;--carta:#e6ebf7;--filo:#f2333f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--notte);color:var(--carta);font:400 20px/1.4 Bellota,Georgia,serif}
+/* la città è un libro che si apre: tre fogli che si alzano uno dopo l'altro */
+#teatro{position:fixed;inset:0;perspective:1500px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#teatro:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#insieme{visibility:hidden}.piatto{perspective:none!important}.piatto #insieme{visibility:visible}.piatto #cielo,.piatto .foglio{display:none}
+.foglio{transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.25,.5,1),opacity .3s}
+#vicino{transition-delay:.18s}
+.chiuso .foglio{transform:rotateX(-92deg);transition:transform .62s cubic-bezier(.6,0,.9,.5),opacity .2s .5s}
+.chiuso #lontano{transition-delay:.14s}.chiuso #vicino{transition-delay:0s}
+#gioco{transition:opacity .35s .55s}.chiuso #gioco{opacity:0;transition-delay:0s}
+#testi{position:fixed;left:0;right:0;top:calc(16px + env(safe-area-inset-top));z-index:3;text-align:center;pointer-events:none;padding:0 66px;text-wrap:balance}
+#testi h2{margin:0;font-size:min(clamp(25px,4.4vh,38px),7vw);line-height:1.1;font-weight:700}
+#testi p{margin:5px auto 0;max-width:34ch;font-size:clamp(17px,2.4vh,21px);line-height:1.28;min-height:2.6em;transition:opacity .3s}
+.schermo{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 24px 5vh;pointer-events:none}
+.schermo>*{pointer-events:auto}
+h1{margin:0;font-weight:700;font-size:min(11.5vh,19vw,118px);line-height:.92;letter-spacing:-.02em}
+.schermo p{margin:18px 0 0;max-width:30ch;font-size:22px;text-wrap:balance}
+button{font:700 21px/1 Bellota,Georgia,serif;cursor:pointer;color:inherit;border:0}
+.pieno{margin-top:26px;background:var(--filo);color:#fff;min-height:56px;padding:0 34px 3px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 7px 0 #0006}
+.pieno:hover{background:#ff4b55}
+.piano{background:none;min-height:46px;padding:0 14px;text-decoration:underline;text-underline-offset:5px;font-weight:400}
+#fine{justify-content:flex-end;padding-bottom:26px}
+#fine h2{margin:0;font-size:clamp(25px,4.4vh,40px);line-height:1.15;max-width:22ch;text-wrap:balance}
+#fine .pieno{margin-top:16px}
+#fine small{font-size:15px;margin-top:2px}
+#suono{position:fixed;z-index:5;right:12px;top:calc(12px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:#0d1533b3;padding:0}
+#suono svg{display:block;margin:auto}#suono[aria-pressed=false] .onde{opacity:0}
+:focus-visible{outline:3px solid var(--carta);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.foglio,.chiuso .foglio{transition:opacity .3s;transform:none}.chiuso .foglio{opacity:0}}
+</style>
+</head>
+<body>
+<div id="teatro" class="chiuso"><canvas id="cielo"></canvas><canvas id="lontano" class="foglio"></canvas><canvas id="vicino" class="foglio"></canvas><canvas id="insieme"></canvas><canvas id="gioco"></canvas></div>
+<div id="testi" hidden><h2 id="titolo"></h2><p id="riga" role="status"></p></div>
+<div id="inizio" class="schermo"><h1>A un filo<br>da te</h1><p>Due finestre lontane, un filo rosso. Il resto dipende da te.</p><button class="pieno" id="comincia">Comincia</button></div>
+<div id="fine" class="schermo" hidden><h2 id="finale"></h2><button class="pieno" id="manda">Manda la costellazione</button><button class="piano" id="ancora">Ricomincia da un altro filo</button><small>Un gioco di <a href="https://lindabs.github.io/lbs/" style="color:inherit">LBS</a></small></div>
+<button id="suono" aria-label="Suono" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="onde" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/></svg></button>
+<script>
+(() => {
+const $ = id => document.getElementById(id), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, T = Math.PI*2;
+const LW = 600, LH = 960, ROSSO = '#f2333f', CARTA = '#e6ebf7';
+// ---------- le storie ----------
+// p(t) = posizione dell'ostacolo; w,h = metà larghezza e metà altezza
+const giro = (t, durata, fase=0) => ((t/durata+fase)%1+1)%1, sin = (t, durata, fase=0) => Math.sin((t/durata+fase)*T);
+const STORIE = [
+  {nome:'Il primo sguardo', guida:'Trascina il dito: il filo ti segue. Accendi le lanterne, poi raggiungi la finestra in alto.', bene:'Ti ha visto. Fa finta di niente, ma ti ha visto.', a:[105,872], b:[492,214], luci:[[318,770],[140,560],[430,410]],
+   ostacoli:[{tipo:'gatto', w:38, h:22, p:t => [300+190*sin(t,9), 662], dir:t => Math.cos(t/9*T), male:'Il gatto ci ha giocato. Riparti dall\'ultima lanterna.'}]},
+  {nome:'Il primo messaggio', guida:'Scrive. Cancella. Riscrive. Passa quando la via è libera.', bene:'Ha risposto. Hai aspettato due minuti, per non far vedere che eri lì.', a:[495,872], b:[108,214], luci:[[190,790],[455,590],[140,450],[420,318]],
+   ostacoli:[{tipo:'tram', w:78, h:27, p:t => [-130+860*giro(t,5.6), 694], dir:() => 1, male:'È passato il tram. Il filo si riannoda.'},{tipo:'carta', testo:'Visualizzato 23:14', w:88, h:20, p:t => [300, 520+88*sin(t,5)], male:'Visualizzato. Nessuna risposta. Riprova.'},{tipo:'tram', w:78, h:27, p:t => [730-860*giro(t,7.4,.4), 382], dir:() => -1, male:'Un altro tram. Il filo si riannoda.'}]},
+  {nome:'La lite', guida:'Le parole tagliano. Aspetta che passino.', bene:'Nessuno dei due ricorda com\'è cominciata.', a:[105,872], b:[492,214], luci:[[440,806],[140,660],[452,520],[160,372]],
+   ostacoli:[{tipo:'carta', testo:'Niente.', w:50, h:22, p:t => [300+215*sin(t,6.4), 736], male:'«Niente.» Era qualcosa.'},{tipo:'carta', testo:'Fai come vuoi', w:78, h:22, p:t => [300-190*sin(t,7.6), 592], male:'«Fai come vuoi.» Non era un permesso.'},{tipo:'carta', testo:'Ok.', w:32, h:22, p:t => [300+104*sin(t,4.4,.25), 452+52*sin(t,4.4)], male:'«Ok.» Con il punto.'},{tipo:'forbici', w:27, h:27, p:t => [322+86*sin(t,5.2,.25), 296+30*sin(t,5.2)], male:'Tagliato. Ma si può sempre fare un nodo.'}]}
+];
+// ---------- misure ----------
+const tele = ['cielo','lontano','vicino','gioco'].map(i => $(i)), [gc,gl,gv,g] = tele.map(c => c.getContext('2d'));
+Object.defineProperty(g, 'shadowBlur', {get:() => 0, set() {}});
+const bagliore = (c, fai, l) => { const w = c.lineWidth; c.globalAlpha = .13; for (const m of [l,l*.5]) { c.lineWidth = w+m; fai(); } c.globalAlpha = 1; c.lineWidth = w; };
+let W = 0, H = 0, dpr = 1, k = 1, ox = 0, oy = 0, gx = 0;
+function misura() { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 1.5); k = Math.min(H/LH, W/LW); ox = (W-LW*k)/2; oy = H-LH*k; if (modo === 'fine') oy = Math.min(oy, H-300-650*k); for (const c of tele) { c.width = Math.round(W*dpr); c.height = Math.round(H*dpr); } gx = Math.max(0, ox-215*k); const gw = Math.min(W, ox+(LW+215)*k)-gx; tele[3].width = Math.round(gw*dpr); tele[3].style.left = gx+"px"; tele[3].style.width = gw+"px"; dipingi(); if ($("teatro").classList.contains("piatto")) unisci(); }
+function unisci() { const c = $("insieme"), q = c.getContext("2d"); c.width = tele[0].width; c.height = tele[0].height; for (const t of tele.slice(0,3)) q.drawImage(t,0,0); $("teatro").classList.add("piatto"); }
+let posa = 0; const apri = () => { $("teatro").classList.remove("chiuso"); clearTimeout(posa); posa = setTimeout(unisci, 1300); };
+const mondo = c => c.setTransform(dpr*k,0,0,dpr*k,dpr*(ox-(c === g ? gx : 0)),dpr*oy), schermo = c => c.setTransform(dpr,0,0,dpr,0,0);
+// ---------- la città di carta ----------
+const caso = seme => () => (seme = (seme*16807)%2147483647)/2147483647;
+const BLU = ['#33478a','#2c3f7d','#25366f','#1f2e61','#192653','#141f46'];
+function casa(c, r, x, y, w, h, col) {
+  c.save(); c.shadowColor = '#050a1e99'; c.shadowBlur = 11*dpr*k; c.shadowOffsetY = 4*dpr*k; c.fillStyle = col; c.beginPath(); const tipo = r();
+  if (tipo < .16) { c.rect(x,y-34,w,h+34); c.rect(x+w*.3,y-50,w*.4,18); c.rect(x+w/2-1.5,y-86,3,38); } // palazzo alto con antenna
+  else if (tipo < .4) { c.moveTo(x,y+h); c.lineTo(x,y+18); c.lineTo(x-5,y+18); c.lineTo(x+w*(.35+r()*.3),y-8-r()*10); c.lineTo(x+w+5,y+18); c.lineTo(x+w,y+18); c.lineTo(x+w,y+h); }
+  else if (tipo < .56) { c.moveTo(x,y+h); c.lineTo(x,y+22); c.lineTo(x+w,y-4); c.lineTo(x+w,y+h); } // tetto obliquo
+  else { c.rect(x,y+10,w,h-10); if (r() < .4) c.rect(x+w*.62,y-3,12,15); else if (r() < .4) { c.rect(x+w*.2,y-12,22,16); c.moveTo(x+w*.2-3,y-12); c.lineTo(x+w*.2+11,y-22); c.lineTo(x+w*.2+25,y-12); c.rect(x+w*.2+2,y+2,3,10); c.rect(x+w*.2+17,y+2,3,10); } } // comignolo o serbatoio
+  c.fill(); c.restore();
+  // finestre ritagliate: si vede il foglio dietro
+  const colonne = Math.max(1, Math.floor(w/30)), passo = w/colonne; for (let i=0;i<colonne;i++) for (let j=0;j<Math.floor((h-46)/38);j++) { if (r() < .3) continue; const fx = x+passo*(i+.5)-6, fy = y+36+j*38; c.fillStyle = r() < .2 ? '#5a71b8' : '#0f1838'; c.beginPath(); if (r() < .5) c.rect(fx,fy,12,17); else { c.moveTo(fx,fy+17); c.lineTo(fx,fy+6); c.arc(fx+6,fy+6,6,Math.PI,0); c.lineTo(fx+12,fy+17); } c.fill(); }
+}
+let livello = 0, modo = 'inizio';
+function dipingi() {
+  const r = caso(971+livello*577), s = -ox/k-60, d = (W-ox)/k+60; schermo(gc); const f = gc.createLinearGradient(0,0,0,H); f.addColorStop(0,'#0d1533'); f.addColorStop(1,'#26376f'); gc.fillStyle = f; gc.fillRect(0,0,W,H); for (let i=0;i<110;i++) { gc.globalAlpha = .25+r()*.6; gc.fillStyle = CARTA; gc.beginPath(); gc.arc(r()*W, r()*H*.62, .6+r()*1.1, 0, T); gc.fill(); } gc.globalAlpha = 1;
+  mondo(gc); const lx = modo === 'fine' ? 470 : livello%2 ? 480 : 120; if (modo !== 'inizio') { gc.save(); gc.shadowColor = '#dfe6ff66'; gc.shadowBlur = 40*dpr*k; gc.fillStyle = '#cfd8f0'; gc.beginPath(); gc.arc(lx,modo === 'fine' ? 150 : 215,34,0,T); gc.fill(); gc.restore(); }
+  for (const [c,righe] of [[gl,[0,1,2]],[gv,[3,4,5]]]) { schermo(c); c.clearRect(0,0,W,H); mondo(c); for (const n of righe) { if (modo === 'fine' && n < 4) continue; const y = 268+n*118; let x = s-r()*50; while (x < d) { const w = 58+r()*62, su = r()*46, centro = 1-Math.min(1,Math.abs(x+w/2-300)/900); casa(c,r,x,y-su-centro*26,w,LH-y+su+centro*26+360,BLU[n]); x += w-3; } } }
+  if (modo === 'fine') { gv.fillStyle = '#101a3e'; gv.save(); gv.shadowColor = '#050a1e'; gv.shadowBlur = 14*dpr*k; gv.beginPath(); gv.moveTo(190,LH+360); gv.lineTo(190,664); gv.lineTo(176,664); gv.lineTo(300,628); gv.lineTo(424,664); gv.lineTo(410,664); gv.lineTo(410,LH+360); gv.fill(); gv.restore(); }
+}
+// ---------- suono ----------
+let audio = null, acceso = true; const SCALA = [293.66,349.23,440,523.25,587.33,698.46,880];
+function nota(f, vol=.16, dur=1.5) { if (!acceso) return; try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); const t = audio.currentTime; for (const [m,v] of [[1,vol],[2.01,vol*.3],[3,vol*.12]]) { const o = audio.createOscillator(), q = audio.createGain(); o.frequency.value = f*m; o.type = 'sine'; q.gain.setValueAtTime(0,t); q.gain.linearRampToValueAtTime(v,t+.008); q.gain.exponentialRampToValueAtTime(.0001,t+dur/m); o.connect(q).connect(audio.destination); o.start(t); o.stop(t+dur); } } catch {} }
+$('suono').onclick = () => { acceso = !acceso; $('suono').setAttribute('aria-pressed', acceso); if (acceso) nota(440); };
+// ---------- il filo ----------
+let tempo = 0, punti = [], ancora = 0, luci = [], meta = [0,0], giu = null, stato = 'fermo', unito = 0, tagli = 0, resti = [], scintille = [], tracce = [], scossa = 0; const tasti = {};
+const punta = () => punti[punti.length-1], dist = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+let attesa = 0; const dici = (t, poi) => { clearTimeout(attesa); $('riga').textContent = t; if (poi) attesa = setTimeout(() => { $('riga').textContent = poi; }, 3600); };
+function prepara(n) { livello = n; const s = STORIE[n]; punti = [[...s.a]]; ancora = 0; luci = s.luci.map(p => ({p, accesa:0})); meta = [...s.a]; resti = []; scintille = []; unito = 0; giu = null; $('titolo').textContent = s.nome; dici(s.guida); misura(); }
+// il segmento a-b tocca il rettangolo centrato in c?
+function tocca(a, b, c, w, h) { let t0 = 0, t1 = 1; for (const i of [0,1]) { const m = i ? h : w, d = b[i]-a[i], q = a[i]-c[i]; if (Math.abs(d) < 1e-6) { if (Math.abs(q) > m) return false; } else { let u = (-m-q)/d, v = (m-q)/d; if (u > v) [u,v] = [v,u]; t0 = Math.max(t0,u); t1 = Math.min(t1,v); if (t0 > t1) return false; } } return true; }
+function taglia(o, dove) { tagli++; scossa = 1; const persi = punti.slice(ancora); for (let i=0;i<persi.length-1;i+=2) resti.push({a:[...persi[i]], b:[...persi[Math.min(i+2,persi.length-1)]], vy:-20-Math.random()*50, vx:(Math.random()-.5)*50, r:(Math.random()-.5)*3, vita:1.5}); punti.length = ancora+1; meta = [...punta()]; giu = null; dici(o.male, STORIE[livello].guida); nota(185,.13,.5); setTimeout(() => nota(174.6,.1,.7),90); try { navigator.vibrate?.(60); } catch {} }
+function scoppia(p, n) { for (let i=0;i<n;i++) { const a = Math.random()*T, v = 30+Math.random()*110; scintille.push({p:[...p], v:[Math.cos(a)*v, Math.sin(a)*v-30], vita:1}); } }
+function avanza(dt) {
+  tempo += dt; scossa = Math.max(0, scossa-dt*3); for (const l of luci) if (l.accesa) l.accesa = Math.min(1, l.accesa+dt*2.2);
+  for (const r of resti) { r.vy += 240*dt; for (const p of [r.a,r.b]) { p[0] += r.vx*dt; p[1] += r.vy*dt; } r.b[0] += r.r; r.vita -= dt; } resti = resti.filter(r => r.vita > 0); for (const s of scintille) { s.v[1] += 90*dt; s.p[0] += s.v[0]*dt; s.p[1] += s.v[1]*dt; s.vita -= dt*1.1; } scintille = scintille.filter(s => s.vita > 0);
+  if (stato === 'unito') { unito += dt; return; } if (stato !== 'gioca') return; const s = STORIE[livello];
+  const vx = (tasti.ArrowRight?1:0)-(tasti.ArrowLeft?1:0), vy = (tasti.ArrowDown?1:0)-(tasti.ArrowUp?1:0); if (vx || vy) { const p = punta(); meta = [p[0]+vx*40, p[1]+vy*40]; }
+  // la punta segue il dito, ma con calma: il filo non si può strattonare
+  const p = punta(), q = dist(p, meta); if (q > 90) meta = [p[0]+(meta[0]-p[0])*90/q, p[1]+(meta[1]-p[1])*90/q]; meta[0] = Math.max(14,Math.min(LW-14,meta[0])); meta[1] = Math.max(150,Math.min(LH-24,meta[1]));
+  if (q > 1.2) { const v = Math.min(q, 370*dt), n = [p[0]+(meta[0]-p[0])/q*v, p[1]+(meta[1]-p[1])/q*v]; punti.push(n); const z = punti.length; if (z-2 > ancora && dist(punti[z-3],n) < 8) punti.splice(z-2,1); }
+  for (const o of s.ostacoli) { const c = o.p(tempo); for (let i=ancora;i<punti.length-1;i++) if (tocca(punti[i],punti[i+1],c,o.w,o.h)) return taglia(o,c); if (punti.length-1 > ancora && tocca(punta(),punta(),c,o.w,o.h)) return taglia(o,c); }
+  const t = punta(); for (const l of luci) if (!l.accesa && dist(t,l.p) < 32) { l.accesa = .01; punti.push([...l.p]); ancora = punti.length-1; meta = [meta[0]+l.p[0]-t[0], meta[1]+l.p[1]-t[1]]; scoppia(l.p,14); const n = luci.filter(x => x.accesa).length; nota(SCALA[n+livello]); if (n === luci.length) dici('La finestra si è aperta. Vai.'); break; }
+  if (dist(t,s.b) < 44) { if (luci.every(l => l.accesa)) vinci(); else if (tempo-(vinci.detto||-9) > 4) { vinci.detto = tempo; dici('Non ancora: accendi prima tutte le lanterne.', s.guida); } }
+}
+function vinci() { const s = STORIE[livello]; punti.push([...s.b]); ancora = punti.length-1; stato = 'unito'; giu = null; unito = 0; tracce[livello] = {punti:punti.map(p => [...p]), a:s.a, b:s.b, luci:s.luci, tagli}; dici(s.bene); scoppia(s.b,34); [0,2,4,6].forEach((n,i) => setTimeout(() => nota(SCALA[n],.13,2.2), i*150)); setTimeout(() => volta(() => livello < STORIE.length-1 ? (prepara(livello+1), stato = 'gioca') : finale()), 4200); }
+// la città si ripiega e se ne apre un'altra
+function volta(cosa) { clearTimeout(posa); $('teatro').classList.remove('piatto'); void $('vicino').offsetWidth; $('teatro').classList.add('chiuso'); stato = 'volta'; setTimeout(() => { cosa(); requestAnimationFrame(() => requestAnimationFrame(apri)); }, calmo ? 320 : 860); }
+// ---------- la costellazione: il vostro percorso, avvolto in un nodo ----------
+let stelle = [], linea = [];
+function costella() {
+  stelle = []; linea = []; const base = u => { const a = u*T+Math.PI/2, q = 1+.35*Math.sin(a)**2; return [300+215*Math.cos(a)/q, 350+300*Math.sin(a)*Math.cos(a)/q]; };
+  tracce.forEach((tr,i) => { const d = dist(tr.a,tr.b), ux = (tr.b[0]-tr.a[0])/d, uy = (tr.b[1]-tr.a[1])/d; let lungo = 0; const tot = tr.punti.reduce((s,p,j) => j ? s+dist(p,tr.punti[j-1]) : 0, 0); const su = (q,l) => { const u = (i+l/tot)/tracce.length, c = base(u), e = base(u+.004), n = Math.hypot(e[0]-c[0],e[1]-c[1]) || 1, dev = ((q[0]-tr.a[0])*-uy+(q[1]-tr.a[1])*ux)*.17*Math.sin(Math.PI*l/tot); return [c[0]-(e[1]-c[1])/n*dev, c[1]+(e[0]-c[0])/n*dev]; };
+    let ultimo = -99; tr.punti.forEach((q,j) => { if (j) lungo += dist(q,tr.punti[j-1]); const luce = tr.luci.some(l => dist(l,q) < 1), capo = j === 0 || j === tr.punti.length-1; if (luce || capo || lungo-ultimo > 70) { const z = su(q,lungo); linea.push(z); if (luce || capo) stelle.push({p:z, r:capo ? 5.5 : 4}); ultimo = lungo; } }); });
+}
+function finale() { modo = 'fine'; stato = 'fine'; costella(); misura(); $('testi').hidden = true; $('fine').hidden = false; tempo = 0; $('manda').textContent = 'Manda la costellazione'; $('finale').textContent = tagli === 0 ? 'Il vostro filo non si è mai spezzato. Per ora.' : tagli === 1 ? 'Il vostro filo si è spezzato una volta. Ed è ancora qui.' : `Il vostro filo si è spezzato ${tagli} volte. Ed è ancora qui.`; [0,1,2,4,6].forEach((n,i) => setTimeout(() => nota(SCALA[n],.12,3), 900+i*420)); }
+// ---------- disegno ----------
+function traccia(c, p, da, a) { c.beginPath(); c.moveTo(...p[da]); for (let i=da+1;i<a;i++) c.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2); c.lineTo(...p[a]); c.stroke(); }
+function persona(c, x, y, alta, verso, e=1) { c.save(); c.translate(x,y); c.scale(verso*e,e); c.shadowColor = '#050a1ecc'; c.shadowBlur = 7*dpr*k; c.shadowOffsetY = 3*dpr*k; c.fillStyle = CARTA; const h = alta ? 50 : 43; c.beginPath(); c.moveTo(-13,0); c.quadraticCurveTo(-13,-h*.62,-5,-h*.68); c.lineTo(5,-h*.68); c.quadraticCurveTo(12,-h*.6,14,0); c.fill(); c.beginPath(); c.arc(1,-h*.86,8.5,0,T); c.fill(); c.fillStyle = '#9fb0dc'; c.beginPath(); if (alta) c.arc(-.5,-h*.9,9,Math.PI*.85,Math.PI*1.95); else { c.arc(-1,-h*.89,9.4,Math.PI*.6,Math.PI*1.9); c.quadraticCurveTo(-4,-h*.8,-9,-h*.6); } c.fill(); c.restore(); }
+function finestra(c, p, aperta, alta, verso) { c.save(); c.translate(...p); c.shadowColor = '#050a1ecc'; c.shadowBlur = 12*dpr*k; c.fillStyle = '#4a60a8'; c.beginPath(); c.moveTo(-36,40); c.lineTo(-36,-18); c.arc(0,-18,36,Math.PI,0); c.lineTo(36,40); c.fill(); c.shadowBlur = 0; c.fillStyle = aperta > 0 ? '#1a2657' : '#121c42'; c.beginPath(); c.moveTo(-27,34); c.lineTo(-27,-16); c.arc(0,-16,27,Math.PI,0); c.lineTo(27,34); c.fill(); if (aperta > 0) { c.globalAlpha = aperta*.55; const q = c.createRadialGradient(0,0,2,0,0,60); q.addColorStop(0,ROSSO); q.addColorStop(1,'#f2333f00'); c.fillStyle = q; c.fillRect(-60,-60,120,120); c.globalAlpha = 1; } c.restore(); persona(c,p[0],p[1]+34,alta,verso);
+  c.save(); c.translate(...p); c.fillStyle = '#5c73bd'; c.fillRect(-42,33,84,8); const a = 27*(1-aperta*.82); c.fillStyle = '#7186cb'; if (aperta < 1) { c.fillRect(-27,-14,a,47); c.fillRect(27-a,-14,a,47); } else { c.fillRect(-46,-14,17,47); c.fillRect(29,-14,17,47); } c.restore(); }
+function lanterna(c, l, t) { const [x,y] = l.p, o = calmo ? 0 : Math.sin(t*1.4+x)*.06, e = l.accesa; if (e) { const q = c.createRadialGradient(x,y,4,x,y,74); q.addColorStop(0,`rgba(242,51,63,${.55*e})`); q.addColorStop(1,'rgba(242,51,63,0)'); c.fillStyle = q; c.beginPath(); c.arc(x,y,74,0,T); c.fill(); } c.save(); c.translate(x,y-22); c.rotate(o); c.translate(0,22); c.shadowColor = '#050a1ecc'; c.shadowBlur = 8*dpr*k; c.shadowOffsetY = 3*dpr*k; c.fillStyle = e ? ROSSO : '#8fa1d6'; c.beginPath(); c.ellipse(0,0,17,20,0,0,T); c.fill(); c.shadowBlur = 0; c.shadowOffsetY = 0; c.strokeStyle = e ? '#ffb3b0' : '#5f75b8'; c.lineWidth = 1.6; for (const r of [6,13]) { c.beginPath(); c.ellipse(0,0,r,20,0,0,T); c.stroke(); } c.fillStyle = CARTA; c.fillRect(-8,-24,16,5); c.fillRect(-8,19,16,5); c.fillRect(-1,-33,2,9); c.restore(); }
+function ostacolo(c, o, t) { const [x,y] = o.p(t); c.save(); c.translate(x,y); c.shadowColor = '#050a1ecc'; c.shadowBlur = 10*dpr*k; c.shadowOffsetY = 5*dpr*k; c.fillStyle = CARTA;
+  if (o.tipo === 'gatto') { c.scale(o.dir(t) >= 0 ? 1 : -1, 1); const z = Math.sin(t*7)*4; c.strokeStyle = CARTA; c.lineCap = 'round'; c.lineWidth = 6; c.beginPath(); c.moveTo(-24,-2); c.quadraticCurveTo(-44,-8,-40,-30+z); c.stroke(); c.lineWidth = 6.5; for (const [px,s] of [[-20,1],[-13,-1],[14,1],[20,-1]]) { c.beginPath(); c.moveTo(px,4); c.lineTo(px+z*s,21); c.stroke(); } c.beginPath(); c.ellipse(0,-1,27,12,0,0,T); c.fill(); c.beginPath(); c.arc(28,-12,11.5,0,T); c.moveTo(18,-17); c.lineTo(20,-31); c.lineTo(28,-22); c.lineTo(35,-31); c.lineTo(38,-16); c.fill(); c.shadowBlur = 0; c.fillStyle = '#141f46'; c.beginPath(); c.arc(31,-13,1.8,0,T); c.arc(37,-13,1.6,0,T); c.fill(); }
+  else if (o.tipo === 'tram') { c.beginPath(); c.roundRect(-78,-27,156,48,10); c.fill(); c.shadowBlur = 0; c.shadowOffsetY = 0; c.strokeStyle = CARTA; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-14,-27); c.lineTo(0,-42); c.lineTo(14,-27); c.stroke(); c.fillStyle = '#25366f'; for (let i=0;i<5;i++) c.fillRect(-68+i*28,-18,22,18); c.fillStyle = '#8fa1d6'; c.fillRect(-78,6,156,5); c.fillStyle = CARTA; for (const w of [-46,46]) { c.beginPath(); c.arc(w,22,8,0,T); c.fill(); } }
+  else if (o.tipo === 'carta') { c.rotate(calmo ? 0 : Math.sin(t*1.7+o.w)*.035); c.beginPath(); c.moveTo(-o.w,-o.h+2); c.lineTo(o.w-3,-o.h); c.lineTo(o.w,o.h-3); c.lineTo(-o.w+30,o.h); c.lineTo(-o.w+16,o.h+11); c.lineTo(-o.w+14,o.h); c.lineTo(-o.w+2,o.h-1); c.fill(); c.shadowBlur = 0; c.shadowOffsetY = 0; c.fillStyle = '#141f46'; c.font = '700 20px Bellota,Georgia,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.testo,0,0,o.w*2-14); }
+  else { const a = .3+.26*Math.sin(t*6); c.rotate(t*.9); for (const s of [1,-1]) { c.save(); c.rotate(a*s); c.beginPath(); c.moveTo(-3,3); c.lineTo(0,-37); c.lineTo(5,2); c.fill(); c.lineWidth = 5; c.strokeStyle = CARTA; c.beginPath(); c.ellipse(-5*s,17,7,10,0,0,T); c.stroke(); c.restore(); } }
+  c.restore(); }
+function cielo(c, u) { // u: quanta parte della costellazione è già comparsa
+  const z = Math.max(1, Math.min(linea.length-1, Math.floor(linea.length*u))); c.save(); c.lineCap = c.lineJoin = 'round'; c.shadowColor = ROSSO; c.shadowBlur = 16*dpr*k; c.strokeStyle = ROSSO; c.lineWidth = 2.6; if (linea.length > 2) { if (c === g) bagliore(c,() => traccia(c,linea,0,z),14); traccia(c,linea,0,z); } c.shadowColor = '#fff'; c.shadowBlur = 14*dpr*k; c.fillStyle = '#fff'; stelle.forEach((s,i) => { if (i/stelle.length > u) return; const r = s.r*(calmo ? 1 : 1+.2*Math.sin(tempo*2+i*1.7)); c.beginPath(); for (let j=0;j<8;j++) { const a = j*Math.PI/4, q = j%2 ? r*.55 : r*2; c.lineTo(s.p[0]+Math.cos(a)*q, s.p[1]+Math.sin(a)*q); } c.fill(); }); c.restore(); }
+function coppia(c) { persona(c,284,637,true,1,1.25); persona(c,317,639,false,-1,1.25); c.strokeStyle = ROSSO; c.lineWidth = 2.4; c.beginPath(); c.moveTo(293,616); c.quadraticCurveTo(300,630,308,617); c.stroke(); }
+function disegna() {
+  schermo(g); g.clearRect(0,0,W,H); mondo(g); if (scossa && !calmo) g.translate(Math.sin(tempo*70)*scossa*4,0); g.lineCap = g.lineJoin = 'round';
+  if (modo === 'fine') { cielo(g, Math.min(1, tempo/4.5)); coppia(g); return; }
+  if (modo === 'inizio') { const a = [96,868], b = [504,560], m = calmo ? 0 : Math.sin(tempo*.9)*14; finestra(g,a,1,true,1); finestra(g,b,1,false,-1); g.save(); g.strokeStyle = ROSSO; g.lineWidth = 3.4; g.shadowColor = ROSSO; g.shadowBlur = 14*dpr*k; g.beginPath(); g.moveTo(...a); g.bezierCurveTo(250,960+m,330,700-m,b[0],b[1]); bagliore(g,() => g.stroke(),14); g.stroke(); g.restore(); return; }
+  const s = STORIE[livello], tutte = luci.every(l => l.accesa); finestra(g,s.a,1,livello%2 === 0,s.a[0] < 300 ? 1 : -1); s.apre = Math.max(0, Math.min(1, (s.apre||0)+(tutte ? .03 : -1))); finestra(g,s.b,s.apre,livello%2 === 1,s.b[0] < 300 ? 1 : -1); for (const l of luci) lanterna(g,l,tempo);
+  g.save(); g.strokeStyle = ROSSO; if (ancora > 0) { g.lineWidth = stato === 'unito' ? 4+Math.sin(tempo*6)*.8 : 3.6; g.shadowColor = ROSSO; g.shadowBlur = (stato === 'unito' ? 26 : 13)*dpr*k; bagliore(g,() => traccia(g,punti,0,ancora),stato === 'unito' ? 22 : 13); traccia(g,punti,0,ancora); } g.shadowBlur = 0; if (punti.length-1 > ancora) { g.lineWidth = 3; const o = calmo ? 0 : 1.6, vivi = punti.slice(ancora).map((p,i,v) => i && i < v.length-1 ? [p[0]+Math.sin(i*.55+tempo*5)*o, p[1]+Math.cos(i*.5+tempo*4)*o] : p); traccia(g,vivi,0,vivi.length-1); }
+  for (const r of resti) { g.globalAlpha = Math.min(1,r.vita); g.lineWidth = 3; g.beginPath(); g.moveTo(...r.a); g.lineTo(...r.b); g.stroke(); } g.globalAlpha = 1; g.restore();
+  for (const o of s.ostacoli) ostacolo(g,o,tempo);
+  if (stato === 'gioca') { const p = punta(), q = 11+(calmo ? 0 : Math.sin(tempo*4)*2.5); g.strokeStyle = CARTA; g.lineWidth = 2.4; g.beginPath(); g.arc(p[0],p[1],q+(giu ? 0 : 5),0,T); g.stroke(); g.fillStyle = ROSSO; g.beginPath(); g.arc(p[0],p[1],6.5,0,T); g.fill(); }
+  g.fillStyle = '#ff8d90'; for (const z of scintille) { g.globalAlpha = Math.max(0,z.vita); g.fillRect(z.p[0]-2.5,z.p[1]-2.5,5,5); } g.globalAlpha = 1;
+}
+// ---------- comandi ----------
+$('teatro').onpointerdown = e => { if (stato !== 'gioca') return; giu = {id:e.pointerId, x:e.clientX, y:e.clientY}; meta = [...punta()]; try { $('teatro').setPointerCapture(e.pointerId); } catch {} };
+$('teatro').onpointermove = e => { if (!giu || e.pointerId !== giu.id) return; meta[0] += (e.clientX-giu.x)/k; meta[1] += (e.clientY-giu.y)/k; giu.x = e.clientX; giu.y = e.clientY; };
+$('teatro').onpointerup = $('teatro').onpointercancel = () => { giu = null; };
+addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) { tasti[e.key] = true; e.preventDefault(); } }); addEventListener('keyup', e => { if (tasti[e.key]) { delete tasti[e.key]; if (stato === 'gioca') meta = [...punta()]; } });
+const parti = () => { nota(SCALA[0]); $('inizio').hidden = $('fine').hidden = true; tagli = 0; tracce = []; volta(() => { modo = 'gioco'; $('testi').hidden = false; prepara(0); stato = 'gioca'; }); };
+$('comincia').onclick = $('ancora').onclick = parti;
+function immagine() { const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = 1080; c.height = 1920; const f = q.createLinearGradient(0,0,0,1920); f.addColorStop(0,'#0d1533'); f.addColorStop(1,'#2a3c78'); q.fillStyle = f; q.fillRect(0,0,1080,1920); const r = caso(77); for (let i=0;i<170;i++) { q.globalAlpha = .2+r()*.6; q.fillStyle = CARTA; q.beginPath(); q.arc(r()*1080,r()*1500,1+r()*2,0,T); q.fill(); } q.globalAlpha = 1; const v = [dpr,k]; dpr = 1; k = 1.8; q.setTransform(1.8,0,0,1.8,0,120); cielo(q,1); q.save(); q.shadowColor = '#050a1e'; q.shadowBlur = 24; q.fillStyle = '#101a3e'; q.beginPath(); q.moveTo(120,1100); q.lineTo(120,684); q.lineTo(300,628); q.lineTo(480,684); q.lineTo(480,1100); q.fill(); q.restore(); coppia(q); [dpr,k] = v; q.setTransform(1,0,0,1,0,0); q.fillStyle = CARTA; q.textAlign = 'center'; q.font = '700 58px Bellota,Georgia,serif'; const t = $('finale').textContent.match(/^(.*?)([.] )(.*)$/); q.fillText(t ? t[1]+'.' : $('finale').textContent,540,1500,980); if (t) q.fillText(t[3],540,1572,980); q.font = '400 36px Bellota,Georgia,serif'; q.fillText('A un filo da te',540,1668); return c; }
+$('manda').onclick = () => immagine().toBlob(async b => { const f = new File([b],'a-un-filo-da-te.png',{type:'image/png'}); if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f]}); return; } catch (e) { if (e.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),4000); $('manda').textContent = 'Salvata: ora puoi mandarla'; });
+addEventListener('resize', misura); misura(); document.fonts.load('700 20px Bellota').catch(() => {}); setTimeout(apri, 120);
+let prima = performance.now(); const ciclo = ora => { const dt = Math.min(.05, Math.max(0,(ora-prima)/1000)); prima = ora; if (!document.hidden) { avanza(dt); disegna(); } requestAnimationFrame(ciclo); }; requestAnimationFrame(ciclo);
+/*PROVA*/
+})();
+</script>
+</body>
+</html>

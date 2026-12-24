@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sto Arrivando · Eau de ritardo</title>
+<meta name="description" content="Il profumo per chi è ancora sotto la doccia. Spruzza, e la serata va avanti senza di te.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sto Arrivando, eau de ritardo">
+<meta property="og:description" content="Il profumo per chi è ancora sotto la doccia. Spruzza, e la serata va avanti senza di te.">
+<meta property="og:image" content="https://lindabs.github.io/lbs/sto-arrivando/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fa9c9">
+<link rel="stylesheet" href="lib/caratteri.css">
+<style>
+@property --r{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{--notte:#13222e;--latte:#f1f4f2;--succo:#e3d93c;--titoli:"Bodoni Moda",Didot,Georgia,serif;--testo:Jost,"Century Gothic","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#8fa9c9;color:var(--notte);font:19px/1.45 var(--testo);transition:color .3s}
+body.buio{color:var(--latte)}
+h1,h2{font-family:var(--titoli);font-style:italic;font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#scena{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:none;cursor:pointer}
+.quadro{position:fixed;inset:0 0 74px;z-index:2;pointer-events:none}
+.quadro button,.quadro a{pointer-events:auto}
+
+#q0 h1 span{position:absolute;font-size:14vw;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+#q0 .sto{left:5vw;top:7vh}
+#q0 .tardi{right:4vw;bottom:2vh;animation:tardi 5.4s both}
+@keyframes tardi{0%,20%{transform:translateX(60vw)}36%,52%{transform:translateX(38vw)}62%,76%{transform:translateX(17vw)}100%{transform:none}}
+#q0 p{position:absolute;left:5.6vw;bottom:5vh;width:19ch;font-size:22px;line-height:1.3}
+
+#q1 h2{position:absolute;top:26px;left:0;right:0;text-align:center;font-size:clamp(30px,3.7vw,54px);line-height:1.05;padding:0 20px}
+.cartellino{position:absolute;transform:translate(-50%,0);width:270px;min-height:48px;padding:4px 8px;border:0;background:none;text-align:center;line-height:1.25}
+.cartellino b{display:block;font:italic 400 30px/1.1 var(--titoli)}
+.cartellino span{display:block;font-size:17px}
+
+#q2 .colonna{position:absolute;left:8vw;top:0;bottom:0;width:min(470px,42vw);display:flex;flex-direction:column;justify-content:center;gap:18px}
+#q2 h2{font-size:clamp(34px,4vw,58px);line-height:1.05}
+#chat{display:flex;flex-direction:column;gap:9px;justify-content:flex-end;height:310px;overflow:hidden}
+.m{max-width:84%;padding:9px 16px 10px;border-radius:20px;align-self:flex-start;background:#f1f4f2;color:var(--notte);animation:sale .4s both}
+.m small{display:block;font-size:14px;opacity:.75}
+.m.io{align-self:flex-end;background:var(--succo);animation:nuvola 1s both}
+.vero{align-self:flex-end;font-size:16px;text-align:right;max-width:90%;margin-top:-3px;animation:sale .5s .7s both}
+@keyframes sale{from{opacity:0;transform:translateY(14px)}}
+@keyframes nuvola{from{opacity:0;filter:blur(18px);transform:translateX(60px) scale(1.15)}}
+.comandi{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tondo{width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;font-size:24px;line-height:1}
+#quanto{min-width:104px;text-align:center}
+#quanto b{font:italic 400 32px/1 var(--titoli)}
+.pieno{min-height:48px;padding:8px 22px;border-radius:999px;border:0;background:var(--succo);color:var(--notte);font-weight:600}
+.pieno:hover{background:#f2ea68}
+.vuoto{min-height:48px;padding:8px 18px;border-radius:999px;border:1.5px solid currentColor;background:none;font-weight:500}
+.tondo:hover,.vuoto:hover{background:#ffffff26}
+
+#q3{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 22px 8px}
+#q3 h2{font-size:clamp(34px,5vw,74px);line-height:1.05}
+#q3 p{margin:12px 0 0;font-size:16px;max-width:62ch}
+
+nav{position:fixed;z-index:4;left:0;right:0;bottom:0;height:74px;display:flex;justify-content:center;align-items:center;gap:clamp(2px,2vw,26px);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;min-width:70px;min-height:48px;padding:6px 10px;font-size:18px;font-variant-numeric:tabular-nums;border-bottom:2px solid transparent;opacity:.8}
+nav button:hover{opacity:1}
+nav [aria-current=step]{opacity:1;font-weight:600;border-color:currentColor}
+#velo{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,30%),#eef2f2 0,#eef2f2 calc(var(--r) - 70%),transparent var(--r))}
+#senza3d{position:fixed;z-index:5;left:16px;top:16px;background:var(--notte);color:var(--latte);padding:10px 14px;font-size:15px}
+@media(max-aspect-ratio:9/10){
+  #q0 h1 span{font-size:25vw}#q0 .sto{left:18px;top:2vh}#q0 .tardi{right:14px;bottom:86px;font-size:22.6vw}
+  #q0 p{left:22px;right:22px;bottom:16px;width:auto;font-size:18px}
+  #q1 h2{top:16px;font-size:8.4vw}
+  .cartellino{width:44vw}.cartellino b{font-size:22px}.cartellino span{font-size:15.5px}
+  #q2 .colonna{left:18px;right:18px;width:auto;justify-content:flex-end;gap:10px}
+  #q2 h2{display:none}#chat{height:min(38svh,320px)}.comandi{justify-content:center;gap:8px}#quanto{min-width:96px}
+  .m{font-size:17px;padding:7px 14px 8px}
+  #q3 h2{font-size:10vw}#q3 p{font-size:15px}
+}
+@media(max-height:560px){#chat{height:150px}#q2 h2{display:none}}
+@media(prefers-reduced-motion:reduce){#q0 .tardi,.m,.m.io,.vero{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="scena" aria-hidden="true"></canvas>
+<main>
+  <section class="quadro" id="q0"><h1><span class="sto">Sto </span><span class="tardi">arrivando</span></h1><p>Eau de ritardo. Tocca la boccetta e la serata va avanti senza di te.</p></section>
+  <section class="quadro" id="q1" hidden><h2>Quattro note, nessuna puntuale</h2></section>
+  <section class="quadro" id="q2" hidden><div class="colonna"><h2>Ti stanno aspettando</h2><div id="chat" role="log"></div><div class="comandi"><button class="tondo" id="meno" aria-label="Cinque minuti in meno">−</button><span id="quanto" role="status"><b>35</b> minuti</span><button class="tondo" id="piu" aria-label="Cinque minuti in più">+</button><button class="pieno" id="spruzza">Spruzza una scusa</button><button class="vuoto" id="copia" hidden>Copiala</button></div></div></section>
+  <section class="quadro" id="q3" hidden><h2>Arrivi quando arrivi. Ma che profumo.</h2><p>Sto Arrivando è un marchio inventato, un progetto dimostrativo di <a href="https://lindabs.github.io/lbs/">LBS</a>. Non è in vendita: doveva uscire a marzo, ma è in ritardo.</p></section>
+</main>
+<nav aria-label="La serata"></nav>
+<div id="velo" aria-hidden="true"></div>
+<p id="senza3d" hidden>Questo dispositivo non riesce a mostrare la boccetta in 3D.</p>
+
+<script src="lib/three.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+// ---------- testi ----------
+const NOTE = [
+  ['Traffico', 'nota di testa', 'Si sente anche quando le strade sono vuote.'],
+  ['«Cinque minuti»', 'nota di cuore', 'Dura in media tre quarti d\'ora.'],
+  ['Divano', 'nota di fondo', 'È da lì che stai scrivendo.'],
+  ['Doccia', 'nota segreta', 'Non hai ancora aperto l\'acqua.']
+];
+// [fino a quanti minuti, risposta degli amici, [scusa, verità]...]
+const SCUSE = [
+  [10, ['Giulia','Allora aspettiamo a ordinare.'], ['Sto parcheggiando!', 'la macchina è ancora sotto casa. Tu sei ancora in casa.'], ['Due minuti e scendo.', 'devi ancora trovare le scarpe.'], ['Sono dietro l\'angolo!', 'l\'angolo tra il bagno e la cucina.']],
+  [25, ['Marco','Certo. Ordiniamo.'], ['C\'è un traffico assurdo.', 'tra il letto e l\'armadio.'], ['Li ho presi tutti rossi, i semafori.', 'non hai ancora messo in moto.'], ['Iniziate a ordinare, arrivo!', 'hai quattro maglie sul letto e nessuna addosso.']],
+  [45, ['Giulia','È già arrivato il primo.'], ['Il navigatore mi ha fatto fare un giro assurdo.', 'il navigatore non è mai stato acceso.'], ['Non trovavo le chiavi!', 'le avevi in mano.'], ['Stavo uscendo e mi hanno chiamato.', 'stavi guardando video di cani.']],
+  [70, ['Marco','Il tuo piatto l\'ho mangiato io.'], ['Ma non era alle nove?', 'era alle otto. Lo sapevi.'], ['Mi si era scaricato il telefono, leggo solo ora.', 'batteria all\'87%.'], ['Tenetemi il posto, poi vi racconto.', 'hai mezz\'ora per inventare cosa.']],
+  [90, ['Giulia','Noi siamo già a casa.'], ['Vi raggiungo direttamente al dolce!', 'è la parte migliore, in effetti.'], ['Ma alla fine siete andati?', 'sì. Ci sono anche le foto.'], ['Facciamo domani, che stiamo più tranquilli?', 'hai già messo il pigiama.']]
+];
+// la serata: ora, minuti sul quadrante, cielo (alto, basso), livello del profumo, posa della boccetta [x,y,scala,inclinazione,giro] su schermo largo e stretto
+const SERATA = [
+  {ora:'20:00', min:0, cielo:['#86a3c6','#f6bd93'], liv:.55, buio:false, largo:[-.35,-.35,1.38,-.16,-.5], stretto:[.1,.12,.9,-.14,-.42]},
+  {ora:'20:20', min:20, cielo:['#b9d0cf','#b9d0cf'], liv:.28, buio:false, largo:[0,-.38,.95,.3,0], stretto:[0,-.1,.5,.26,0]},
+  {ora:'20:35', min:35, cielo:['#2a3866','#a97a9c'], liv:-.1, buio:true, largo:[2.35,-.45,1.42,.08,-.28], stretto:[.5,1.35,.68,.06,-.25]},
+  {ora:'21:30', min:90, cielo:['#060a1a','#27325c'], liv:-.86, buio:true, largo:[0,.62,.98,0,-.22], stretto:[0,.72,.86,0,-.2]}
+];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, piccolo = () => innerWidth/innerHeight < .9;
+let n = 0, occupato = false, minuti = 35, grezzi = 35, scelta = -1, scusa = '', quando = 0; const giri = {};
+let alCambio = () => {}, getta = () => {}, ugelloPx = () => [innerWidth/2, innerHeight*.3];
+
+document.querySelector('nav').innerHTML = SERATA.map((s,i) => `<button data-i="${i}">${s.ora}</button>`).join('');
+$('q1').insertAdjacentHTML('beforeend', NOTE.map(([t,c],i) => `<button class="cartellino" data-i="${i}" aria-expanded="false"><b>${t}</b><span>${c}</span></button>`).join(''));
+const cartellini = [...document.querySelectorAll('.cartellino')];
+const scegli = i => { scelta = scelta === i ? -1 : i; cartellini.forEach((c,k) => { c.setAttribute('aria-expanded', k === scelta); c.lastChild.textContent = NOTE[k][k === scelta ? 2 : 1]; }); };
+cartellini.forEach((c,i) => c.onclick = () => scegli(i));
+
+const bolla = (cls, chi, testo) => { const d = document.createElement('div'); d.className = cls; if (chi) { const s = document.createElement('small'); s.textContent = chi; d.append(s); } d.append(testo); $('chat').append(d); while ($('chat').children.length > 7) $('chat').firstChild.remove(); };
+const metti = m => { grezzi = Math.max(5, Math.min(90, m)); minuti = Math.round(grezzi/5)*5; $('quanto').firstChild.textContent = minuti; };
+$('meno').onclick = () => metti(minuti-5); $('piu').onclick = () => metti(minuti+5);
+$('spruzza').onclick = () => {
+  const k = SCUSE.findIndex(s => minuti <= s[0]), [,risposta,...lista] = SCUSE[k]; giri[k] = giri[k] === undefined ? Math.floor(Math.random()*lista.length) : (giri[k]+1)%lista.length;
+  const [s,v] = lista[giri[k]]; scusa = s; bolla('m io', '', s); bolla('vero', '', 'La verità: '+v); getta(.5); $('copia').hidden = false; $('copia').textContent = 'Copiala';
+  clearTimeout(quando); quando = setTimeout(() => bolla('m', ...risposta), 1700);
+};
+$('copia').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(scusa); } catch { const a = document.createElement('textarea'); a.value = scusa; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); } $('copia').textContent = ok ? 'Copiata. Ora esci.' : 'Non riesco a copiarla'; };
+
+// ---------- la serata va avanti ----------
+function mostra(k) {
+  n = k; SERATA.forEach((_,i) => { $('q'+i).hidden = i !== k; }); document.body.classList.toggle('buio', SERATA[k].buio);
+  document.querySelectorAll('nav button').forEach((b,i) => i === k ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'));
+  if (k === 2 && !$('chat').children.length) { bolla('m','Giulia','Siamo tutti qui!'); bolla('m','Marco','Tu dove sei?'); }
+  if (scelta >= 0) scegli(scelta); alCambio(k);
+}
+// se il browser sospende l'animazione, la scena cambia lo stesso
+const anima = (el, passi, ms, curva) => Promise.race([el.animate(passi, {duration:ms, easing:curva, fill:'forwards'}).finished, new Promise(r => setTimeout(r, ms+150))]);
+async function vai(k) {
+  if (occupato || k === n || k < 0 || k >= SERATA.length) return; occupato = true; getta(.7);
+  const v = $('velo'), [x,y] = ugelloPx(); v.style.setProperty('--x', x+'px'); v.style.setProperty('--y', y+'px');
+  // lo spruzzo riempie lo schermo; quando la nebbia si dirada è più tardi
+  await anima(v, [{opacity:0,'--r':'0%'},{opacity:.85,'--r':'70%',offset:.4},{opacity:1,'--r':'260%'}], calmo ? 250 : 1150, 'ease-in');
+  mostra(k); await new Promise(r => setTimeout(r, calmo ? 30 : 260));
+  await anima(v, [{opacity:1,filter:'blur(0px)','--r':'260%'},{opacity:0,filter:'blur(30px)','--r':'260%'}], calmo ? 250 : 1300, 'ease-out'); v.getAnimations().forEach(a => a.cancel()); occupato = false;
+}
+const avanti = () => vai((n+1)%SERATA.length);
+document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (b) vai(+b.dataset.i); };
+addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') vai(n+1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') vai(n-1); });
+let rotella = 0; addEventListener('wheel', e => { const ora = Date.now(); if (Math.abs(e.deltaY) < 12 || ora-rotella < 900) return; rotella = ora; vai(n+Math.sign(e.deltaY)); }, {passive:true});
+
+// ---------- scena ----------
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas:$('scena'), antialias:true}); } catch { $('senza3d').hidden = false; $('scena').onclick = avanti; mostra(0); return; }
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
+const scena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 50); camera.position.z = 12;
+const V2 = (x,y) => new THREE.Vector2(x,y), mesh = (g,m) => new THREE.Mesh(g,m), mat = (c,o={}) => new THREE.MeshStandardMaterial({color:c, roughness:.55, ...o});
+// studio: pannelli freddi e bandiere scure, che disegnano i bordi del vetro
+{ const s = new THREE.Scene(); s.background = new THREE.Color(0x9fb0b8);
+  const pan = (x,y,z,w,h,c,i) => { const m = mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i), side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m); };
+  pan(-6,3,5,2.4,9,0xffffff,5); pan(7,2,3,1.2,10,0xe8f4ff,5); pan(0,9,0,8,5,0xffffff,2.6); pan(-9,0,-1,2.5,12,0x0e1a24,1); pan(9,-1,-3,3,12,0x0e1a24,1); pan(0,-8,2,12,6,0x51646f,1); pan(2.4,0,10,1,9,0x0e1a24,1);
+  const p = new THREE.PMREMGenerator(renderer); scena.environment = p.fromScene(s, .015).texture; p.dispose(); }
+const sole = new THREE.DirectionalLight(0xffffff, 1.5); sole.position.set(-4,6,7); scena.add(sole);
+
+// la boccetta: un orologio da taschino di vetro sfaccettato
+const boccetta = new THREE.Group(), interno = new THREE.Group(); boccetta.add(interno); scena.add(boccetta);
+const vetro = new THREE.MeshPhysicalMaterial({color:0xf2fafc, roughness:.02, transmission:1, thickness:.55, ior:1.46, flatShading:true, envMapIntensity:1.1, attenuationColor:new THREE.Color(0xe4eef0), attenuationDistance:5});
+const cassa = mesh(new THREE.LatheGeometry([V2(.001,-.42),V2(1.14,-.42),V2(1.38,-.22),V2(1.38,.22),V2(1.14,.42),V2(.001,.42)], 30), vetro); cassa.rotation.x = Math.PI/2; interno.add(cassa);
+// vetro bombato davanti al quadrante: aggiunge solo i riflessi
+const bombe = []; for (let i=0;i<=16;i++) { const a = i/16*.5; bombe.push(V2(Math.max(.001,Math.sin(.5-a)*1.14/Math.sin(.5)), .43+(Math.cos(.5-a)-Math.cos(.5))*1.14/Math.sin(.5)*.72)); }
+const cristallo = mesh(new THREE.LatheGeometry(bombe,72), new THREE.MeshStandardMaterial({color:0x000000, roughness:.04, envMapIntensity:1.05, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false})); cristallo.rotation.x = Math.PI/2; cristallo.renderOrder = 5; interno.add(cristallo);
+const ghiera = mesh(new THREE.TorusGeometry(1.15,.022,12,120), new THREE.MeshStandardMaterial({color:0xe3eaee, metalness:1, roughness:.16})); ghiera.position.z = .43; interno.add(ghiera);
+const cromo = mat(0xe3eaee,{metalness:1, roughness:.16}), scuro = mat(0x13222e,{roughness:.35, metalness:.3});
+const cil = (r1,r2,h,m,y,n=48) => { const c = mesh(new THREE.CylinderGeometry(r1,r2,h,n), m); c.position.y = y; return c; };
+interno.add(cil(.27,.27,.3,cromo,1.46), cil(.4,.43,.13,cromo,1.42));
+// lo spruzzatore è la corona zigrinata dell'orologio
+const corona = new THREE.Group(); { const f = new THREE.Shape(); for (let i=0;i<=96;i++) { const a = i/96*Math.PI*2, r = .33+(i%4<2?.022:0); i ? f.lineTo(Math.cos(a)*r,Math.sin(a)*r) : f.moveTo(r,0); } const g = mesh(new THREE.ExtrudeGeometry(f,{depth:.36,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:3}), cromo); g.rotation.x = -Math.PI/2; const u = mesh(new THREE.CylinderGeometry(.05,.05,.05,24), scuro); u.rotation.z = Math.PI/2; u.position.set(-.375,.2,0); corona.add(g,u); } corona.position.y = 1.68; interno.add(corona);
+// quadrante stampato sul vetro
+const tela = document.createElement('canvas'); tela.width = tela.height = 1200; const quadro = new THREE.CanvasTexture(tela); quadro.colorSpace = THREE.SRGBColorSpace; quadro.anisotropy = 8;
+function disegna() { const g = tela.getContext('2d'); g.clearRect(0,0,1200,1200); g.save(); g.translate(600,600); g.fillStyle = g.strokeStyle = '#13222e';
+  for (let i=0;i<60;i++) { g.save(); g.rotate(i*Math.PI/30); const o = i%5===0; g.fillRect(o?-4:-1.5,-560,o?8:3,o?50:26); g.restore(); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 400 92px "Bodoni Moda",Georgia,serif'; [['12',0,-448],['3',462,0],['9',-462,0],['6',0,462]].forEach(([t,x,y]) => g.fillText(t,x,y+6));
+  g.font = 'italic 400 132px "Bodoni Moda",Georgia,serif'; g.fillText('Sto arrivando',0,196); g.font = '500 47px Jost,sans-serif'; g.fillText('eau de ritardo',0,292); g.font = '400 34px Jost,sans-serif'; g.fillText('50 ml, forse 55',0,348); g.restore(); quadro.needsUpdate = true; }
+disegna(); Promise.all([document.fonts.load('italic 90px "Bodoni Moda"'), document.fonts.load('500 40px Jost')]).then(disegna).catch(() => {});
+const faccia = mesh(new THREE.PlaneGeometry(2.24,2.24), new THREE.MeshBasicMaterial({map:quadro, transparent:true, depthWrite:false})); faccia.position.z = .432; faccia.renderOrder = 3; interno.add(faccia);
+const lancetta = (l,w,z) => { const g = new THREE.Group(), s = new THREE.Shape(); s.moveTo(-w,-.13); s.lineTo(w,-.13); s.lineTo(w*1.5,l*.62); s.lineTo(0,l); s.lineTo(-w*1.5,l*.62); g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:.018,bevelEnabled:false}), scuro)); g.position.z = z; interno.add(g); return g; };
+const ore = lancetta(.5,.03,.455), min = lancetta(.8,.02,.485); { const p = mesh(new THREE.CylinderGeometry(.06,.06,.08,30), cromo); p.rotation.x = Math.PI/2; p.position.z = .5; interno.add(p); }
+
+// le tre note: semaforo, telefono, divano
+const blocco = (w,h,d,r,m) => { const s = new THREE.Shape(), x = w/2-r, y = h/2-r; s.absarc(x,y,r,0,Math.PI/2); s.absarc(-x,y,r,Math.PI/2,Math.PI); s.absarc(-x,-y,r,Math.PI,Math.PI*1.5); s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2); const b = Math.min(r,d/2)*.45, g = new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:10}); g.translate(0,0,-d/2+b); return mesh(g,m); };
+const semaforo = new THREE.Group(); { semaforo.add(blocco(.44,1.16,.34,.1,mat(0x1c3a34,{roughness:.4}))); [[.36,0xff3a24,1.1],[0,0x5c4614,0],[-.36,0x17452f,0]].forEach(([y,c,e]) => { const l = mesh(new THREE.SphereGeometry(.145,28,20), new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,roughness:.2})); l.scale.z = .5; l.position.set(0,y,.2); const v = mesh(new THREE.CylinderGeometry(.19,.19,.2,28,1,true,Math.PI/2,Math.PI), mat(0x1c3a34,{side:THREE.DoubleSide,roughness:.4})); v.rotation.x = Math.PI/2; v.position.set(0,y,.29); semaforo.add(l,v); }); }
+const telefono = new THREE.Group(); { telefono.add(blocco(.66,1.24,.11,.1,mat(0x16242f,{roughness:.25,metalness:.4}))); const c = document.createElement('canvas'); c.width = 330; c.height = 640; const g = c.getContext('2d'); g.fillStyle = '#eaf1f2'; g.fillRect(0,0,330,640);
+  const bolla = (y,h,col,tc,righe,dx) => { g.fillStyle = col; g.beginPath(); g.roundRect(dx?66:22,y,242,h,26); g.fill(); g.fillStyle = tc; g.font = '500 29px Jost,"Segoe UI",sans-serif'; righe.forEach((r,i) => g.fillText(r,(dx?66:22)+22,y+46+i*40)); }; const dis = () => { bolla(90,72,'#fff','#13222e',['Dove sei?'],0); bolla(186,112,'#d9e24a','#13222e',['Cinque minuti','e sono lì'],1); bolla(322,72,'#fff','#13222e',['Certo.'],0); bolla(418,72,'#fff','#13222e',['Ordiniamo.'],0); }; dis();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const p = mesh(new THREE.PlaneGeometry(.6,1.16), new THREE.MeshBasicMaterial({map:t})); p.position.z = .06; telefono.add(p); document.fonts.load('500 33px Jost').then(() => { g.fillStyle = '#eaf1f2'; g.fillRect(0,0,330,640); dis(); t.needsUpdate = true; }).catch(() => {}); }
+const divano = new THREE.Group(); { const st = mat(0x3f6f8c,{roughness:.95}), st2 = mat(0x4f84a3,{roughness:.95}), metti = (m,x,y,z,rx=0) => { m.position.set(x,y,z); m.rotation.x = rx; divano.add(m); };
+  metti(blocco(1.5,.3,.7,.09,st),0,-.18,0); metti(blocco(1.5,.62,.24,.12,st),0,.16,-.28,-.12); metti(blocco(.24,.5,.76,.11,st),-.76,-.04,.02); metti(blocco(.24,.5,.76,.11,st),.76,-.04,.02); metti(blocco(.62,.18,.56,.08,st2),-.32,.05,.06); metti(blocco(.62,.18,.56,.08,st2),.32,.05,.06); const cus = blocco(.36,.36,.14,.08,mat(0xd9e24a,{roughness:.9})); cus.rotation.z = .3; metti(cus,.42,.3,.0,-.25);
+  for (const x of [-.66,.66]) for (const z of [-.24,.28]) metti(mesh(new THREE.CylinderGeometry(.035,.025,.18,14),mat(0x6b4226)),x,-.42,z); }
+// il profumo cala con le ore: più chiaro in alto, più denso sul fondo
+const R = 1.09, succo = mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({vertexColors:true, roughness:.2, emissive:0x8a7a00, emissiveIntensity:.22, envMapIntensity:.8})); succo.position.z = -.21; interno.add(succo);
+function riempi(liv) { const a0 = Math.asin(liv/R), f = new THREE.Shape(); f.absarc(0,0,R,Math.PI-a0,Math.PI*2+a0,false); f.closePath(); const g = new THREE.ExtrudeGeometry(f,{depth:.42,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:60}), q = g.attributes.position, col = [], alto = new THREE.Color(0xe9dd3a), basso = new THREE.Color(0x94760a), k = new THREE.Color();
+  for (let i=0;i<q.count;i++) { k.copy(basso).lerp(alto, Math.max(0,Math.min(1,(q.getY(i)+R)/1.6))); if (Math.hypot(q.getX(i),q.getY(i))/R > .97) k.multiplyScalar(.82); col.push(k.r,k.g,k.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(col,3)); succo.geometry.dispose(); succo.geometry = g; }
+// cielo: un fondale sfumato, che si vede anche attraverso il vetro
+const cielo = mesh(new THREE.PlaneGeometry(1,1,1,1), new THREE.MeshBasicMaterial({vertexColors:true, depthWrite:false, dithering:true})); cielo.position.z = -8; cielo.renderOrder = -2; cielo.geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Array(12).fill(1),3)); scena.add(cielo);
+const luna = mesh(new THREE.CircleGeometry(1.75,96), new THREE.MeshBasicMaterial({color:0xf3ecd2})); luna.position.z = -2.5; scena.add(luna);
+const stelle = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Array.from({length:130}, () => [Math.random()*17-8.5, Math.random()*9-3, -5]).flat(),3)), new THREE.PointsMaterial({color:0xdfe6ff, size:.035, transparent:true, opacity:.8})); scena.add(stelle);
+// piastrelle del bagno
+const tp = document.createElement('canvas'); tp.width = tp.height = 256; { const g = tp.getContext('2d'); g.fillStyle = '#8fb0b0'; g.fillRect(0,0,256,256); for (const [x,y,c] of [[0,0,'#c6dcda'],[1,0,'#bdd5d3'],[0,1,'#bfd7d5'],[1,1,'#cadfdd']]) { g.fillStyle = c; g.beginPath(); g.roundRect(x*128+3,y*128+3,122,122,7); g.fill(); } }
+const texP = new THREE.CanvasTexture(tp); texP.colorSpace = THREE.SRGBColorSpace; texP.wrapS = texP.wrapT = THREE.RepeatWrapping; texP.repeat.set(12,7); texP.anisotropy = 8;
+const parete = mesh(new THREE.PlaneGeometry(24,14), new THREE.MeshLambertMaterial({map:texP, emissive:0x9dbab8, emissiveIntensity:.42})); parete.position.z = -.62; parete.receiveShadow = true; scena.add(parete);
+sole.castShadow = true; sole.shadow.mapSize.set(1024,1024); Object.assign(sole.shadow.camera,{left:-7,right:7,top:5,bottom:-5,near:1,far:24}); sole.shadow.radius = 5; sole.shadow.bias = -.0006;
+// la paperella
+const papera = new THREE.Group(); { const gi = mat(0xf4c722,{roughness:.3}), palla = (r,sx,sy,sz,x,y,z,m) => { const s = mesh(new THREE.SphereGeometry(r,36,26),m); s.scale.set(sx,sy,sz); s.position.set(x,y,z); papera.add(s); return s; }; palla(.5,1.18,.78,.9,0,-.2,0,gi); palla(.31,1,1,1,-.24,.34,.06,gi); palla(.2,.95,.75,.5,.52,.02,0,gi).rotation.z = .7; palla(.25,1.15,.65,.45,.12,-.14,.38,gi); palla(.13,1.35,.5,1,-.55,.28,.1,mat(0xe8641b,{roughness:.35})); palla(.042,1,1,.6,-.36,.44,.32,scuro); }
+const oggetti = [[semaforo,[-3.25,1.12,1.2,.16],[-1.02,1.62,.72,.12]],[telefono,[3.2,1.1,1.15,-.2],[1.02,1.62,.66,-.14]],[divano,[-3.2,-1.35,1.05,-.1],[-1.0,-1.4,.72,-.08]],[papera,[3.2,-1.35,1.05,.1],[1.0,-1.42,.72,.1]]].map(([m,l,s]) => { scena.add(m); return {m,l,s,k:1,sotto:0}; });
+for (const g of [interno, ...oggetti.map(o => o.m)]) g.traverse(o => { if (o.isMesh && !o.material.transparent) o.castShadow = true; }); const sotto = [.72,.76,.62,.64];
+
+// nebbia e spruzzo
+const soffio = document.createElement('canvas'); soffio.width = soffio.height = 128; { const g = soffio.getContext('2d'), r = g.createRadialGradient(64,64,0,64,64,64); r.addColorStop(0,'rgba(255,255,255,.9)'); r.addColorStop(.4,'rgba(255,255,255,.35)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0,0,128,128); }
+const texS = new THREE.CanvasTexture(soffio), gocce = Array.from({length:90}, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map:texS, transparent:true, depthWrite:false, depthTest:false, opacity:0})); s.renderOrder = 7; s.visible = false; s.userData = {vita:0}; scena.add(s); return s; });
+let getto = 0, prossima = 0, pressione = 0; const ugello = new THREE.Vector3(), pt = new THREE.Vector3();
+getta = t => { getto = t; pressione = 1; };
+const inPx = v => { v.project(camera); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; };
+ugelloPx = () => { boccetta.updateMatrixWorld(); return inPx(corona.localToWorld(pt.set(-.42,.2,0))); };
+
+// ---------- regia ----------
+const T = Math.PI*2; let fermo = 0, trascino = 0, spinta = 0, tempo = 0, angolo = 0, entrata = 1, meta = 0;
+const verso = (a,b,v,dt) => a+(b-a)*(calmo ? 1 : 1-Math.exp(-v*dt));
+// si parte con un vetro semplice; quello che rifrange si accende solo sui dispositivi veloci (qualita 0)
+let qualita = 1, veloce = false;
+const bordo = mesh(new THREE.LatheGeometry([V2(1.14,-.42),V2(1.38,-.22),V2(1.38,.22),V2(1.14,.42)],30), new THREE.MeshStandardMaterial({color:0xc4dbe2, roughness:.06, metalness:.35, flatShading:true, transparent:true, opacity:.5, depthWrite:false, envMapIntensity:1.3})); bordo.rotation.x = Math.PI/2; bordo.renderOrder = 2; bordo.castShadow = true; interno.add(bordo);
+function applica(q) { qualita = q; cassa.visible = q === 0; bordo.visible = q > 0; succo.material.color.set(q ? 0xe0cf98 : 0xffffff); misura(); }
+function misura() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, piccolo() ? 1.6 : 1.8)*[1,1,.8,.62][qualita]); renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); const a = 2*20*Math.tan(Math.PI/12)*1.02; cielo.scale.set(a*w/h, a, 1); }
+addEventListener('resize', misura); applica(1);
+alCambio = k => { const s = SERATA[k], a = cielo.geometry.attributes.color, c = new THREE.Color(); s.cielo.forEach((x,r) => { c.set(x); for (const i of [r*2,r*2+1]) a.setXYZ(i,c.r,c.g,c.b); }); a.needsUpdate = true;
+  if (veloce) { veloce = false; applica(0); } riempi(s.liv); parete.visible = k === 1; luna.visible = stelle.visible = k === 3; oggetti.forEach(o => o.m.visible = k === 1); sole.position.set(...(k === 1 ? [-5,6,9] : [-4,6,7])); sole.castShadow = k === 1; sole.intensity = k === 3 ? .8 : 1.5; trascino = spinta = 0; entrata = 0; };
+{ // tocco sulla boccetta: spruzza. Trascinamento: la gira, o sposta le lancette nella scena della chat
+  let g = null; const c = $('scena'), centro = () => { boccetta.updateMatrixWorld(); return inPx(boccetta.getWorldPosition(new THREE.Vector3())); }, ang = e => { const [x,y] = centro(); return Math.atan2(e.clientY-y, e.clientX-x); };
+  c.onpointerdown = e => { g = {x:e.clientX, y:e.clientY, u:e.clientX, a:ang(e), m:0}; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!g) return; g.m = Math.max(g.m, Math.hypot(e.clientX-g.x, e.clientY-g.y)); if (n === 2) { let d = ang(e)-g.a; d -= Math.round(d/T)*T; g.a = ang(e); metti(grezzi+d/T*60); } else if (n !== 1) { spinta = (e.clientX-g.u)*.009; trascino += spinta; } g.u = e.clientX; };
+  c.onpointerup = e => { if (!g) return; const dx = e.clientX-g.x, dy = e.clientY-g.y, m = g.m; g = null; const [x,y] = centro(), P = SERATA[n][piccolo() ? 'stretto' : 'largo'], raggio = P[2]*2.1/6.43*innerHeight;
+    if (m < 8) { if (Math.hypot(e.clientX-x, e.clientY-y) < raggio) n === 2 ? $('spruzza').click() : avanti(); } else if (n !== 2 && Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)*1.4) vai(n-Math.sign(dy)); };
+  c.onpointercancel = () => { g = null; }; }
+function fotogramma(dt) {
+  tempo += dt; const s = SERATA[n], st = piccolo(), p = st ? s.stretto : s.largo, onda = calmo || n === 1 ? 0 : 1; entrata = verso(entrata, 1, 2.2, dt); const e = 1-entrata; trascino += calmo ? 0 : (spinta *= Math.exp(-3*dt));
+  // ogni scena entra a modo suo: gira, cade sulle piastrelle, arriva di lato, sorge con la luna
+  boccetta.position.set(p[0]+(n === 2 ? e*3 : 0), p[1]+Math.sin(tempo*.9)*.05*onda-(n === 3 ? e*2.2 : 0), n === 1 ? e*5 : 0); boccetta.scale.setScalar(p[2]); boccetta.rotation.z = p[3]+(n === 1 ? e*1.2 : n === 2 ? e*.5 : 0); interno.rotation.y = p[4]+trascino+(n === 0 ? -e*3 : 0)+Math.sin(tempo*.45)*.13*onda;
+  if (n === 3) luna.position.set(0, p[1]*1.12-e*1.2, -2.5), luna.scale.setScalar(st ? .82 : 1.12);
+  angolo = verso(angolo, n === 2 ? minuti : s.min, 3, dt); min.rotation.z = -angolo/60*T; ore.rotation.z = -(8+angolo/60)/12*T;
+  pressione = verso(pressione, getto > 0 ? 1 : 0, 14, dt); corona.position.y = 1.68-.09*pressione;
+  if (n === 1) oggetti.forEach((o,i) => { const q = st ? o.s : o.l; o.k = verso(o.k, scelta === i ? 1.22 : 1, 9, dt); const cade = Math.max(0, e*1.5-.1*(3-i)); o.m.position.set(q[0], q[1], -.2+cade*6+(o.k-1)*2.2); o.m.scale.setScalar(q[2]*o.k); o.m.rotation.set(0, (i === 3 ? .25 : 0), q[3]+cade*1.5+(scelta === i ? Math.sin(tempo*5)*.05 : 0)); const [x,y] = inPx(pt.set(q[0], q[1]-sotto[i]*q[2]-.06, 0)); cartellini[i].style.left = x+'px'; cartellini[i].style.top = y+'px'; });
+  if (n === 1 && (e > .004 || scelta >= 0 || fermo < 1)) renderer.shadowMap.needsUpdate = true; fermo = n === 1 && scelta < 0 ? fermo+dt : 0;
+  if (getto > 0) { getto -= dt; boccetta.updateMatrixWorld(); corona.localToWorld(ugello.set(-.42,.2,0)); for (let k=0;k<4;k++) { const g = gocce[prossima = (prossima+1)%gocce.length], u = g.userData; u.vita = 1; u.g = .1; u.r = st ? .6 : 1; g.position.copy(ugello); const a = Math.PI+p[3]+(Math.random()-.5)*.62, v = (2.6+Math.random()*4.4)*u.r; u.vx = Math.cos(a)*v; u.vy = Math.sin(a)*v; u.vz = Math.random()*.8; g.visible = true; } }
+  for (const g of gocce) { if (!g.visible) continue; const u = g.userData; u.vita -= dt*.52; if (u.vita <= 0) { g.visible = false; continue; } const fr = Math.exp(-2.1*dt); u.vx *= fr; u.vy = u.vy*fr-.05*dt; g.position.x += u.vx*dt; g.position.y += u.vy*dt; g.position.z += u.vz*dt; u.g += dt*(1.9*u.r*u.vita+.25); g.scale.setScalar(u.g); g.material.opacity = .34*Math.min(1, u.vita*1.6); }
+  renderer.render(scena, camera);
+}
+mostra(0);
+let conta = 0, da = performance.now()+1500, provato = false;
+const sorveglia = ora => { if (document.hidden || occupato) { conta = 0; da = ora+700; return; } if (ora < da) return; if (ora-da > 4000) { conta = 0; da = ora; return; } conta++; if (ora-da < 1200) return;
+  const fps = conta/(ora-da)*1000; conta = 0; da = ora; if (fps < [40,23,20,0][qualita]) { veloce = false; applica(qualita+1); da = ora+700; } else if (qualita === 1 && fps > 54 && !provato) veloce = provato = true; };
+let prima = performance.now();
+renderer.setAnimationLoop(ora => { sorveglia(ora); const dt = Math.min(.1, Math.max(0, (ora-prima)/1000)); prima = ora; if (!document.hidden) fotogramma(dt); });
+})();
+</script>
+</body>
+</html>

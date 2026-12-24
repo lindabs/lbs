@@ -242,7 +242,7 @@ const verso = (a,b,v,dt) => a+(b-a)*(calmo ? 1 : 1-Math.exp(-v*dt));
 // si parte con un vetro semplice; quello che rifrange si accende solo sui dispositivi veloci (qualita 0)
 let qualita = 1, veloce = false;
 const bordo = mesh(new THREE.LatheGeometry([V2(1.14,-.42),V2(1.38,-.22),V2(1.38,.22),V2(1.14,.42)],30), new THREE.MeshStandardMaterial({color:0xc4dbe2, roughness:.06, metalness:.35, flatShading:true, transparent:true, opacity:.5, depthWrite:false, envMapIntensity:1.3})); bordo.rotation.x = Math.PI/2; bordo.renderOrder = 2; bordo.castShadow = true; interno.add(bordo);
-function applica(q) { qualita = q; cassa.visible = q === 0; bordo.visible = q > 0; succo.material.color.set(q ? 0xe0cf98 : 0xffffff); misura(); }
+function applica(q) { qualita = q; cassa.visible = q === 0; bordo.visible = q > 0; succo.material.color.set(q ? 0xe0cf98 : 0xf0d768); cristallo.material.envMapIntensity = q ? 1.05 : .6; misura(); }
 function misura() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, piccolo() ? 1.6 : 1.8)*[1,1,.8,.62][qualita]); renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); const a = 2*20*Math.tan(Math.PI/12)*1.02; cielo.scale.set(a*w/h, a, 1); }
 addEventListener('resize', misura); applica(1);
 alCambio = k => { const s = SERATA[k], a = cielo.geometry.attributes.color, c = new THREE.Color(); s.cielo.forEach((x,r) => { c.set(x); for (const i of [r*2,r*2+1]) a.setXYZ(i,c.r,c.g,c.b); }); a.needsUpdate = true;

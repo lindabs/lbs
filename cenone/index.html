@@ -171,7 +171,8 @@ const REGALI = [
 ];
 // La consulenza si può regalare solo aprendo la pagina dal computer o con ?linda nell'indirizzo:
 // chi riusa la pagina per i propri parenti non deve poter regalare il tempo di Linda.
-const PER_LINDA = location.protocol === 'file:' || new URLSearchParams(location.search).has('linda');
+// Basta aprirla con ?linda una volta: il dispositivo se lo ricorda.
+const PER_LINDA = (() => { const si = location.protocol === 'file:' || new URLSearchParams(location.search).has('linda'); try { if (si) localStorage.setItem('cenone:linda','1'); return si || localStorage.getItem('cenone:linda') === '1'; } catch { return si; } })();
 if (PER_LINDA) REGALI.unshift(['Consulenza', 'Hai un contratto da esaminare o vuoi realizzare il tuo piccolo progetto creativo? Per te un buono per una consulenza con la Dottoressa Linda Buscema Spanò, specialista privacy e intelligenza artificiale']);
 // ---------- i personaggi: la testa è centrata in 0,0 ----------
 const occhiali = '<g fill="none" stroke="#33201a" stroke-width="2.5"><circle cx="-13" cy="-2" r="9"/><circle cx="13" cy="-2" r="9"/><path d="M-4-2h8"/></g>';
